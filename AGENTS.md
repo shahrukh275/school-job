@@ -3,7 +3,7 @@
 ## What this repo builds
 Two Bangla SSC math books as PDFs, generated from a Python DSL, rendered to HTML/CSS and printed by headless Chromium.
 
-- `content/gmath.py` + `content/g01.py`–`g14.py` → General Mathematics (14 chapters, 159 pages)
+- `content/gmath.py` + `content/g01.py`–`g14.py` → General Mathematics (14 chapters, 161 pages)
 - `content/hmath.py` + `content/h01.py`–`h13.py` → Higher Mathematics (13 chapters, 129 pages)
 
 ## Build
