@@ -505,6 +505,7 @@ class Book:
     def build(self, out_pdf):
         import weasyprint
         h = self.html()
+        (ROOT / "build").mkdir(exist_ok=True)
         (ROOT / "build" / (pathlib.Path(out_pdf).stem + ".html")).write_text(h, encoding="utf-8")
         doc = weasyprint.HTML(string=h, base_url=str(ROOT)).render()
         doc.write_pdf(out_pdf)

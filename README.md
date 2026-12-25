@@ -69,4 +69,4 @@ python3 tools/build.py gmath SSC_General_Mathematics_Complete_Bangla_Guide.pdf
 python3 tools/build.py hmath SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf
 ```
 
-পাইপলাইন: `content/gNN.py`, `content/hNN.py` (ডিএসএল সোর্স) → `tools/bookkit.py` (HTML/CSS, Noto Sans Bengali) → হেডলেস Chromium → PDF (বুকমার্ক, পৃষ্ঠা নম্বর, চিত্র)। প্রয়োজন: Python ৩.১৩, pymupdf, `/usr/bin/chromium`।
+পাইপলাইন: `content/gNN.py`, `content/hNN.py` (ডিএসএল সোর্স) → `tools/bookkit.py` (HTML/CSS, Noto Sans Bengali) → WeasyPrint (HTML/CSS → PDF, বুকমার্ক, পৃষ্ঠা নম্বর, চিত্র)। প্রয়োজন: Python ৩.১৩, weasyprint, pymupdf।
