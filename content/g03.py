@@ -171,3 +171,8 @@ TIP|প্রথমে দেখো কী দেওয়া আছে (a + b, 
         notes=["a² + b² কখনো সরাসরি (a + b)² নয়", "x + 1/x জানা থাকলে x² + 1/x² সহজেই পাওয়া যায়"],
     ),
 )
+
+from g03_full import PART4 as _P4, PART5 as _P5
+
+CH["part4"] = _P4
+CH["part5"] = _P5

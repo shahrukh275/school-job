@@ -509,7 +509,7 @@ class Book:
                             f'<span class="cl ar">{x}</span>' for x in segs[1:])
                     else:
                         body = chunk
-                    cont = k > 0 or chunk.strip().startswith(("=", "⇒", "∴"))
+                    cont = k > 0 or chunk.strip().startswith(("=", "⇒", "∴", "বা,", "মনে করি", "সুতরাং", "অর্থাৎ", "ধরি,"))
                     cls = "step cont" if cont else "step"
                     num = "" if cont else step
                     self._r(f'<div class="{cls}"><span class="sn">{num}</span>'
