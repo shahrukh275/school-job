@@ -166,6 +166,8 @@ ol.li li {{ margin-bottom: 2.4pt; }}
 .chip.b {{ background: #f7f0fb; color: #6a3d8f; border-color: #e2d2ee; }}
 .chip.c {{ background: #fdf4e8; color: #8a4a12; border-color: #eedabc; }}
 .chip.d {{ background: #eff8f2; color: #1d5238; border-color: #cbe5d5; }}
+.box.warn {{ background: #fdf3f2; border: 0.4pt solid #f0cfca; border-left: 1.6mm solid #c0392b; }}
+.box.warn .bt {{ color: #a3311f; }}
 .snote {{ float: right; width: 40mm; margin: 0.6mm 0 2mm 4mm; font-size: 7.5pt; line-height: 1.5;
           background: #fffcf2; border: 0.4pt solid #eddfbe; border-left: 1mm solid #c9a227;
           border-radius: 1mm; padding: 2mm 2.4mm; color: #5a4a26; }}
@@ -391,6 +393,8 @@ class Book:
                 self._r(f'<div class="box {cls}">{bt}<p>{b.strip()}</p></div>')
             elif tag == "TIP":
                 self._r(f'<div class="box tip"><span class="bt">পরীক্ষার টিপস</span><p>{rest}</p></div>')
+            elif tag == "WARN":
+                self._r(f'<div class="box warn"><span class="bt">⚠ সতর্কতা</span><p>{rest}</p></div>')
             elif tag == "SN":
                 self._r(f'<div class="snote"><span class="sn-l">পার্শ্বটীকা</span>{rest}</div>')
             elif tag == "NOTE":
