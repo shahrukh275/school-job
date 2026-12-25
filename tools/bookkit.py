@@ -260,9 +260,7 @@ figure.fig svg {{ max-width: 84mm; height: auto; }}
 .rt {{ white-space: nowrap; }}
 .ov {{ text-decoration: overline; }}
 .rtx {{ border-top: 0.6pt solid #22303f; padding: 0 1pt; }}
-.vec {{ position: relative; }}
-.vec::after {{ content: "→"; position: absolute; left: 0; right: 0; top: -0.72em;
-               font-size: 60%; text-align: center; }}
+.vec {{ text-decoration: overline; }}
 
 /* ---------------- revision ---------------- */
 .rev {{ columns: 2; column-gap: 6mm; margin-top: 2mm; }}

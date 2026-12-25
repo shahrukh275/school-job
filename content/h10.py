@@ -164,3 +164,9 @@ TIP|ডট গুণফল একটি স্কেলার, ভেক্ট�
         notes=["i ও j যথাক্রমে x ও y অক্ষ বরাবর একক ভেক্টর", "ডট গুণফলের ফল স্কেলার"],
     ),
 )
+
+from h10_full import PART4 as _P4, PART5 as _P5
+from merge_old import keep_old
+
+CH["part4"] = _P4 + keep_old(CH["part4"], _P4)
+CH["part5"] = _P5 + keep_old(CH["part5"], _P5)
