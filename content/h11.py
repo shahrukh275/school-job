@@ -154,3 +154,9 @@ TIP|সম্ভাবনার উত্তর কখনো 1-এর বেশ�
         notes=["সম্ভাবনা কখনো 1-এর বেশি বা ঋণাত্মক নয়", "তাসে 4টি রাজা, প্রতি রঙে 13টি কার্ড"],
     ),
 )
+
+from h11_full import PART4 as _P4, PART5 as _P5
+from merge_old import keep_old
+
+CH["part4"] = _P4 + keep_old(CH["part4"], _P4)
+CH["part5"] = _P5 + keep_old(CH["part5"], _P5)

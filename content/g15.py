@@ -183,3 +183,9 @@ TIP|অনুপাতের প্রশ্নে প্রথমে দুই 
                "তিন রাশির ধারাবাহিক সমানুপাতে মধ্যপদটিই মধ্য সমানুপাতিক"],
     ),
 )
+
+from g15_full import PART4 as _P4, PART5 as _P5
+from merge_old import keep_old
+
+CH["part4"] = _P4 + keep_old(CH["part4"], _P4)
+CH["part5"] = _P5 + keep_old(CH["part5"], _P5)
