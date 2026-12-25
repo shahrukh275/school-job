@@ -20,7 +20,7 @@ PART_TITLES = [
 ]
 
 
-def css(accent="#1f3a5f", accent2="#b3541e"):
+def css(accent="#123a5e", accent2="#b3541e"):
     f = lambda n: f"file://{FONT}/{n}"
     return f"""
 @font-face {{ font-family: BN; src: url("{f('NotoSansBengali-Regular.ttf')}"); font-weight: 400; }}
@@ -30,147 +30,190 @@ def css(accent="#1f3a5f", accent2="#b3541e"):
 
 @page {{
   size: A4;
-  margin: 23mm 17mm 19mm 17mm;
-  @top-left {{ content: string(chapter); font-family: BN; font-size: 8pt; color: #6d7f93;
-              vertical-align: bottom; padding-bottom: 3mm; }}
-  @top-right {{ content: string(bookname); font-family: BN; font-size: 8pt; color: #6d7f93;
-               vertical-align: bottom; padding-bottom: 3mm; }}
-  @bottom-center {{ content: counter(page); font-family: BN; font-size: 9.5pt; color: {accent};
-                   vertical-align: top; padding-top: 3mm; }}
-  @bottom-left {{ content: string(section); font-family: BN; font-size: 7pt; color: #9aa7b6;
-                 vertical-align: top; padding-top: 3.4mm; }}
-  @bottom-right {{ content: "SSC 2027"; font-family: BN; font-size: 7pt; color: #9aa7b6;
-                  vertical-align: top; padding-top: 3.4mm; }}
+  margin: 24mm 17mm 20mm 17mm;
+  @top-left {{ content: string(chapter); font-family: BN; font-size: 7.8pt; color: #7a8b9c;
+              letter-spacing: 0.3pt; vertical-align: bottom; padding-bottom: 2.6mm; }}
+  @top-right {{ content: string(bookname); font-family: BN; font-size: 7.8pt; color: #a9b6c4;
+               vertical-align: bottom; padding-bottom: 2.6mm; }}
+  @bottom-center {{ content: counter(page); font-family: BNS; font-size: 10pt; font-weight: 700;
+                   color: {accent}; vertical-align: top; padding-top: 3.2mm; }}
+  @bottom-left {{ content: string(section); font-family: BN; font-size: 6.8pt; color: #a9b6c4;
+                 vertical-align: top; padding-top: 3.6mm; }}
+  @bottom-right {{ content: "SSC 2027"; font-family: BN; font-size: 6.8pt; color: #a9b6c4;
+                  vertical-align: top; padding-top: 3.6mm; }}
 }}
 
-@page cover {{ margin: 0; background: linear-gradient(160deg, #16304d 0%, #1f3a5f 45%, #2c5a86 100%);
+@page cover {{ margin: 0; background: linear-gradient(160deg, #0e2a44 0%, #123a5e 45%, #2a5d8c 100%);
   @top-left {{ content: none }} @top-right {{ content: none }}
   @bottom-center {{ content: none }} @bottom-left {{ content: none }} @bottom-right {{ content: none }} }}
 @page plain {{ @top-left {{ content: none }} @top-right {{ content: none }} }}
 
-html {{ font-family: BN, "DejaVu Sans", sans-serif; font-size: 10.5pt; color: #1b2733; }}
-body {{ margin: 0; line-height: 1.72; }}
-p {{ margin: 0 0 4.5pt 0; text-align: justify; text-align-last: left; }}
-b, strong {{ font-weight: 700; color: #10263d; }}
-sup, sub {{ font-size: 68%; line-height: 0; }}
-sub {{ vertical-align: -0.28em; }}
-sup {{ vertical-align: 0.5em; }}
+html {{ font-family: BN, "DejaVu Sans", sans-serif; font-size: 10.4pt; color: #17232f;
+        font-variant-numeric: lining-nums tabular-nums; }}
+body {{ margin: 0; line-height: 1.78; }}
+p {{ margin: 0 0 4.6pt 0; text-align: justify; text-align-last: left; orphans: 2; widows: 2; }}
+b, strong {{ font-weight: 700; color: #0b2136; }}
+sup, sub {{ font-size: 63%; line-height: 0; letter-spacing: 0.02em; }}
+sub {{ vertical-align: -0.24em; }}
+sup {{ vertical-align: 0.62em; font-feature-settings: "sups"; }}
+i, em {{ font-style: normal; color: #2c5a86; }}
 
 /* ---------------- cover ---------------- */
 .cover {{ page: cover; height: 297mm; padding: 0; position: relative; color: #fff; }}
-.cover .band {{ position: absolute; top: 0; left: 0; right: 0; height: 8mm; background: {accent2}; }}
-.cover .wrap {{ padding: 46mm 22mm 0 22mm; }}
-.cover .kicker {{ font-size: 10pt; letter-spacing: 1.5pt; color: #ffd9b8; }}
-.cover h1.title {{ font-family: BNS; font-size: 40pt; line-height: 1.25; margin: 6mm 0 0 0;
+.cover .band {{ position: absolute; top: 0; left: 0; right: 0; height: 9mm; background: {accent2}; }}
+.cover .wrap {{ padding: 44mm 22mm 0 22mm; }}
+.cover .kicker {{ font-size: 9.5pt; letter-spacing: 2pt; color: #ffd9b8; text-transform: uppercase; }}
+.cover h1.title {{ font-family: BNS; font-size: 42pt; line-height: 1.22; margin: 7mm 0 0 0;
                   color: #fff; bookmark-level: none; }}
-.cover .sub {{ font-size: 13pt; color: #d6e4f2; margin-top: 4mm; line-height: 1.6; }}
-.cover .rule {{ width: 40mm; height: 1.4mm; background: {accent2}; margin: 9mm 0; }}
-.cover .features {{ font-size: 10.5pt; color: #e8f0f8; line-height: 2.0; }}
-.cover .feat-row {{ border-bottom: 0.3pt solid rgba(255,255,255,0.25); padding: 1.6mm 0; }}
+.cover .sub {{ font-size: 12.5pt; color: #cfdfef; margin-top: 4mm; line-height: 1.62; }}
+.cover .rule {{ width: 44mm; height: 1.2mm; background: {accent2}; margin: 10mm 0; }}
+.cover .features {{ font-size: 10.2pt; color: #e4eef8; line-height: 1.9; }}
+.cover .feat-row {{ border-bottom: 0.3pt solid rgba(255,255,255,0.22); padding: 2.1mm 0; }}
 .cover .badge {{ display: inline-block; border: 0.6pt solid #ffd9b8; color: #ffd9b8;
-                padding: 1mm 3mm; border-radius: 2mm; font-size: 9pt; margin-top: 8mm; }}
-.cover .foot {{ position: absolute; bottom: 18mm; left: 22mm; right: 22mm; font-size: 9.5pt;
-               color: #b9cde0; border-top: 0.3pt solid rgba(255,255,255,0.3); padding-top: 4mm; }}
-.cover .deco {{ position: absolute; right: -18mm; top: 120mm; opacity: 0.12; }}
+                padding: 1.2mm 3.2mm; border-radius: 8mm; font-size: 8.8pt; margin-top: 9mm;
+                letter-spacing: 0.4pt; }}
+.cover .foot {{ position: absolute; bottom: 16mm; left: 22mm; right: 22mm; font-size: 9pt;
+               color: #a9c2d8; border-top: 0.3pt solid rgba(255,255,255,0.28); padding-top: 4mm;
+               letter-spacing: 0.3pt; }}
+.cover .deco {{ position: absolute; right: -20mm; top: 118mm; opacity: 0.10; }}
 
 /* ---------------- headings ---------------- */
 h1, h2, h3, h4 {{ font-family: BNS; color: {accent}; margin: 0; }}
 
 .chapter {{ break-before: page; }}
-.ch-open {{ border-top: 2.4mm solid {accent2}; border-bottom: 0.4mm solid {accent};
-           padding: 5mm 0 4mm 0; margin-bottom: 5mm; display: flex; align-items: center; gap: 6mm; }}
-.ch-num {{ flex: 0 0 26mm; text-align: center; font-size: 8.5pt; color: {accent2}; line-height: 1.2; }}
-.ch-num span {{ font-family: BNS; font-size: 30pt; font-weight: 700; color: {accent}; display: block; }}
-.ch-tt h1 {{ font-size: 23pt; bookmark-level: 1; string-set: chapter content(); line-height: 1.3; }}
-.ch-en {{ font-size: 9.5pt; color: #7b8a9c; letter-spacing: 0.6pt; margin-top: 1.5mm; }}
+.ch-open {{ position: relative; background: linear-gradient(120deg, #123a5e 0%, #1d4d78 100%);
+           color: #fff; padding: 8mm 8mm 7mm 8mm; border-radius: 2mm; margin-bottom: 6mm;
+           display: flex; align-items: center; gap: 7mm; overflow: hidden; }}
+.ch-num {{ flex: 0 0 24mm; text-align: center; font-size: 7.6pt; letter-spacing: 1.4pt;
+          color: #ffd9b8; line-height: 1.3; text-transform: uppercase; }}
+.ch-num span {{ font-family: BNS; font-size: 34pt; font-weight: 700; color: #fff; display: block;
+               line-height: 1.05; letter-spacing: 0; }}
+.ch-tt h1 {{ font-size: 24pt; bookmark-level: 1; string-set: chapter content(); line-height: 1.28;
+            color: #fff; }}
+.ch-en {{ font-size: 9pt; color: #a9c6e0; letter-spacing: 1pt; margin-top: 2mm;
+         text-transform: uppercase; }}
+.ch-rule {{ width: 100%; height: 1mm; background: {accent2}; margin: 0 0 6mm 0; border-radius: 1mm; }}
+.lead {{ font-size: 10.8pt; color: #2f4459; border-left: 1.1mm solid #d9c3a6; padding: 0 0 0 4mm;
+        margin-bottom: 5mm; text-align: justify; }}
+.ch-meta {{ margin: -2mm 0 5mm 0; font-size: 8.6pt; color: #6d7f93; letter-spacing: 0.3pt; }}
 
-h2.part {{ font-size: 13.5pt; margin: 7mm 0 3mm 0; padding: 2mm 0 2mm 0;
-          border-bottom: 0.5pt solid #cdd9e6; bookmark-level: 2;
-          string-set: section content(); break-after: avoid; }}
-h2.part .pnum {{ background: {accent}; color: #fff; font-size: 10pt; padding: 0.8mm 3mm;
-                border-radius: 1.5mm; margin-right: 2.5mm; font-family: BN; }}
-h2.sec {{ font-size: 12pt; margin: 6mm 0 2mm 0; color: #16304d; bookmark-level: 3;
-         border-left: 1.2mm solid {accent2}; padding-left: 3mm; break-after: avoid; }}
-h3.sub {{ font-family: BN; font-size: 11pt; font-weight: 700; color: #2c5a86;
-          margin: 4mm 0 1.5mm 0; break-after: avoid; }}
+h2.part {{ display: flex; align-items: center; gap: 3mm; font-size: 13.5pt; margin: 8mm 0 4mm 0;
+          padding: 2.4mm 4mm; background: #eef2f7; border-left: 1.6mm solid {accent};
+          border-radius: 0 1.6mm 1.6mm 0; bookmark-level: 2; string-set: section content();
+          break-after: avoid; }}
+h2.part .pnum {{ background: {accent}; color: #fff; font-size: 9pt; padding: 1mm 3mm;
+                border-radius: 1.4mm; margin: 0; font-family: BN; letter-spacing: 0.4pt;
+                flex: 0 0 auto; }}
+h2.sec {{ font-size: 12pt; margin: 7mm 0 3mm 0; color: #10304e; bookmark-level: 3;
+         padding: 0 0 1.4mm 0; border-bottom: 0.5pt solid #cdd9e6; break-after: avoid; }}
+h3.sub {{ font-family: BNS; font-size: 10.5pt; font-weight: 700; color: #24507a;
+          margin: 5mm 0 2mm 0; break-after: avoid; border-left: 1mm solid #cbb693;
+          padding-left: 3mm; letter-spacing: 0.2pt; }}
 
 /* ---------------- text elements ---------------- */
-.lead {{ font-size: 10.5pt; color: #33475c; }}
 ul.li {{ margin: 2pt 0 5pt 0; padding-left: 5.5mm; }}
-ul.li li {{ margin-bottom: 3.5pt; text-align: justify; }}
+ul.li li {{ margin-bottom: 3.2pt; text-align: justify; }}
 ol.li {{ margin: 2pt 0 5pt 0; padding-left: 6mm; }}
-ol.li li {{ margin-bottom: 2.5pt; }}
+ol.li li {{ margin-bottom: 2.4pt; }}
 
-.box {{ padding: 3mm 3.6mm; margin: 4mm 0; border-radius: 1.5mm; break-inside: avoid; }}
-.box .bt {{ font-weight: 700; font-size: 9.5pt; margin-bottom: 1.5mm; display: block; }}
+.box {{ padding: 3.2mm 4mm; margin: 4.5mm 0; border-radius: 1.6mm; break-inside: avoid; }}
+.box .bt {{ font-weight: 700; font-size: 8.6pt; margin-bottom: 2mm; display: block;
+           letter-spacing: 0.8pt; text-transform: uppercase; }}
+.box p:last-child {{ margin-bottom: 0; }}
 
-.def {{ background: #eef4fb; border-left: 1.4mm solid {accent}; }}
+.def {{ background: #f2f7fc; border-left: 1.6mm solid {accent}; }}
 .def .bt {{ color: {accent}; }}
-.fbox ol {{ text-align: left; margin: 0; padding-left: 26pt; }}
-.fbox {{ background: #fdf6ec; border: 0.4pt solid #e8c9a0; border-left: 1.4mm solid {accent2}; }}
+.fbox {{ background: #fdf7ee; border: 0.4pt solid #ecd6b6; border-left: 1.6mm solid {accent2};
+         break-inside: auto; padding: 4mm 4mm 2mm 4mm; }}
 .fbox .bt {{ color: #8a4a12; }}
-.fx {{ display: flex; gap: 4pt; margin: 1.6mm 0; break-inside: avoid; }}
-.fx .fn {{ flex: 0 0 9mm; color: {accent2}; font-size: 9pt; }}
-.fx .fe {{ flex: 1; text-align: center; font-size: 11pt; }}
-.ex {{ background: #f2f8f4; border-left: 1.4mm solid #2e7d52; }}
-.ex .bt {{ color: #1e5c39; }}
-.tip {{ background: #fffbe8; border: 0.4pt dashed #d8b53c; font-size: 9.5pt; }}
-.tip .bt {{ color: #8a6d0b; }}
-.warn {{ background: #fdf0ee; border-left: 1.4mm solid #b3452e; }}
+.fx {{ display: flex; gap: 5pt; margin: 0; padding: 2.1mm 1mm; break-inside: avoid;
+      border-bottom: 0.3pt dotted #e2cbb0; }}
+.fx:last-child {{ border-bottom: none; }}
+.fx .fn {{ flex: 0 0 12mm; color: {accent2}; font-size: 8.6pt; font-weight: 700;
+          letter-spacing: 0.3pt; }}
+.fx .fe {{ flex: 1; text-align: center; font-size: 11.2pt; }}
+.ex {{ background: #f1f8f3; border-left: 1.6mm solid #2c6b4a; }}
+.ex .bt {{ color: #1d5238; }}
+.tip {{ background: #fdf9e9; border: 0.4pt dashed #d9bd60; font-size: 9.4pt; }}
+.tip .bt {{ color: #856a12; }}
+.warn {{ background: #fdf1ee; border-left: 1.6mm solid #b3452e; }}
 .warn .bt {{ color: #8f2f1c; }}
-.alt {{ background: #f4f5f7; border-left: 1.4mm solid #6b7a90; }}
+.alt {{ background: #f4f5f7; border-left: 1.6mm solid #6b7a90; }}
 .alt .bt {{ color: #4b5a6d; }}
 
 /* ---------------- questions ---------------- */
-.q {{ margin: 4mm 0 5mm 0; padding: 0 0 0 3mm; border-left: 0.9mm solid #c2d2e2; break-inside: auto; }}
-.q-head {{ display: flex; align-items: baseline; gap: 2.5mm; margin-bottom: 1.8mm; }}
-.q-tag {{ background: {accent}; color: #fff; font-size: 8pt; padding: 0.6mm 2.4mm;
-          border-radius: 1.2mm; }}
-.q-no {{ font-weight: 700; font-size: 9.5pt; color: {accent2}; }}
-.q-body {{ font-weight: 700; color: #10263d; }}
+.q {{ margin: 5mm 0 6mm 0; padding: 0 0 0 4mm; border-left: 0.8pt solid #d3dee9;
+     break-inside: auto; }}
+.q-head {{ display: flex; align-items: baseline; gap: 2.2mm; margin-bottom: 2mm;
+          border-bottom: 0.4pt solid #e3ebf3; padding-bottom: 1.4mm; }}
+.q-lab {{ font-family: BNS; font-size: 8.4pt; letter-spacing: 0.9pt; color: #8d9cab;
+         text-transform: uppercase; }}
+.q-no {{ font-family: BNS; font-weight: 700; font-size: 13pt; color: {accent2}; }}
+.q-tag {{ margin-left: auto; font-size: 7.6pt; color: #5d7c99; background: #eef4fa;
+         border: 0.3pt solid #d3e2f0; border-radius: 6mm; padding: 0.7mm 2.6mm; }}
+.q-body {{ font-weight: 700; color: #0b2136; font-size: 10.6pt; margin-bottom: 1mm; }}
 .q-body p {{ font-weight: 400; }}
 .q-body .stem {{ font-weight: 700; }}
-.meta {{ margin: 1.6mm 0 2mm 0; }}
-.chip {{ display: inline-block; font-size: 7.8pt; padding: 0.5mm 2mm; margin-right: 1.5mm;
-         border-radius: 1mm; background: #eef4fb; color: #2c5a86; border: 0.3pt solid #c8d9ec; }}
-.chip.b {{ background: #f6eefb; color: #6a3d8f; border-color: #ddc9ec; }}
-.chip.c {{ background: #fdf3e6; color: #8a4a12; border-color: #ecd3b4; }}
-.chip.d {{ background: #eef7f0; color: #1e5c39; border-color: #c6e3d0; }}
-.lbl {{ font-weight: 700; color: {accent}; }}
-.steps {{ margin: 1.5mm 0 2mm 0; }}
-.step {{ display: flex; gap: 2.5mm; margin: 1.4mm 0; }}
-.sn {{ flex: 0 0 15mm; color: {accent2}; font-weight: 700; font-size: 9pt; }}
-.sx {{ flex: 1; text-align: justify; }}
-.ans {{ background: #eaf6ee; border: 0.4pt solid #a9d5ba; border-left: 1.4mm solid #2e7d52;
-        padding: 2.2mm 3mm; margin: 2mm 0 1mm 0; break-inside: avoid; }}
-.ans .bt {{ color: #1e5c39; }}
-.subq {{ font-weight: 700; margin: 3mm 0 1.5mm 0; color: #16304d; break-after: avoid; }}
+.meta {{ margin: 1.8mm 0 2mm 0; }}
+.chip {{ display: inline-block; font-size: 7.4pt; padding: 0.6mm 2.2mm; margin: 0 1.4mm 1mm 0;
+         border-radius: 6mm; background: #f2f6fb; color: #3a6a94; border: 0.3pt solid #d6e3f0; }}
+.chip.b {{ background: #f7f0fb; color: #6a3d8f; border-color: #e2d2ee; }}
+.chip.c {{ background: #fdf4e8; color: #8a4a12; border-color: #eedabc; }}
+.chip.d {{ background: #eff8f2; color: #1d5238; border-color: #cbe5d5; }}
+.lbl {{ font-weight: 700; color: {accent}; font-size: 9.4pt; letter-spacing: 0.3pt; }}
+.sol-h {{ display: flex; align-items: center; gap: 3mm; margin: 3mm 0 2mm 0; }}
+.sol-h span {{ font-family: BNS; font-size: 10pt; font-weight: 700; color: #1d5238;
+              letter-spacing: 0.6pt; }}
+.sol-h::after {{ content: ""; flex: 1; border-top: 0.4pt solid #cfe3d7; }}
+.steps {{ margin: 1.8mm 0 2mm 0; position: relative; }}
+.step {{ display: flex; gap: 3mm; margin: 0 0 1.9mm 0; align-items: flex-start; }}
+.sn {{ flex: 0 0 6.4mm; height: 6.4mm; border: 0.5pt solid #d3a882; border-radius: 50%;
+      color: {accent2}; font-weight: 700; font-size: 8.2pt; text-align: center;
+      line-height: 5.6mm; background: #fff; }}
+.sx {{ flex: 1; text-align: justify; padding-top: 0.4mm; }}
+.ans {{ background: #edf7f0; border: 0.4pt solid #b6dbc4; border-left: 1.6mm solid #2c6b4a;
+        padding: 2.4mm 3.4mm; margin: 2.4mm 0 1mm 0; break-inside: avoid; border-radius: 1.4mm; }}
+.ans .bt {{ color: #1d5238; font-size: 8.4pt; letter-spacing: 0.8pt; text-transform: uppercase; }}
+.ans p {{ margin: 0.8mm 0 0 0; font-weight: 700; color: #143b28; }}
+.subq {{ font-weight: 700; margin: 3.4mm 0 1.6mm 0; color: #10304e; break-after: avoid;
+        font-size: 10.2pt; }}
 
 /* ---------------- mcq ---------------- */
-.mcq {{ border: 0.4pt solid #d5e0ec; border-radius: 1.5mm; padding: 2.6mm 3mm; margin: 3.5mm 0;
+.mcq {{ border: 0.4pt solid #dbe5ef; border-radius: 1.8mm; padding: 3mm 3.6mm; margin: 4mm 0;
         break-inside: avoid; background: #fbfcfe; }}
-.mcq .stem {{ font-weight: 700; margin-bottom: 1.5mm; }}
-.opts {{ display: flex; flex-wrap: wrap; margin: 0 -1mm; }}
-.opt {{ flex: 0 0 48%; padding: 0.4mm 1mm; font-size: 10pt; }}
-.mcq .sol {{ font-size: 9.6pt; color: #2b3f57; margin-top: 1.2mm; }}
-.cor {{ color: #1e5c39; font-weight: 700; }}
+.mcq .stem {{ font-weight: 700; margin-bottom: 2mm; font-size: 10.2pt; }}
+.mcq .stem .qn {{ color: {accent2}; font-family: BNS; margin-right: 2mm; }}
+.opts {{ display: flex; flex-wrap: wrap; margin: 0 -1.5mm 1mm -1.5mm; }}
+.opt {{ flex: 0 0 46%; margin: 0 1.5mm 1.4mm 1.5mm; display: flex; align-items: baseline;
+       gap: 2mm; font-size: 9.8pt; }}
+.opt .ol {{ flex: 0 0 4.6mm; height: 4.6mm; border: 0.4pt solid #cbd8e6; border-radius: 50%;
+           font-size: 7.4pt; text-align: center; line-height: 3.9mm; color: #5d7c99; }}
+.opt.ok .ol {{ background: #2c6b4a; border-color: #2c6b4a; color: #fff; }}
+.opt.ok {{ font-weight: 700; color: #14532d; }}
+.mcq .sol {{ font-size: 9.4pt; color: #2b3f57; margin-top: 1.6mm; padding-top: 1.8mm;
+            border-top: 0.4pt dashed #d7e2ec; }}
+.cor {{ color: #1d5238; font-weight: 700; background: #e6f4ea; padding: 0.5mm 2.4mm;
+       border-radius: 6mm; border: 0.3pt solid #b6dbc4; }}
 
 /* ---------------- tables ---------------- */
-table.tb {{ width: 100%; border-collapse: collapse; margin: 3mm 0; font-size: 9.5pt;
-            break-inside: avoid; }}
-table.tb th {{ background: {accent}; color: #fff; font-weight: 700; padding: 1.6mm 2mm;
-               text-align: center; font-size: 9pt; }}
-table.tb td {{ border: 0.3pt solid #cbd8e5; padding: 1.4mm 2mm; vertical-align: top; }}
-table.tb tr:nth-child(even) td {{ background: #f5f8fc; }}
-.cap {{ font-size: 8.8pt; color: #5d6d80; text-align: center; margin: 1mm 0 4mm 0; }}
+table.tb {{ width: 100%; border-collapse: collapse; margin: 3.5mm 0; font-size: 9.3pt;
+            break-inside: auto; }}
+table.tb th {{ background: {accent}; color: #fff; font-weight: 700; padding: 1.8mm 2mm;
+               text-align: center; font-size: 8.6pt; letter-spacing: 0.4pt; }}
+table.tb td {{ border-bottom: 0.3pt solid #d5e0ea; padding: 1.5mm 2mm; vertical-align: top; }}
+table.tb td:first-child {{ font-family: "DejaVu Serif", "DejaVu Sans", BN, serif; }}
+table.tb tbody tr:nth-child(even) td {{ background: #f5f8fc; }}
+.cap {{ font-size: 8.6pt; color: #5d6d80; text-align: center; margin: 1mm 0 4.5mm 0; }}
 
 /* ---------------- figures ---------------- */
-figure.fig {{ margin: 3.5mm 0; text-align: center; break-inside: avoid; }}
-figure.fig figcaption {{ font-size: 8.8pt; color: #5d6d80; margin-top: 1.2mm; }}
+figure.fig {{ margin: 4mm 0 5mm 0; text-align: center; break-inside: avoid;
+             background: #fbfcfe; border: 0.3pt solid #e2eaf2; border-radius: 1.6mm;
+             padding: 3mm 2mm 1mm 2mm; }}
+figure.fig figcaption {{ font-size: 8.6pt; color: #5a6b7e; margin-top: 1.6mm; }}
 
 /* ---------------- math ---------------- */
 .frac {{ display: inline-block; vertical-align: middle; text-align: center;
-         font-size: 82%; line-height: 1.06; margin: 1.1pt 1.4pt; }}
+         font-size: 80%; line-height: 1.05; margin: 1.1pt 1.6pt; }}
 .fs {{ display: inline-block; width: 0; height: 2.05em; }}
 .frac .n {{ display: block; border-bottom: 0.6pt solid #22303f; padding: 0 3pt; }}
 .frac .d {{ display: block; padding: 0 3pt; }}
@@ -178,32 +221,50 @@ figure.fig figcaption {{ font-size: 8.8pt; color: #5d6d80; margin-top: 1.2mm; }}
 .ov {{ text-decoration: overline; }}
 .rtx {{ border-top: 0.6pt solid #22303f; padding: 0 1pt; }}
 .vec {{ position: relative; }}
-.vec::after {{ content: "→"; position: absolute; left: 0; right: 0; top: -0.75em;
-               font-size: 62%; text-align: center; }}
+.vec::after {{ content: "→"; position: absolute; left: 0; right: 0; top: -0.72em;
+               font-size: 60%; text-align: center; }}
+
+/* ---------------- revision ---------------- */
+.rev {{ columns: 2; column-gap: 6mm; margin-top: 2mm; }}
+.rev-card {{ break-inside: avoid; background: #f8fafc; border: 0.3pt solid #e0e8f1;
+            border-radius: 1.6mm; padding: 2.6mm 3.4mm; margin: 0 0 3.4mm 0; }}
+.rev-card h4 {{ font-family: BNS; font-size: 9.4pt; color: {accent}; letter-spacing: 0.5pt;
+               margin-bottom: 1.4mm; text-transform: uppercase; }}
+.rev-card ul {{ margin: 0; padding-left: 4.4mm; }}
+.rev-card li {{ font-size: 9.2pt; margin-bottom: 1.6mm; }}
 
 /* ---------------- misc ---------------- */
 .toc {{ break-before: page; }}
-.toc h1 {{ font-size: 20pt; border-bottom: 1mm solid {accent2}; padding-bottom: 2mm;
-          margin-bottom: 5mm; bookmark-level: none; string-set: chapter "বিষয়সূচি"; }}
+.toc h1 {{ font-size: 21pt; border-bottom: 1.2mm solid {accent2}; padding-bottom: 2.4mm;
+          margin-bottom: 6mm; bookmark-level: none; string-set: chapter "বিষয়সূচি"; }}
 .toc a {{ text-decoration: none; color: inherit; }}
-.toc .row {{ display: table; width: 100%; margin: 1.2mm 0; }}
+.toc .row {{ display: table; width: 100%; margin: 1.1mm 0; }}
 .toc .tt {{ display: table-cell; white-space: nowrap; width: 1%; padding-right: 2mm;
            vertical-align: bottom; }}
-.toc .dots {{ display: table-cell; border-bottom: 0.55pt dotted #8fa2b8; vertical-align: bottom; padding: 0 1mm 0.6mm 1mm; }}
+.toc .dots {{ display: table-cell; border-bottom: 0.5pt dotted #b6c4d3; vertical-align: bottom;
+             padding: 0 1mm 0.8mm 1mm; }}
 .toc .pg {{ display: table-cell; white-space: nowrap; width: 1%; text-align: right;
-           padding-left: 2mm; color: {accent2}; font-size: 9.5pt; vertical-align: bottom; }}
+           padding-left: 2mm; color: {accent2}; font-size: 9.2pt; vertical-align: bottom;
+           font-weight: 700; }}
 .toc .pg::after {{ content: target-counter(attr(data-t), page); }}
-.toc .l1 {{ font-weight: 700; font-size: 11pt; color: {accent}; margin-top: 3.2mm; }}
-.toc .l2 {{ font-size: 9.7pt; color: #3c5065; margin-left: 7mm; }}
+.toc .l1 {{ font-weight: 700; font-size: 10.8pt; color: {accent}; margin-top: 4mm; }}
+.toc .l1 .num {{ display: inline-block; min-width: 7mm; height: 6.4mm; background: {accent};
+                color: #fff; border-radius: 1.2mm; text-align: center; line-height: 6.4mm;
+                font-family: BNS; font-size: 9pt; margin-right: 2.4mm; }}
+.toc-legend {{ font-size: 8.8pt; color: #5d7f99; background: #f4f7fb; border: 0.3pt solid #dfe8f2;
+              border-radius: 1.4mm; padding: 2.6mm 3.4mm; margin: 0 0 6mm 0; line-height: 1.75; }}
+.toc-legend b {{ color: {accent2}; }}
+.toc .l2 {{ font-size: 9.2pt; color: #4a5e73; margin-left: 9.6mm; padding-left: 2mm;
+           border-left: 0.6pt solid #e2e9f1; }}
 
 .front {{ break-before: page; }}
 .front h1 {{ font-size: 17pt; margin-bottom: 4mm; bookmark-level: 1; string-set: chapter content(); }}
-.front h2 {{ font-family: BN; font-size: 11.5pt; font-weight: 700; color: #2c5a86; margin: 5mm 0 2mm 0; }}
-.small {{ font-size: 9pt; color: #5d6d80; }}
-.src {{ font-size: 8.4pt; color: #6d7f93; background: #f3f6f9; padding: 1mm 2mm;
+.front h2 {{ font-family: BN; font-size: 11pt; font-weight: 700; color: #24507a; margin: 5mm 0 2mm 0; }}
+.small {{ font-size: 8.8pt; color: #5d7f99; }}
+.src {{ font-size: 8.2pt; color: #6d7f93; background: #f3f6f9; padding: 1mm 2.4mm;
         border-radius: 1mm; margin: 1mm 0 2mm 0; }}
 .keep {{ break-inside: avoid; }}
-hr.sep {{ border: none; border-top: 0.4pt solid #d7e1eb; margin: 5mm 0; }}
+hr.sep {{ border: none; border-top: 0.4pt solid #dde6ef; margin: 6mm 0; }}
 """
 
 
@@ -232,10 +293,12 @@ class Book:
         self._r(f'<h2 class="part" id="{pid}"><span class="pnum">{num}</span> {label}</h2>')
 
     # ------------------------------------------------------------ DSL
-    def render_dsl(self, dsl, cid):
+    def render_dsl(self, dsl, cid, part_idx=0):
         lines = [l for l in dsl.strip("\n").split("\n")]
         step = 0
         qopen = False
+        steps_open = False
+        pending_opts = []
         i = 0
         fbuf, fnum = [], 0
         while i < len(lines):
@@ -250,6 +313,9 @@ class Book:
             if tag != "F" and fbuf:
                 self._r(self._fbox(fbuf, cid))
                 fbuf = []
+            if tag in ("QB", "SUB") and steps_open:
+                self._r("</div>")
+                steps_open = False
             if tag in ("QB", "SUB"):
                 step = 0
             if tag == "P":
@@ -283,8 +349,8 @@ class Book:
                 if not sep:
                     t, b = ("সহজ বিকল্প পদ্ধতি" if tag == "ALT" else ""), rest
                 cls = {"DEF": "def", "BOX": "def", "EX": "ex", "ALT": "alt"}[tag]
-                bt = f'<span class="bt">{t}</span>' if t else ""
-                self._r(f'<div class="box {cls}">{bt}<p>{b}</p></div>')
+                bt = f'<span class="bt">{t.strip()}</span>' if t.strip() else ""
+                self._r(f'<div class="box {cls}">{bt}<p>{b.strip()}</p></div>')
             elif tag == "TIP":
                 self._r(f'<div class="box tip"><span class="bt">পরীক্ষার টিপস</span><p>{rest}</p></div>')
             elif tag == "NOTE":
@@ -301,10 +367,15 @@ class Book:
                 if qopen:
                     self._r("</div>")
                 qopen = True
-                badge = f'<span class="q-no">{qno}</span>' if qno else ""
-                lead = "" if qno else '<span class="stem">প্রশ্ন: </span>'
-                self._r(f'<div class="q"><div class="q-head"><span class="q-tag">{head}</span>{badge}</div>'
-                        f'<div class="q-body">{lead}{q}</div>')
+                self._qcount[cid] = self._qcount.get(cid, 0) + 1
+                is_board = ("বোর্ড" in head) or ("সৃজনশীল" in head)
+                label = "বোর্ড প্রশ্ন" if is_board else "উদাহরণ"
+                num = f'<span class="q-no">{self._chno}.{self._qcount[cid]}</span>'
+                parts = [x for x in (head, qno) if x and x != label]
+                src = " · ".join(parts)
+                tag_html = f'<span class="q-tag">{src}</span>' if src else ""
+                self._r(f'<div class="q"><div class="q-head"><span class="q-lab">{label}</span>{num}'
+                        f'{tag_html}</div><div class="q-body">{q}</div>')
             elif tag == "SUB":
                 lab, _, q = rest.partition("|")
                 self._r(f'<div class="subq">{lab} {q}</div>')
@@ -323,20 +394,38 @@ class Book:
                 self._r(f'<p><span class="lbl">প্রয়োজনীয় সূত্র:</span> {rest}</p>')
             elif tag == "S":
                 step += 1
-                self._r(f'<div class="steps"><div class="step"><span class="sn">ধাপ {step}</span>'
-                        f'<span class="sx">{rest}</span></div></div>')
+                if not steps_open:
+                    self._r('<div class="sol-h"><span>সমাধান</span></div><div class="steps">')
+                    steps_open = True
+                self._r(f'<div class="step"><span class="sn">{step}</span>'
+                        f'<span class="sx">{rest}</span></div>')
             elif tag == "A":
-                self._r(f'<div class="ans"><span class="bt">চূড়ান্ত উত্তর</span><p>{rest}</p></div>')
+                if steps_open:
+                    self._r("</div>")
+                    steps_open = False
+                self._r(f'<div class="ans"><span class="bt">উত্তর</span><p>{rest}</p></div>')
             elif tag == "ENDQ":
+                if steps_open:
+                    self._r("</div>")
+                    steps_open = False
                 if qopen:
                     self._r("</div>")
                 qopen = False
             elif tag == "MCQ":
-                self._r(f'<div class="mcq"><div class="stem">প্রশ্ন: {rest}</div>')
+                self._mcount[cid] = self._mcount.get(cid, 0) + 1
+                self._r(f'<div class="mcq"><div class="stem"><span class="qn">MCQ {self._chno}.{self._mcount[cid]}</span>{rest}</div>')
             elif tag == "OPT":
-                opts = rest.split("|")
-                self._r('<div class="opts">' + "".join(f'<div class="opt">{o}</div>' for o in opts) + "</div>")
+                pending_opts = rest.split("|")
             elif tag == "COR":
+                want = rest.strip()[:1]
+                cells = []
+                for o in pending_opts:
+                    letter, _, text = o.partition(")")
+                    ok = letter.strip()[:1] == want
+                    cells.append(f'<div class="opt{" ok" if ok else ""}"><span class="ol">{letter.strip()}</span>'
+                                 f'<span>{text.strip()}</span></div>')
+                pending_opts = []
+                self._r('<div class="opts">' + "".join(cells) + "</div>")
                 self._r(f'<div class="sol"><span class="cor">সঠিক উত্তর: {rest}</span>')
             elif tag == "EXP":
                 self._r(f'<p>{rest}</p></div></div>')
@@ -387,12 +476,18 @@ class Book:
         cid = f"ch{ch['no']}"
         self._fcount = getattr(self, "_fcount", {})
         self._fcount[cid] = 0
+        self._qcount = getattr(self, "_qcount", {})
+        self._mcount = getattr(self, "_mcount", {})
+        self._chno = ch["no"]
         self.toc.append((0, f"অধ্যায় {ch['no']} — {ch['title']}", cid))
         self._r(f'<section class="chapter" id="{cid}">')
         self._r(f'<div class="ch-open"><div class="ch-num">অধ্যায়<span>{ch['no']}</span></div>'
                 f'<div class="ch-tt"><h1>{ch["title"]}</h1><div class="ch-en">{ch.get("en","")}</div></div></div>')
+        self._r('<div class="ch-rule"></div>')
         if ch.get("intro"):
             self._r(f'<p class="lead">{ch["intro"]}</p>')
+        self._r(f'<div class="ch-meta">{len(ch["topics"])}টি টপিক · বেসিক কনসেপ্ট · সূত্র · '
+                f'অনুশীলনীর সমাধান · বোর্ড-ধাঁচ প্রশ্ন · রিভিশন</div>')
 
         # PART 1
         self.part(cid, 0, "")
@@ -411,41 +506,34 @@ class Book:
 
         # PART 2
         self.part(cid, 1, "")
-        self.render_dsl(ch["part2"], cid)
+        self.render_dsl(ch["part2"], cid, 1)
 
         # PART 3
         self.part(cid, 2, "")
-        self.render_dsl(ch["part3"], cid)
+        self.render_dsl(ch["part3"], cid, 2)
 
         # PART 4
         self.part(cid, 3, "")
-        self.render_dsl(ch["part4"], cid)
+        self.render_dsl(ch["part4"], cid, 3)
 
         # PART 5
         self.part(cid, 4, "")
-        self.render_dsl(ch["part5"], cid)
+        self.render_dsl(ch["part5"], cid, 4)
 
         # PART 6
         self.part(cid, 5, "")
         rev = ch["revision"]
-        if rev.get("defs"):
-            self._r('<h3 class="sub">গুরুত্বপূর্ণ সংজ্ঞা</h3><ul class="li">'
-                    + "".join(f"<li>{x}</li>" for x in rev["defs"]) + "</ul>")
-        if rev.get("formulas"):
-            self._r('<h3 class="sub">গুরুত্বপূর্ণ সূত্র</h3>'
-                    '<div class="box fbox">'
-                    + "".join(f'<div class="fx"><span class="fn">({str(k + 1)})</span>'
-                              f'<span class="fe">{x}</span></div>'
-                              for k, x in enumerate(rev["formulas"])) + "</div>")
-        if rev.get("rules"):
-            self._r('<h3 class="sub">পরীক্ষায় বেশি ব্যবহৃত নিয়ম</h3><ul class="li">'
-                    + "".join(f"<li>{x}</li>" for x in rev["rules"]) + "</ul>")
-        if rev.get("mistakes"):
-            self._r('<h3 class="sub">সাধারণ ভুল ও সতর্কতা</h3><ul class="li">'
-                    + "".join(f"<li>{x}</li>" for x in rev["mistakes"]) + "</ul>")
-        if rev.get("notes"):
-            self._r('<h3 class="sub">ধারণার সংক্ষিপ্ত পুনরালোচনা</h3><ul class="li">'
-                    + "".join(f"<li>{x}</li>" for x in rev["notes"]) + "</ul>")
+        cards = []
+        for key, title in (("defs", "গুরুত্বপূর্ণ সংজ্ঞা"), ("formulas", "গুরুত্বপূর্ণ সূত্র"),
+                           ("rules", "পরীক্ষায় বেশি ব্যবহৃত নিয়ম"),
+                           ("mistakes", "সাধারণ ভুল ও সতর্কতা"),
+                           ("notes", "ধারণার সংক্ষিপ্ত পুনরালোচনা")):
+            items = rev.get(key) or []
+            if items:
+                cards.append(f'<div class="rev-card"><h4>{title}</h4><ul>'
+                             + "".join(f"<li>{x}</li>" for x in items) + "</ul></div>")
+        if cards:
+            self._r('<div class="rev">' + "".join(cards) + "</div>")
         self._r("</section>")
 
     # ------------------------------------------------------------ assembly
@@ -454,9 +542,16 @@ class Book:
             self.chapter(ch)
         toc_rows = []
         for lvl, text, tid in self.toc:
-            cls = "l1" if lvl == 0 else "l2"
+            if lvl:
+                continue
+            cls = "l1"
+            shown = text
+            if lvl == 0:
+                m = _re.match(r"অধ্যায়\s+(\d+)\s+—\s+(.+)", text)
+                if m:
+                    shown = f'<span class="num">{m.group(1)}</span>{m.group(2)}'
             toc_rows.append(f'<div class="{cls}"><a class="row" href="#{tid}">'
-                            f'<span class="tt">{text}</span><span class="dots"></span>'
+                            f'<span class="tt">{shown}</span><span class="dots"></span>'
                             f'<span class="pg" data-t="#{tid}"></span></a></div>')
         m = self.meta
         cover = f"""
@@ -485,7 +580,11 @@ class Book:
 <div class="foot">{m['footer']}</div>
 </section>"""
         front = f'<section class="front"><h1>{m["front_title"]}</h1>{m["front"]}</section>'
-        toc = f'<section class="toc"><h1>বিষয়সূচি</h1>{"".join(toc_rows)}</section>' if m.get("toc", True) else ""
+        legend = ('<div class="toc-legend">প্রতিটি অধ্যায় 6টি অংশে সাজানো—'
+                  '<b>1</b> টপিক ও সাবটপিক · <b>2</b> বেসিক কনসেপ্ট · <b>3</b> সূত্র ও ব্যাখ্যা · '
+                  '<b>4</b> অনুশীলনীর সমাধান · <b>5</b> বোর্ড-ধাঁচ প্রশ্ন · <b>6</b> রিভিশন</div>')
+        toc = (f'<section class="toc"><h1>বিষয়সূচি</h1>{legend}{"".join(toc_rows)}</section>'
+               if m.get("toc", True) else "")
         return f"""<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
 <title>{m['title']}</title>
 <meta name="author" content="{m.get('author','')}">
