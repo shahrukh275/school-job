@@ -172,3 +172,8 @@ TIP|(g ∘ f) মানে আগে f, পরে g—উল্টো করল�
         notes=["এক-এক ও সার্বিক ফাংশনেরই বিপরীত থাকে", "y = x²-এর লেখ পরাবৃত্ত"],
     ),
 )
+
+from h01_full import PART4 as _P4, PART5 as _P5
+
+CH["part4"] = _P4
+CH["part5"] = _P5
