@@ -182,7 +182,9 @@ TIP|সমীকরণের দুই পক্ষে একই কাজ ক�
 from g05_full import PART4 as _P4, PART5 as _P5
 from merge_old import keep_old as _ko
 
-_o4 = _ko(CH["part4"], _P4)
+from g05_extra import PART4 as _PX
+CH["part4"] = _P4 + _PX
+_o4 = ""
 _o5 = _ko(CH["part5"], _P5)
-CH["part4"] = _P4 + (("\nH3|অতিরিক্ত অনুশীলনী—সংক্ষিপ্ত সমাধান\n" + _o4) if _o4.strip() else "")
+
 CH["part5"] = _P5 + (("\nH3|অতিরিক্ত বোর্ড প্রশ্ন—সংক্ষিপ্ত সমাধান\n" + _o5) if _o5.strip() else "")
