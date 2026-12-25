@@ -13,6 +13,11 @@ for i in range(1, 19):
 for _ch in chapters:
     _ch["part5"] = _ch["part5"] + EXAM_BLOCKS.get(("g", _ch["no"]), "")
 
+from board_mcq import EXTRA as _BM
+
+for _c in chapters:
+    _c["part5"] = _c["part5"] + _BM.get(("g", _c["no"]), "")
+
 META = dict(
     kicker="এসএসসি 2027 • গণিত সিরিজ",
     title="এসএসসি সাধারণ গণিত",

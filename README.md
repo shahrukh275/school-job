@@ -6,8 +6,8 @@
 
 | বই | ফাইল | পৃষ্ঠা | অধ্যায় |
 |---|---|---|---|
-| সাধারণ গণিত | [`SSC_General_Mathematics_Complete_Bangla_Guide.pdf`](SSC_General_Mathematics_Complete_Bangla_Guide.pdf) | 277 | 17 |
-| উচ্চতর গণিত | [`SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf`](SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf) | 230 | 16 |
+| সাধারণ গণিত | [`SSC_General_Mathematics_Complete_Bangla_Guide.pdf`](SSC_General_Mathematics_Complete_Bangla_Guide.pdf) | 279 | 17 |
+| উচ্চতর গণিত | [`SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf`](SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf) | 231 | 16 |
 
 ## সাধারণ গণিত — 17 অধ্যায়
 
