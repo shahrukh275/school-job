@@ -337,9 +337,29 @@ def chain(expr):
 
 
 def interp(s, ns):
+    """Evaluate `expr` spans innermost first, so helper calls may nest."""
     if "`" not in s:
         return s
-    return _re.sub(r"`([^`]+)`", lambda m: str(eval(m.group(1), {"__builtins__": {}}, ns)).replace("-", "−"), s)
+    while True:
+        ticks = [i for i, ch in enumerate(s) if ch == "`"]
+        if len(ticks) < 2:
+            return s
+        spans = sorted(
+            ((ticks[a + 1] - ticks[a], ticks[a], ticks[a + 1])
+             for a in range(len(ticks) - 1)),
+            key=lambda t: t[0],
+        )
+        done = False
+        for _, j, k in spans:
+            try:
+                val = str(eval(s[j + 1:k], {"__builtins__": {}}, ns)).replace("-", "−")
+            except Exception:
+                continue
+            s = s[:j] + val + s[k + 1:]
+            done = True
+            break
+        if not done:
+            return s
 
 
 class Book:

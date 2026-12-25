@@ -170,3 +170,9 @@ TIP|অভেদ প্রমাণে এক পক্ষ থেকে শু�
         notes=["y = sin x-এর বিস্তার 1, পর্যায় 360°", "প্রথম চতুর্ভাগে সব অনুপাত ধনাত্মক"],
     ),
 )
+
+from h07_full import PART4 as _P4, PART5 as _P5
+from merge_old import keep_old
+
+CH["part4"] = _P4 + keep_old(CH["part4"], _P4)
+CH["part5"] = _P5 + keep_old(CH["part5"], _P5)
