@@ -195,7 +195,8 @@ from merge_old import keep_old as _ko
 
 from g04_extra import PART4 as _PX
 from g04_p4_nctb import PART4 as _PN
-CH["part4"] = _PN + _PX
+from g04_p43_nctb import PART4 as _PB
+CH["part4"] = _PN + _PB
 _o4 = ""
 _o5 = _ko(CH["part5"], _P5)
 
