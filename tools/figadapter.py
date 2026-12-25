@@ -12,7 +12,7 @@ def figure(name, groups, cap=None):
         labels = groups[0]
         if any(BN_CHARS.search(x) for x in labels):
             legend = list(labels)
-            num = "১২৩৪৫৬৭৮৯"
+            num = "123456789"
             groups = [[num[i] if i < len(num) else str(i + 1) for i in range(len(labels))], groups[1]]
         argv = [";;".join(groups[0]), ";;".join(groups[1])]
     elif name in ("plot", "plot2"):
@@ -31,7 +31,7 @@ def figure(name, groups, cap=None):
         argv = [";;".join(groups[0])]
     out = _fig(name, argv)
     if legend:
-        num = "১২৩৪৫৬৭৮৯"
+        num = "123456789"
         items = " ·  ".join(f"{num[i]} = {x}" for i, x in enumerate(legend))
         strip = f'<div style="text-align:center;font-size:9pt;color:#44576b;margin-top:-1mm">{items}</div>'
         out = out.replace("</figure>", strip + "</figure>")

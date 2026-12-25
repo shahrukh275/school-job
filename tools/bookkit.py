@@ -11,12 +11,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONT = ROOT / "fonts"
 
 PART_TITLES = [
-    ("অংশ ১", "অধ্যায়ের টপিক ও সাবটপিক"),
-    ("অংশ ২", "টপিকভিত্তিক সম্পূর্ণ বেসিক কনসেপ্ট"),
-    ("অংশ ৩", "প্রয়োজনীয় সূত্র ও সূত্রের ব্যাখ্যা"),
-    ("অংশ ৪", "এনসিটিবি পাঠ্যবইয়ের উদাহরণ ও অনুশীলনীর সমাধান"),
-    ("অংশ ৫", "সংশ্লিষ্ট এসএসসি বোর্ড প্রশ্নের বিস্তারিত সমাধান"),
-    ("অংশ ৬", "অধ্যায়ভিত্তিক সংক্ষিপ্ত রিভিশন"),
+    ("অংশ 1", "অধ্যায়ের টপিক ও সাবটপিক"),
+    ("অংশ 2", "টপিকভিত্তিক সম্পূর্ণ বেসিক কনসেপ্ট"),
+    ("অংশ 3", "প্রয়োজনীয় সূত্র ও সূত্রের ব্যাখ্যা"),
+    ("অংশ 4", "এনসিটিবি পাঠ্যবইয়ের উদাহরণ ও অনুশীলনীর সমাধান"),
+    ("অংশ 5", "সংশ্লিষ্ট এসএসসি বোর্ড প্রশ্নের বিস্তারিত সমাধান"),
+    ("অংশ 6", "অধ্যায়ভিত্তিক সংক্ষিপ্ত রিভিশন"),
 ]
 
 
@@ -39,7 +39,7 @@ def css(accent="#1f3a5f", accent2="#b3541e"):
                    vertical-align: top; padding-top: 3mm; }}
   @bottom-left {{ content: string(section); font-family: BN; font-size: 7pt; color: #9aa7b6;
                  vertical-align: top; padding-top: 3.4mm; }}
-  @bottom-right {{ content: "SSC ২০২৭"; font-family: BN; font-size: 7pt; color: #9aa7b6;
+  @bottom-right {{ content: "SSC 2027"; font-family: BN; font-size: 7pt; color: #9aa7b6;
                   vertical-align: top; padding-top: 3.4mm; }}
 }}
 
@@ -207,13 +207,6 @@ hr.sep {{ border: none; border-top: 0.4pt solid #d7e1eb; margin: 5mm 0; }}
 """
 
 
-_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
-
-
-def bnify(s):
-    return s.translate(_DIGITS)
-
-
 def interp(s, ns):
     if "`" not in s:
         return s
@@ -253,8 +246,6 @@ class Book:
             tag, _, rest = raw.partition("|")
             tag = tag.strip()
             rest = interp(rest.strip(), self.ns)
-            if tag not in ("FIG", "META", "SRC"):
-                rest = bnify(rest)
 
             if tag != "F" and fbuf:
                 self._r(self._fbox(fbuf, cid))
@@ -332,7 +323,7 @@ class Book:
                 self._r(f'<p><span class="lbl">প্রয়োজনীয় সূত্র:</span> {rest}</p>')
             elif tag == "S":
                 step += 1
-                self._r(f'<div class="steps"><div class="step"><span class="sn">ধাপ {bn(step)}</span>'
+                self._r(f'<div class="steps"><div class="step"><span class="sn">ধাপ {step}</span>'
                         f'<span class="sx">{rest}</span></div></div>')
             elif tag == "A":
                 self._r(f'<div class="ans"><span class="bt">চূড়ান্ত উত্তর</span><p>{rest}</p></div>')
@@ -386,7 +377,7 @@ class Book:
         out = []
         for ln in lines:
             n += 1
-            out.append(f'<div class="fx"><span class="fn">({bn(n)})</span><span class="fe">{ln}</span></div>')
+            out.append(f'<div class="fx"><span class="fn">({str(n)})</span><span class="fe">{ln}</span></div>')
         self._fcount[cid] = n
         title = "সূত্র"
         return f'<div class="box fbox"><span class="bt">{title}</span>{"".join(out)}</div>'
@@ -396,9 +387,9 @@ class Book:
         cid = f"ch{ch['no']}"
         self._fcount = getattr(self, "_fcount", {})
         self._fcount[cid] = 0
-        self.toc.append((0, f"অধ্যায় {bn(ch['no'])} — {ch['title']}", cid))
+        self.toc.append((0, f"অধ্যায় {ch['no']} — {ch['title']}", cid))
         self._r(f'<section class="chapter" id="{cid}">')
-        self._r(f'<div class="ch-open"><div class="ch-num">অধ্যায়<span>{bn(ch["no"])}</span></div>'
+        self._r(f'<div class="ch-open"><div class="ch-num">অধ্যায়<span>{ch['no']}</span></div>'
                 f'<div class="ch-tt"><h1>{ch["title"]}</h1><div class="ch-en">{ch.get("en","")}</div></div></div>')
         if ch.get("intro"):
             self._r(f'<p class="lead">{ch["intro"]}</p>')
@@ -443,7 +434,7 @@ class Book:
         if rev.get("formulas"):
             self._r('<h3 class="sub">গুরুত্বপূর্ণ সূত্র</h3>'
                     '<div class="box fbox">'
-                    + "".join(f'<div class="fx"><span class="fn">({bn(k+1)})</span>'
+                    + "".join(f'<div class="fx"><span class="fn">({str(k + 1)})</span>'
                               f'<span class="fe">{x}</span></div>'
                               for k, x in enumerate(rev["formulas"])) + "</div>")
         if rev.get("rules"):
@@ -489,7 +480,7 @@ class Book:
 <div class="feat-row">✓ এসএসসি বোর্ড প্রশ্ন: বছর, বোর্ড ও প্রশ্ন নম্বরসহ পূর্ণ সমাধান</div>
 <div class="feat-row">✓ জ্যামিতিক চিত্র, গ্রাফ, ভেনচিত্র, সারণি ও অধ্যায়ভিত্তিক রিভিশন</div>
 </div>
-<div class="badge">এসএসসি ২০২৭ • শিক্ষক নিয়োগ প্রস্তুতি</div>
+<div class="badge">এসএসসি 2027 • শিক্ষক নিয়োগ প্রস্তুতি</div>
 </div>
 <div class="foot">{m['footer']}</div>
 </section>"""
