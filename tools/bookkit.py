@@ -148,8 +148,10 @@ ol.li li {{ margin-bottom: 2.4pt; }}
 /* ---------------- questions ---------------- */
 .q {{ margin: 5mm 0 6mm 0; padding: 0 0 0 4mm; border-left: 0.8pt solid #d3dee9;
      break-inside: auto; }}
-.q-head {{ display: flex; align-items: baseline; gap: 2.2mm; margin-bottom: 2mm;
-          border-bottom: 0.4pt solid #e3ebf3; padding-bottom: 1.4mm; }}
+.q-head {{ display: block; margin-bottom: 2mm;
+          border-bottom: 0.4pt solid #e3ebf3; padding-bottom: 1.4mm; break-after: avoid;
+          break-inside: avoid; }}
+.q-head .q-lab {{ margin-right: 2.2mm; }}
 .q-lab {{ font-family: BNS; font-size: 8.4pt; letter-spacing: 0.9pt; color: #8d9cab;
          text-transform: uppercase; }}
 .q-no {{ font-family: BNS; font-weight: 700; font-size: 13pt; color: {accent2}; }}
@@ -169,7 +171,7 @@ ol.li li {{ margin-bottom: 2.4pt; }}
           border-radius: 1mm; padding: 2mm 2.4mm; color: #5a4a26; }}
 .snote .sn-l {{ display: block; font-family: BNS; font-weight: 700; font-size: 7pt; letter-spacing: 0.4pt;
                color: #9a7b1e; margin-bottom: 1mm; }}
-.step.cont {{ padding-left: 6.4mm; }}
+.step.cont {{ padding-left: 7.4mm; text-indent: -1.6mm; }}
 .step.cont .sn {{ visibility: hidden; }}
 .method {{ margin: 2mm 0 0 0; padding: 0 0 0 0; }}
 .method .m-h {{ font-family: BNS; font-weight: 700; font-size: 9.6pt; color: {accent};
@@ -197,11 +199,9 @@ ol.li li {{ margin-bottom: 2.4pt; }}
               letter-spacing: 0.6pt; }}
 .sol-h::after {{ content: ""; flex: 1; border-top: 0.4pt solid #cfe3d7; }}
 .steps {{ margin: 1.8mm 0 2mm 0; position: relative; }}
-.step {{ display: flex; gap: 3mm; margin: 0 0 1.9mm 0; align-items: flex-start; }}
-.sn {{ flex: 0 0 6.4mm; height: 6.4mm; border: 0.5pt solid #d3a882; border-radius: 50%;
-      color: {accent2}; font-weight: 700; font-size: 8.2pt; text-align: center;
-      line-height: 5.6mm; background: #fff; }}
-.sx {{ flex: 1; text-align: left; padding-top: 0.4mm; }}
+.step {{ display: block; margin: 0 0 1.7mm 0; padding: 0; }}
+.sn {{ display: none; }}
+.sx {{ display: block; text-align: left; }}
 .sx .cl {{ display: block; padding-left: 1mm; }}
 .sx .cl.ar {{ padding-left: 5.5mm; text-indent: -4.5mm; }}
 .sx .cl.ar::before {{ content: "⇒"; color: {accent2}; font-weight: 700; padding-right: 2.2mm;
@@ -466,7 +466,7 @@ class Book:
                         f'<span class="cl ar">{x}</span>' for x in segs[1:])
                 else:
                     body = rest
-                cont = rest.strip().startswith("=")
+                cont = rest.strip().startswith(("=", "⇒", "∴"))
                 cls = "step cont" if cont else "step"
                 num = "" if cont else step
                 self._r(f'<div class="{cls}"><span class="sn">{num}</span>'
