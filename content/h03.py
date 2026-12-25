@@ -171,3 +171,9 @@ TIP|ঋণাত্মক সংখ্যা দিয়ে গুণ বা �
         notes=["<, > এ প্রান্তবিন্দু বাদ; ≤, ≥ এ অন্তর্ভুক্ত", "সংখ্যারেখায় সমাধান দেখালে ভুল ধরা সহজ হয়"],
     ),
 )
+
+from h03_full import PART4 as _P4, PART5 as _P5
+from merge_old import keep_old
+
+CH["part4"] = _P4 + keep_old(CH["part4"], _P4)
+CH["part5"] = _P5 + keep_old(CH["part5"], _P5)
