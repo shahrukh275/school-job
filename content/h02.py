@@ -170,3 +170,9 @@ TIP|আংশিক ভগ্নাংশে হরের উৎপাদক ল
         notes=["মূল-সম্পর্ক ব্যবহারে মূল বের করা লাগে না", "মূল থেকে সমীকরণ গঠনে চিহ্ন সতর্কতার সঙ্গে বসাতে হয়"],
     ),
 )
+
+from h02_full import PART4 as _P4, PART5 as _P5
+from merge_old import keep_old
+
+CH["part4"] = _P4 + keep_old(CH["part4"], _P4)
+CH["part5"] = _P5 + keep_old(CH["part5"], _P5)
