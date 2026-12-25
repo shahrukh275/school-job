@@ -211,8 +211,8 @@ TIP|√2 অমূলদ প্রমাণে প্রথমে √2 = `fr('p'
 from g01_full import PART4 as _P4, PART5 as _P5
 from merge_old import keep_old as _ko
 
-from g01_extra import PART4 as _PX
-CH["part4"] = _P4 + _PX
+from g01_p4_nctb import PART4 as _PN
+CH["part4"] = _PN
 _o4 = ""
 _o5 = _ko(CH["part5"], _P5)
 

@@ -46,3 +46,35 @@ python3 tools/build.py hmath SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf
 - `q` block labels come from the `QB` head text: anything containing বোর্ড/সৃজনশীল becomes "বোর্ড প্রশ্ন", everything else "উদাহরণ".
 - Revision lists are emitted as two-column cards; the TOC lists chapters only (parts are explained by a legend) so it fits on one page.
 - Formulas as stacked fractions use the `fr()` helper inside backticks; inline ASCII division still renders as `a/b` text.
+
+## NCTB textbook sources (verified 2025 edition)
+
+Official PDFs come from Nextcloud shares linked on
+`https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612`.
+Fetch with `curl -skL "https://drive.egovcloud.gov.bd/index.php/s/<token>/download" -o src/nctb_<token>.pdf`
+(`-k` is required; the site's certificate chain fails verification).
+
+| Book | token | pages |
+|---|---|---|
+| গণিত (নবম-দশম) | HwrCrAtDhb9K484 | 362 |
+| গণিত link-2 | xRY6S1rHN20EoMR | 390 |
+| উচ্চতর গণিত | iSz6xhjfGbQnu4G | 342 |
+| উচ্চতর গণিত link-2 | OlfWblTouy8ntja | 354 |
+
+These are scanned images: `get_text()` returns nothing. Read them by rendering
+pages to PNG (`page.get_pixmap(dpi=105)`) and viewing the image. Printed page
+number = PDF index - 4 for the general math book (index 17 shows printed 13).
+
+### Official general math chapter list (2025, printed pages)
+
+1 বাস্তব সংখ্যা 1-20, 2 সেট ও ফাংশন 21-42, 3 বীজগাণিতিক রাশি 43-74,
+4 সূচক ও লগারিদম 75-92, 5 এক চলকবিশিষ্ট সমীকরণ 93-110,
+6 রেখা, কোণ ও ত্রিভুজ 111-135, 7 ব্যবহারিক জ্যামিতি 136-151, 8 বৃত্ত 152-173,
+9 ত্রিকোণমিতিক অনুপাত 174-196, 10 দূরত্ব ও উচ্চতা 197-204,
+11 বীজগাণিতিক অনুপাত ও সমানুপাত 205-223, 12 দুই চলকবিশিষ্ট সরল সহসমীকরণ 224-248,
+13 সসীম ধারা 249-265, 14 অনুপাত, সদৃশতা ও প্রতিসমতা 266-284,
+15 ক্ষেত্রফল সম্পর্কিত উপপাদ্য ও সম্পাদ্য 285-293, 16 পরিমিতি 294-325,
+17 পরিসংখ্যান 326-344; answers 345-354.
+
+Note: there is no অর্থনীতি/আর্থিক গণিত chapter in this edition, and geometry is
+split across chapters 6, 7, 8 and 15 - our chapter list must be aligned to this.
