@@ -201,10 +201,11 @@ TIP|উপপাদ্য লেখার সময় “প্রদত্ত�
 from g10_full import PART4 as _P4, PART5 as _P5
 from merge_old import keep_old as _ko
 from board_2023_dhaka import BLOCKS as BOARD23
+from board_2023_rajshahi import BLOCKS as BOARD23R
 
 from g10_extra import PART4 as _PX
 CH["part4"] = _P4 + _PX
 _o4 = ""
 _o5 = _ko(CH["part5"], _P5)
 
-CH["part5"] = _P5 + BOARD23.get("g10", "") + (("\nH3|অতিরিক্ত বোর্ড প্রশ্ন—সংক্ষিপ্ত সমাধান\n" + _o5) if _o5.strip() else "")
+CH["part5"] = _P5 + BOARD23.get("g10", "") + BOARD23R.get("g10", "") + (("\nH3|অতিরিক্ত বোর্ড প্রশ্ন—সংক্ষিপ্ত সমাধান\n" + _o5) if _o5.strip() else "")
