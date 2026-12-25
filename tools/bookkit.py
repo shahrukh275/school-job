@@ -164,6 +164,11 @@ ol.li li {{ margin-bottom: 2.4pt; }}
 .chip.b {{ background: #f7f0fb; color: #6a3d8f; border-color: #e2d2ee; }}
 .chip.c {{ background: #fdf4e8; color: #8a4a12; border-color: #eedabc; }}
 .chip.d {{ background: #eff8f2; color: #1d5238; border-color: #cbe5d5; }}
+.snote {{ float: right; width: 40mm; margin: 0.6mm 0 2mm 4mm; font-size: 7.5pt; line-height: 1.5;
+          background: #fffcf2; border: 0.4pt solid #eddfbe; border-left: 1mm solid #c9a227;
+          border-radius: 1mm; padding: 2mm 2.4mm; color: #5a4a26; }}
+.snote .sn-l {{ display: block; font-family: BNS; font-weight: 700; font-size: 7pt; letter-spacing: 0.4pt;
+               color: #9a7b1e; margin-bottom: 1mm; }}
 .step.cont {{ padding-left: 6.4mm; }}
 .step.cont .sn {{ visibility: hidden; }}
 .method {{ margin: 2mm 0 0 0; padding: 0 0 0 0; }}
@@ -239,7 +244,8 @@ table.tb tbody tr:nth-child(even) td {{ background: #f5f8fc; }}
 figure.fig {{ margin: 4mm 0 5mm 0; text-align: center; break-inside: avoid;
              background: #fbfcfe; border: 0.3pt solid #e2eaf2; border-radius: 1.6mm;
              padding: 3mm 2mm 1mm 2mm; }}
-figure.fig figcaption {{ font-size: 8.6pt; color: #5a6b7e; margin-top: 1.6mm; }}
+figure.fig figcaption {{ font-size: 8.4pt; color: #5a6b7e; margin-top: 1.4mm; }}
+figure.fig svg {{ max-width: 84mm; height: auto; }}
 
 /* ---------------- math ---------------- */
 .frac {{ display: inline-block; vertical-align: middle; text-align: center;
@@ -385,6 +391,8 @@ class Book:
                 self._r(f'<div class="box {cls}">{bt}<p>{b.strip()}</p></div>')
             elif tag == "TIP":
                 self._r(f'<div class="box tip"><span class="bt">পরীক্ষার টিপস</span><p>{rest}</p></div>')
+            elif tag == "SN":
+                self._r(f'<div class="snote"><span class="sn-l">পার্শ্বটীকা</span>{rest}</div>')
             elif tag == "NOTE":
                 self._r(f'<div class="box note tip"><span class="bt">শিক্ষণীয় বিষয়</span><p>{rest}</p></div>')
             elif tag == "WARN":
@@ -621,7 +629,7 @@ class Book:
             items = rev.get(key) or []
             if items:
                 cards.append(f'<div class="rev-card"><h4>{title}</h4><ul>'
-                             + "".join(f"<li>{x}</li>" for x in items) + "</ul></div>")
+                             + "".join(f"<li>{interp(x, self.ns)}</li>" for x in items) + "</ul></div>")
         if cards:
             self._r('<div class="rev">' + "".join(cards) + "</div>")
         self._r("</section>")
