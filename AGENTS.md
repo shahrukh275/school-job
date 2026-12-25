@@ -78,3 +78,9 @@ number = PDF index - 4 for the general math book (index 17 shows printed 13).
 
 Note: there is no অর্থনীতি/আর্থিক গণিত chapter in this edition, and geometry is
 split across chapters 6, 7, 8 and 15 - our chapter list must be aligned to this.
+
+### Math helper gotcha
+
+`pp(x, p="2")` in `tools/mh.py` wraps the base in parentheses and adds its own
+exponent. Never append another `²`/`³` after the closing backtick: write
+`pp('3x − 2','3')` for a cube, not `pp('3x − 2')`³, which renders `(…)²)³`.
