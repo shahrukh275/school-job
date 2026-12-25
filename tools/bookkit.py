@@ -351,8 +351,11 @@ def interp(s, ns):
         )
         done = False
         for _, j, k in spans:
+            expr = s[j + 1:k]
+            if not _re.match(r"^[A-Za-z_]\w*\(", expr.strip()):
+                continue
             try:
-                val = str(eval(s[j + 1:k], {"__builtins__": {}}, ns)).replace("-", "−")
+                val = str(eval(expr, {"__builtins__": {}}, ns)).replace("-", "−")
             except Exception:
                 continue
             s = s[:j] + val + s[k + 1:]

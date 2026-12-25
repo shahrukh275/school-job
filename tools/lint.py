@@ -9,6 +9,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "content"))
 import mh  # noqa: E402
+from bookkit import interp  # noqa: E402
 
 ns = {k: getattr(mh, k) for k in dir(mh) if not k.startswith("_")}
 FIELDS = ["intro", "exam_topics", "part2", "part3", "part4", "part5"]
@@ -31,11 +32,10 @@ for f in sorted((ROOT / "content").glob("[gh]??.py")):
     chunks = []
     walk(mod.CH, f.stem, chunks)
     for path, text in chunks:
-        for m in re.finditer(r"`([^`]+)`", text):
-            expr = m.group(1)
-            try:
-                eval(expr, {"__builtins__": {}}, ns)
-            except Exception as e:
-                bad += 1
-                print(f"[{path}] {type(e).__name__}: {e}\n    expr: {expr}")
+        if "`" not in text:
+            continue
+        left = interp(text, ns)
+        for m in re.finditer(r"`([^`]+)`", left):
+            bad += 1
+            print(f"[{path}] unresolved expression\n    expr: {m.group(1)}")
 print("errors:", bad)
