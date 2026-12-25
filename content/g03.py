@@ -178,10 +178,12 @@ from board_2023_dhaka import BLOCKS as BOARD23
 from g03_p4_nctb import PART4 as _PN
 from g03_p41_nctb import PART4 as _PN1
 from g03_p42_nctb import PART4 as _PN2
+from g03_p44_nctb import PART4 as _PN4
+from g03_p43_nctb import PART4 as _PN3
 from board_2023_rajshahi import BLOCKS as BOARD23R
 
 _o4 = ""
-CH["part4"] = _PN1 + _PN2 + _PN
+CH["part4"] = _PN1 + _PN2 + _PN3 + _PN4 + _PN
 _o5 = _ko(CH["part5"], _P5)
 
 CH["part5"] = _P5 + BOARD23.get("g03", "") + BOARD23R.get("g03", "") + (("\nH3|অতিরিক্ত বোর্ড প্রশ্ন—সংক্ষিপ্ত সমাধান\n" + _o5) if _o5.strip() else "")
