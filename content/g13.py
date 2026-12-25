@@ -178,3 +178,9 @@ TIP|উন্নতি কোণ সবসময় অনুভূমিক র
         notes=["sin ও cos-এর মান কখনো 1-এর বেশি হয় না", "π রেডিয়ান = 180°"],
     ),
 )
+
+from g13_full import PART4 as _P4, PART5 as _P5
+from merge_old import keep_old
+
+CH["part4"] = _P4 + keep_old(CH["part4"], _P4)
+CH["part5"] = _P5 + keep_old(CH["part5"], _P5)

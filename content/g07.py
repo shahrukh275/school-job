@@ -172,6 +172,7 @@ TIP|যৌগিক অনুপাতে মাঝের রাশির মা
 )
 
 from g07_full import PART4 as _P4, PART5 as _P5
+from merge_old import keep_old
 
-CH["part4"] = _P4
-CH["part5"] = _P5
+CH["part4"] = _P4 + keep_old(CH["part4"], _P4)
+CH["part5"] = _P5 + keep_old(CH["part5"], _P5)
