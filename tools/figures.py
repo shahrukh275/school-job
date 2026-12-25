@@ -631,6 +631,21 @@ def elev2(args):
     return _svg(360, 245, body, None)
 
 
+def pyramid(args):
+    """Square pyramid: args = base side label, height label."""
+    A = (70, 190); B = (250, 190); C = (300, 150); D = (120, 150)
+    apex = (185, 55); foot = (185, 170)
+    body = _poly([A, B, C, D], 1.4)
+    body += _line(*apex, *A, 1.3) + _line(*apex, *B, 1.3) + _line(*apex, *C, 1.3)
+    body += _line(*apex, *D, 1.1, "#8aa0b8", "4 3")
+    body += _line(*apex, *foot, 1.0, "#8aa0b8", "4 3")
+    body += _dot(*apex) + _dot(*foot)
+    body += _t(185, 46, "P", size=11) + _t(176, 182, "O", size=10)
+    body += _t(160, 206, args[0] if args else "a", size=11, fill=ACC)
+    body += _t(196, 112, args[1] if len(args) > 1 else "h", size=11, fill=ACC)
+    return _svg(360, 225, body, None)
+
+
 FIGURES = {
     "numberline": numberline, "venn2": venn2, "venn3": venn3, "triangle": triangle,
     "rtriangle": rtriangle, "plot": plot, "sector": sector, "bar": bar, "hist": hist,
@@ -639,7 +654,7 @@ FIGURES = {
     "cyclic": cyclic, "tangent": tangent, "box": box, "cylinder": cylinder,
     "cone": cone, "sphere": sphere, "tri3": tri3, "extangle": extangle,
     "elevation": elevation, "pt2": pt2, "circle_r": circle_r, "chord": chord,
-    "tri_bh": tri_bh, "median": median, "elev2": elev2,
+    "tri_bh": tri_bh, "median": median, "elev2": elev2, "pyramid": pyramid,
 }
 
 

@@ -24,7 +24,7 @@ def figure(name, groups, cap=None):
     elif name in ("triangle", "rtriangle", "circle_angle", "twotri", "tri3", "extangle",
                   "elevation", "pt2", "angles", "parallel", "isosceles", "cyclic", "tangent",
                   "box", "cylinder", "cone", "sphere", "circle_r", "chord",
-                  "tri_bh", "median", "elev2"):
+                  "tri_bh", "median", "elev2", "pyramid"):
         argv = [g[0] for g in groups if g]
     elif name == "construct":
         argv = list(groups[0])

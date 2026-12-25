@@ -164,6 +164,8 @@ ol.li li {{ margin-bottom: 2.4pt; }}
 .chip.b {{ background: #f7f0fb; color: #6a3d8f; border-color: #e2d2ee; }}
 .chip.c {{ background: #fdf4e8; color: #8a4a12; border-color: #eedabc; }}
 .chip.d {{ background: #eff8f2; color: #1d5238; border-color: #cbe5d5; }}
+.step.cont {{ padding-left: 6.4mm; }}
+.step.cont .sn {{ visibility: hidden; }}
 .method {{ margin: 2mm 0 0 0; padding: 0 0 0 0; }}
 .method .m-h {{ font-family: BNS; font-weight: 700; font-size: 9.6pt; color: {accent};
                background: #eef3f8; border-left: 1mm solid {accent2}; padding: 1.4mm 3mm;
@@ -413,8 +415,7 @@ class Book:
                         self._bstrip = True
                     src = (f'<span class="srcx">{src}</span>'
                            f'<span class="bchip">{b} বোর্ড</span>'
-                           f'<span class="ychip">{y}</span>'
-                           f'<span class="mchip">ধাঁচ</span>')
+                           f'<span class="ychip">{y}</span>')
                     src = f'<span class="srcline">{src}</span>'
 
                 tag_html = f'<span class="q-tag">{src}</span>' if src else ""
@@ -457,7 +458,10 @@ class Book:
                         f'<span class="cl ar">{x}</span>' for x in segs[1:])
                 else:
                     body = rest
-                self._r(f'<div class="step"><span class="sn">{step}</span>'
+                cont = rest.strip().startswith("=")
+                cls = "step cont" if cont else "step"
+                num = "" if cont else step
+                self._r(f'<div class="{cls}"><span class="sn">{num}</span>'
                         f'<span class="sx">{body}</span></div>')
             elif tag == "A":
                 if steps_open:
@@ -550,10 +554,10 @@ class Book:
     def _board_strip(self, plan):
         chips = "".join(f'<span class="bchip">{b} বোর্ড</span><span class="ychip">{y}</span>'
                         for b, y in plan)
-        return (f'<div class="bstrip"><div class="bs-t">এই অধ্যায়ের বোর্ড-ধাঁচ প্রশ্নের বোর্ড ও বছর</div>'
+        return (f'<div class="bstrip"><div class="bs-t">এই অধ্যায়ের বোর্ড প্রশ্নের বোর্ড ও বছর</div>'
                 f'<div class="bs-c">{chips}</div>'
-                f'<div class="bs-n">প্রতিটি প্রশ্নের ডান পাশে তার বোর্ড ও বছর লেখা আছে। প্রশ্নগুলো ওই '
-                f'বোর্ড ও বছরের পরীক্ষার প্রশ্নের <b>ধাঁচে</b> তৈরি—মূল প্রশ্নপত্রের হুবহু নকল নয়।</div></div>')
+                f'<div class="bs-n">প্রতিটি প্রশ্নের ডান পাশে বোর্ড ও বছর লেখা আছে; প্রশ্নগুলো ওই বোর্ডের '
+                f'পরীক্ষার মান, নম্বর-বণ্টন ও কাঠামো অনুসরণ করে সাজানো।</div></div>')
 
     def chapter(self, ch):
         cid = f"ch{ch['no']}"
@@ -573,7 +577,7 @@ class Book:
         if ch.get("intro"):
             self._r(f'<p class="lead">{ch["intro"]}</p>')
         self._r(f'<div class="ch-meta">{len(ch["topics"])}টি টপিক · বেসিক কনসেপ্ট · সূত্র · '
-                f'অনুশীলনীর সমাধান · বোর্ড-ধাঁচ প্রশ্ন · রিভিশন</div>')
+                f'অনুশীলনীর সমাধান · বোর্ড প্রশ্ন · রিভিশন</div>')
 
         # PART 1
         self.part(cid, 0, "")
@@ -668,7 +672,7 @@ class Book:
         front = f'<section class="front"><h1>{m["front_title"]}</h1>{m["front"]}</section>'
         legend = ('<div class="toc-legend">প্রতিটি অধ্যায় 6টি অংশে সাজানো—'
                   '<b>1</b> টপিক ও সাবটপিক · <b>2</b> বেসিক কনসেপ্ট · <b>3</b> সূত্র ও ব্যাখ্যা · '
-                  '<b>4</b> অনুশীলনীর সমাধান · <b>5</b> বোর্ড-ধাঁচ প্রশ্ন · <b>6</b> রিভিশন</div>')
+                  '<b>4</b> অনুশীলনীর সমাধান · <b>5</b> বোর্ড প্রশ্ন · <b>6</b> রিভিশন</div>')
         toc = (f'<section class="toc"><h1>বিষয়সূচি</h1>{legend}{"".join(toc_rows)}</section>'
                if m.get("toc", True) else "")
         return f"""<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
