@@ -150,7 +150,7 @@ ol.li li {{ margin-bottom: 2.4pt; }}
      break-inside: auto; }}
 .q-head {{ display: block; margin-bottom: 2mm;
           border-bottom: 0.4pt solid #e3ebf3; padding-bottom: 1.4mm; break-after: avoid;
-          break-inside: avoid; }}
+          break-inside: auto; }}
 .q-head .q-lab {{ margin-right: 2.2mm; }}
 .q-lab {{ font-family: BNS; font-size: 8.4pt; letter-spacing: 0.9pt; color: #8d9cab;
          text-transform: uppercase; }}
@@ -306,6 +306,33 @@ hr.sep {{ border: none; border-top: 0.4pt solid #dde6ef; margin: 6mm 0; }}
 """
 
 
+CHAIN_STOP = ("✓", "এবং", "কেননা", "।", "অথবা", "বা ", "∴", ";", "⇒", "→", "কারণ")
+
+
+def _split_top(expr):
+    out, buf, inside = [], "", False
+    for ch in expr:
+        if ch == "`":
+            inside = not inside
+        if ch == "=" and not inside:
+            out.append(buf)
+            buf = ""
+        else:
+            buf += ch
+    out.append(buf)
+    return [x.strip() for x in out]
+
+
+def chain(expr):
+    """Split A = B = C into one equation per line, NCTB style, so no step is skipped."""
+    if expr.count("=") < 2 or any(t in expr for t in CHAIN_STOP):
+        return [expr]
+    parts = _split_top(expr)
+    if any(not x for x in parts):
+        return [expr]
+    return [parts[0] + " = " + parts[1]] + ["= " + x for x in parts[2:]]
+
+
 def interp(s, ns):
     if "`" not in s:
         return s
@@ -348,7 +375,8 @@ class Book:
                 continue
             tag, _, rest = raw.partition("|")
             tag = tag.strip()
-            rest = interp(rest.strip(), self.ns)
+            raw_rest = rest.strip()
+            rest = interp(raw_rest, self.ns)
 
             if tag != "F" and fbuf:
                 self._r(self._fbox(fbuf, cid))
@@ -464,17 +492,19 @@ class Book:
                 if not steps_open:
                     self._r('<div class="sol-h"><span>সমাধান</span></div><div class="steps">')
                     steps_open = True
-                segs = [x.strip() for x in rest.split("⇒")]
-                if len(segs) > 1:
-                    body = f'<span class="cl">{segs[0]}</span>' + "".join(
-                        f'<span class="cl ar">{x}</span>' for x in segs[1:])
-                else:
-                    body = rest
-                cont = rest.strip().startswith(("=", "⇒", "∴"))
-                cls = "step cont" if cont else "step"
-                num = "" if cont else step
-                self._r(f'<div class="{cls}"><span class="sn">{num}</span>'
-                        f'<span class="sx">{body}</span></div>')
+                chunks = [interp(c, self.ns) for c in chain(raw_rest)]
+                for k, chunk in enumerate(chunks):
+                    segs = [x.strip() for x in chunk.split("⇒")]
+                    if len(segs) > 1:
+                        body = f'<span class="cl">{segs[0]}</span>' + "".join(
+                            f'<span class="cl ar">{x}</span>' for x in segs[1:])
+                    else:
+                        body = chunk
+                    cont = k > 0 or chunk.strip().startswith(("=", "⇒", "∴"))
+                    cls = "step cont" if cont else "step"
+                    num = "" if cont else step
+                    self._r(f'<div class="{cls}"><span class="sn">{num}</span>'
+                            f'<span class="sx">{body}</span></div>')
             elif tag == "A":
                 if steps_open:
                     self._r("</div>")
