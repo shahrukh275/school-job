@@ -178,7 +178,9 @@ TIP|মধ্যক বের করার আগে তথ্য অবশ্�
 )
 
 from g14_full import PART4 as _P4, PART5 as _P5
-from merge_old import keep_old
+from merge_old import keep_old as _ko
 
-CH["part4"] = _P4 + keep_old(CH["part4"], _P4)
-CH["part5"] = _P5 + keep_old(CH["part5"], _P5)
+_o4 = _ko(CH["part4"], _P4)
+_o5 = _ko(CH["part5"], _P5)
+CH["part4"] = _P4 + (("\nH3|অতিরিক্ত অনুশীলনী—সংক্ষিপ্ত সমাধান\n" + _o4) if _o4.strip() else "")
+CH["part5"] = _P5 + (("\nH3|অতিরিক্ত বোর্ড প্রশ্ন—সংক্ষিপ্ত সমাধান\n" + _o5) if _o5.strip() else "")
