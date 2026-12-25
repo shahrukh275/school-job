@@ -138,6 +138,8 @@ ol.li li {{ margin-bottom: 2.4pt; }}
 .fx .fe {{ flex: 1; text-align: center; font-size: 11.2pt; }}
 .ex {{ background: #f1f8f3; border-left: 1.6mm solid #2c6b4a; }}
 .ex .bt {{ color: #1d5238; }}
+.ex-l {{ position: relative; padding-left: 4.4mm; margin: 0 0 1mm 0; }}
+.ex-l::before {{ content: "›"; position: absolute; left: 0; color: #2c6b4a; font-weight: 700; }}
 .tip {{ background: #fdf9e9; border: 0.4pt dashed #d9bd60; font-size: 9.4pt; }}
 .tip .bt {{ color: #856a12; }}
 .warn {{ background: #fdf1ee; border-left: 1.6mm solid #b3452e; }}
@@ -306,7 +308,8 @@ hr.sep {{ border: none; border-top: 0.4pt solid #dde6ef; margin: 6mm 0; }}
 """
 
 
-CHAIN_STOP = ("✓", "এবং", "কেননা", "।", "অথবা", "বা ", "∴", ";", "⇒", "→", "কারণ")
+CHAIN_STOP = ("✓", "এবং", "কেননা", "।", "অথবা", "বা ", "∴", ";", "⇒", "→", "কারণ",
+              ",", "তাহলে", "সুতরাং", "অর্থাৎ", "হলে", "পাই", ":")
 
 
 def _split_top(expr):
@@ -413,12 +416,20 @@ class Book:
             elif tag == "H4":
                 self._r(f'<h3 class="sub">{rest}</h3>')
             elif tag in ("DEF", "BOX", "EX", "ALT"):
-                t, sep, b = rest.partition("|")
+                t, sep, b = raw_rest.partition("|")
                 if not sep:
-                    t, b = ("সহজ বিকল্প পদ্ধতি" if tag == "ALT" else ""), rest
+                    t, b = ("সহজ বিকল্প পদ্ধতি" if tag == "ALT" else ""), raw_rest
                 cls = {"DEF": "def", "BOX": "def", "EX": "ex", "ALT": "alt"}[tag]
                 bt = f'<span class="bt">{t.strip()}</span>' if t.strip() else ""
-                self._r(f'<div class="box {cls}">{bt}<p>{b.strip()}</p></div>')
+                if tag == "EX":
+                    ex_lines = []
+                    for sent in _re.split(r"(?<=।)|(?<=\?)|(?=\u09b8\u09c1\u09a4\u09b0\u09be\u0982)|(?=\u2234)", b.strip()):
+                        if sent.strip():
+                            ex_lines += chain(sent.strip())
+                    body = "".join(f'<div class="ex-l">{interp(x, self.ns)}</div>' for x in ex_lines)
+                    self._r(f'<div class="box {cls}">{bt}{body}</div>')
+                else:
+                    self._r(f'<div class="box {cls}">{bt}<p>{interp(b.strip(), self.ns)}</p></div>')
             elif tag == "TIP":
                 self._r(f'<div class="box tip"><span class="bt">পরীক্ষার টিপস</span><p>{rest}</p></div>')
             elif tag == "WARN":
@@ -427,8 +438,6 @@ class Book:
                 self._r(f'<div class="snote"><span class="sn-l">পার্শ্বটীকা</span>{rest}</div>')
             elif tag == "NOTE":
                 self._r(f'<div class="box note tip"><span class="bt">শিক্ষণীয় বিষয়</span><p>{rest}</p></div>')
-            elif tag == "WARN":
-                self._r(f'<div class="box warn"><span class="bt">সাধারণ ভুল</span><p>{rest}</p></div>')
             elif tag == "F":
                 fbuf.append(rest)
             elif tag == "QB":
