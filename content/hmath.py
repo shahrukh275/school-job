@@ -1,5 +1,6 @@
 import importlib
 
+from exam_blocks import BLOCKS as EXAM_BLOCKS
 from front import FRONT_COMMON
 
 chapters = []
@@ -8,6 +9,9 @@ for i in range(1, 19):
         chapters.append(importlib.import_module(f"h{i:02d}").CH)
     except ModuleNotFoundError:
         pass
+
+for _ch in chapters:
+    _ch["part5"] = _ch["part5"] + EXAM_BLOCKS.get(("h", _ch["no"]), "")
 
 META = dict(
     kicker="এসএসসি 2027 • উচ্চতর গণিত সিরিজ",

@@ -21,7 +21,10 @@ def figure(name, groups, cap=None):
         argv = [";;".join(groups[0])]
     elif name == "numberline":
         argv = list(groups[0]) + (list(groups[1]) if len(groups) > 1 else [])
-    elif name in ("triangle", "rtriangle", "circle_angle", "twotri"):
+    elif name in ("triangle", "rtriangle", "circle_angle", "twotri", "tri3", "extangle",
+                  "elevation", "pt2", "angles", "parallel", "isosceles", "cyclic", "tangent",
+                  "box", "cylinder", "cone", "sphere", "circle_r", "chord",
+                  "tri_bh", "median", "elev2"):
         argv = [g[0] for g in groups if g]
     elif name == "construct":
         argv = list(groups[0])

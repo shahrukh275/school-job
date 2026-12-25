@@ -58,11 +58,12 @@ def _dot(x, y, r=2.6, col=INK):
     return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{col}"/>'
 
 
-def _arc(cx, cy, r, a1, a2, col=ACC, w=1.2):
+def _arc(cx, cy, r, a1, a2, col=ACC, w=1.2, sweep=None):
     x1, y1 = cx + r * math.cos(math.radians(a1)), cy - r * math.sin(math.radians(a1))
     x2, y2 = cx + r * math.cos(math.radians(a2)), cy - r * math.sin(math.radians(a2))
     large = 1 if abs(a2 - a1) > 180 else 0
-    sweep = 1 if a2 > a1 else 0
+    if sweep is None:
+        sweep = 1 if a2 > a1 else 0
     return (f'<path d="M{x1:.1f},{y1:.1f} A{r:.1f},{r:.1f} 0 {large},{sweep} {x2:.1f},{y2:.1f}" '
             f'fill="none" stroke="{col}" stroke-width="{w}"/>')
 
@@ -356,11 +357,289 @@ def construct(args):
     return _svg(370, 225, body, None)
 
 
+# ---------------------------------------------------------------- geometry helpers
+
+def angles(args):
+    """Angles on a straight line: args = label of acute angle, label of obtuse angle."""
+    O = (150, 150)
+    body = _line(20, 150, 300, 150, 1.4)
+    body += _line(*O, 260, 55, 1.4)
+    body += _arc(*O, 42, 0, 66, sweep=0)
+    body += _arc(*O, 60, 66, 180, sweep=0)
+    body += _dot(*O)
+    body += _t(O[0] - 8, O[1] + 18, "O", size=11)
+    body += _t(40, 132, "A", size=11) + _t(292, 132, "B", size=11)
+    body += _t(248, 42, "C", size=11)
+    body += _t(200, 128, args[0] if args else "x", size=11, fill=ACC)
+    body += _t(85, 118, args[1] if len(args) > 1 else "y", size=11, fill=ACC)
+    return _svg(320, 190, body, None)
+
+
+def parallel(args):
+    """Two parallel lines cut by a transversal: args = upper angle label, lower label."""
+    body = _line(20, 70, 320, 70, 1.5)
+    body += _line(20, 170, 320, 170, 1.5)
+    body += _line(90, 30, 250, 210, 1.4)
+    body += _t(24, 62, "P", size=10, fill="#7a8b9c")
+    body += _t(24, 162, "Q", size=10, fill="#7a8b9c")
+    body += _arc(158, 70, 30, 0, 62, sweep=0)
+    body += _arc(200, 170, 34, 180, 242, sweep=1)
+    body += _t(196, 52, args[0] if args else "x", size=11, fill=ACC)
+    body += _t(160, 196, args[1] if len(args) > 1 else "y", size=11, fill=ACC)
+    return _svg(340, 220, body, None)
+
+
+def isosceles(args):
+    """Isosceles triangle with apex angle label and base angle label."""
+    A = (160, 40); B = (55, 180); C = (265, 180)
+    body = _poly([A, B, C])
+    body += _arc(*A, 34, 250, 290)
+    body += _arc(*B, 34, 8, 52)
+    body += _dot(*A) + _dot(*B) + _dot(*C)
+    body += _t(A[0], A[1] - 12, "A") + _t(B[0] - 14, B[1] + 16, "B") + _t(C[0] + 14, C[1] + 16, "C")
+    body += _t(A[0], A[1] + 46, args[0] if args else "40", size=11, fill=ACC)
+    body += _t(B[0] + 44, B[1] - 10, args[1] if len(args) > 1 else "70", size=11, fill=ACC)
+    return _svg(320, 210, body, None)
+
+
+def cyclic(args):
+    """Cyclic quadrilateral ABCD with opposite angle labels."""
+    cx, cy, r = 155, 145, 100
+    pts = [(-140, ), ]
+    import math as _m
+    A = (cx + r * _m.cos(_m.radians(120)), cy - r * _m.sin(_m.radians(120)))
+    B = (cx + r * _m.cos(_m.radians(35)), cy - _m.sin(_m.radians(35)) * r)
+    C = (cx + r * _m.cos(_m.radians(-60)), cy - _m.sin(_m.radians(-60)) * r)
+    D = (cx + r * _m.cos(_m.radians(200)), cy - _m.sin(_m.radians(200)) * r)
+    body = _circle(cx, cy, r)
+    body += _poly([A, B, C, D], 1.3)
+    body += _dot(*A) + _dot(*B) + _dot(*C) + _dot(*D)
+    body += _t(A[0] - 4, A[1] - 10, "A") + _t(B[0] + 12, B[1] - 4, "B")
+    body += _t(C[0] + 8, C[1] + 14, "C") + _t(D[0] - 14, D[1] + 10, "D")
+    body += _t(cx - 46, cy - 66, args[0] if args else "70", size=11, fill=ACC)
+    body += _t(cx + 44, cy + 62, args[1] if len(args) > 1 else "110", size=11, fill=ACC)
+    return _svg(320, 300, body, None)
+
+
+def tangent(args):
+    """Circle with external point P, tangent PT and radius OT; args = r label, OP label."""
+    cx, cy, r = 130, 150, 62
+    P = (300, 150)
+    # tangent point T on the circle: OT ⟂ PT
+    d = P[0] - cx
+    tx = cx + r * r / d
+    ty = cy - r * math.sqrt(1 - (r / d) ** 2)
+    body = _circle(cx, cy, r)
+    body += _line(cx, cy, *P, 1.1, "#8aa0b8", "4 3")
+    body += _line(cx, cy, tx, ty, 1.4)
+    body += _line(tx, ty, *P, 1.4, ACC)
+    body += f'<rect x="{tx - 2:.1f}" y="{ty - 10:.1f}" width="10" height="10" fill="none" stroke="{ACC}" stroke-width="1"/>'
+    body += _dot(cx, cy) + _dot(tx, ty) + _dot(*P)
+    body += _t(cx - 8, cy + 18, "O", size=11)
+    body += _t(tx - 10, ty - 10, "T", size=11)
+    body += _t(P[0] + 10, P[1] + 6, "P", size=11)
+    body += _t((cx + tx) / 2, (cy + ty) / 2 - 8, args[0] if args else "r", size=11, fill=ACC)
+    body += _t((cx + P[0]) / 2, cy + 18, args[1] if len(args) > 1 else "d", size=11)
+    return _svg(340, 300, body, None)
+
+
+def box(args):
+    """Cuboid: args = length, width, height labels."""
+    x, y, w, h, d = 60, 90, 170, 95, 55
+    front = [(x, y), (x + w, y), (x + w, y + h), (x, y + h)]
+    back = [(x + d, y - d), (x + w + d, y - d), (x + w + d, y + h - d), (x + d, y + h - d)]
+    body = _poly(back, 1.2, "#8aa0b8") + _poly(front, 1.5)
+    for i in range(4):
+        body += _line(*front[i], *back[i], 1.1, "#8aa0b8")
+    body += _t(x + w / 2, y + h + 20, args[0] if args else "l", size=11, fill=ACC)
+    body += _t(x + w + 30, y + h + 8, args[1] if len(args) > 1 else "b", size=11, fill=ACC)
+    body += _t(x - 14, y + h / 2, args[2] if len(args) > 2 else "h", size=11, fill=ACC)
+    return _svg(360, 240, body, None)
+
+
+def cylinder(args):
+    """Cylinder: args = radius label, height label."""
+    cx, top, bot, rx = 160, 60, 200, 70
+    body = (f'<ellipse cx="{cx}" cy="{top}" rx="{rx}" ry="22" fill="{FILL}" stroke="{INK}" stroke-width="1.4"/>')
+    body += f'<path d="M{cx - rx},{top} L{cx - rx},{bot} A{rx},22 0 0,0 {cx + rx},{bot} L{cx + rx},{top}" fill="none" stroke="{INK}" stroke-width="1.4"/>'
+    body += _line(cx, top, cx + rx, top, 1.1, "#8aa0b8", "4 3")
+    body += _dot(cx, top) + _t(cx - 8, top + 4, "O", size=10)
+    body += _t(cx + rx / 2, top - 8, args[0] if args else "r", size=11, fill=ACC)
+    body += _t(cx + rx + 22, (top + bot) / 2, args[1] if len(args) > 1 else "h", size=11, fill=ACC)
+    return _svg(340, 250, body, None)
+
+
+def cone(args):
+    """Cone: args = radius label, height label, slant label."""
+    apex = (160, 40); left = (85, 195); right = (235, 195)
+    body = _poly([apex, left, right], 1.4)
+    body += f'<ellipse cx="160" cy="195" rx="75" ry="20" fill="{FILL}" stroke="{INK}" stroke-width="1.2"/>'
+    body += _line(160, 40, 160, 195, 1.0, "#8aa0b8", "4 3")
+    body += _dot(160, 195)
+    body += _t(152, 212, "O", size=10)
+    body += _t(200, 205, args[0] if args else "r", size=11, fill=ACC)
+    body += _t(146, 130, args[1] if len(args) > 1 else "h", size=11, fill=ACC)
+    body += _t(212, 110, args[2] if len(args) > 2 else "l", size=11)
+    return _svg(330, 240, body, None)
+
+
+def sphere(args):
+    """Sphere: args = radius label."""
+    cx, cy, r = 150, 130, 85
+    body = _circle(cx, cy, r, FILL)
+    body += (f'<ellipse cx="{cx}" cy="{cy}" rx="{r}" ry="26" fill="none" stroke="{INK}" '
+             f'stroke-width="1" stroke-dasharray="4 3"/>')
+    body += _line(cx, cy, cx + r, cy, 1.1, "#8aa0b8", "4 3")
+    body += _dot(cx, cy) + _t(cx - 8, cy + 16, "O", size=10)
+    body += _t(cx + r / 2, cy - 8, args[0] if args else "r", size=11, fill=ACC)
+    return _svg(310, 250, body, None)
+
+
+def tri3(args):
+    """Triangle with the three angle labels at the vertices."""
+    A = (160, 42); B = (50, 185); C = (285, 185)
+    body = _poly([A, B, C])
+    body += _arc(*A, 40, 244, 296, sweep=0)
+    body += _arc(*B, 40, 0, 56, sweep=0)
+    body += _arc(*C, 40, 124, 180, sweep=0)
+    body += _dot(*A) + _dot(*B) + _dot(*C)
+    body += _t(A[0], A[1] - 12, "A") + _t(B[0] - 14, B[1] + 16, "B") + _t(C[0] + 14, C[1] + 16, "C")
+    body += _t(A[0], A[1] + 52, args[0] if args else "x", size=11, fill=ACC)
+    body += _t(B[0] + 56, B[1] - 12, args[1] if len(args) > 1 else "y", size=11, fill=ACC)
+    body += _t(C[0] - 56, C[1] - 12, args[2] if len(args) > 2 else "z", size=11, fill=ACC)
+    return _svg(330, 215, body, None)
+
+
+def extangle(args):
+    """Triangle ABC with BC produced to D; labels for angle at A, B and exterior angle at C."""
+    A = (150, 40); B = (60, 180); C = (240, 180); D = (320, 180)
+    body = _poly([A, B, C])
+    body += _line(*C, *D, 1.1, "#8aa0b8", "5 3")
+    body += _arc(*A, 36, 244, 296, sweep=0)
+    body += _arc(*B, 36, 0, 52, sweep=0)
+    body += _arc(*C, 40, -46, 0, sweep=1)
+    body += _dot(*A) + _dot(*B) + _dot(*C) + _dot(*D)
+    body += _t(A[0], A[1] - 12, "A") + _t(B[0] - 14, B[1] + 16, "B")
+    body += _t(C[0] - 4, C[1] + 18, "C") + _t(D[0] + 10, D[1] + 16, "D")
+    body += _t(A[0], A[1] + 48, args[0] if args else "50", size=11, fill=ACC)
+    body += _t(B[0] + 48, B[1] - 12, args[1] if len(args) > 1 else "60", size=11, fill=ACC)
+    body += _t(C[0] + 44, C[1] - 16, args[2] if len(args) > 2 else "x", size=11, fill=ACC)
+    return _svg(360, 215, body, None)
+
+
+def elevation(args):
+    """Height and distance: vertical object, observer on the ground, angle of elevation."""
+    base = (60, 200); foot = (250, 200); top = (250, 60)
+    body = _line(20, 200, 320, 200, 1.4)
+    body += _line(*foot, *top, 1.6, ACC)
+    body += _line(*base, *top, 1.2, INK, "4 3")
+    body += _arc(*base, 62, 0, 27, sweep=0)
+    body += _dot(*base) + _dot(*foot)
+    body += _t(252, 56, "A", size=11) + _t(244, 216, "B", size=11) + _t(52, 216, "C", size=11)
+    body += _t(262, 134, args[0] if args else "h", size=11, fill=ACC)
+    body += _t(156, 216, args[1] if len(args) > 1 else "d", size=11)
+    body += _t(96, 186, args[2] if len(args) > 2 else "θ", size=11, fill=ACC)
+    return _svg(340, 240, body, None)
+
+
+def pt2(args):
+    """Two points on a coordinate plane joined by a segment; args = P label, Q label."""
+    ox, oy = 60, 230
+    body = _line(ox, oy, 330, oy, 1.0, "#8aa0b8") + _line(ox, oy, ox, 20, 1.0, "#8aa0b8")
+    body += _t(334, oy + 4, "x", size=10) + _t(ox - 12, 22, "y", size=10)
+    P = (ox + 70, oy - 60); Q = (ox + 230, oy - 150)
+    body += _line(*P, *Q, 1.5, ACC)
+    body += _line(P[0], P[1], Q[0], P[1], 1.0, "#8aa0b8", "4 3")
+    body += _line(Q[0], P[1], Q[0], Q[1], 1.0, "#8aa0b8", "4 3")
+    body += _dot(*P) + _dot(*Q)
+    body += _t(P[0], P[1] + 18, args[0] if args else "P", size=11)
+    body += _t(Q[0] + 14, Q[1] - 4, args[1] if len(args) > 1 else "Q", size=11)
+    return _svg(350, 260, body, None)
+
+
+def circle_r(args):
+    """Circle with centre O and a labelled radius."""
+    cx, cy, r = 150, 145, 95
+    body = _circle(cx, cy, r)
+    body += _line(cx, cy, cx + r, cy, 1.1, "#8aa0b8", "4 3")
+    body += _dot(cx, cy) + _t(cx - 8, cy + 16, "O", size=10)
+    body += _t(cx + r / 2, cy - 8, args[0] if args else "r", size=11, fill=ACC)
+    return _svg(310, 300, body, None)
+
+
+def chord(args):
+    """Circle with a chord and the perpendicular distance from the centre."""
+    cx, cy, r = 150, 150, 95
+    y = cy - 35
+    half = math.sqrt(r * r - 35 * 35)
+    A = (cx - half, y); B = (cx + half, y)
+    body = _circle(cx, cy, r)
+    body += _line(*A, *B, 1.4)
+    body += _line(cx, cy, cx, y, 1.1, "#8aa0b8", "4 3")
+    body += f'<rect x="{cx - 8}" y="{y}" width="8" height="8" fill="none" stroke="{ACC}" stroke-width="1"/>'
+    body += _dot(cx, cy) + _dot(*A) + _dot(*B)
+    body += _t(cx - 8, cy + 16, "O", size=10)
+    body += _t(A[0] - 10, A[1] - 6, "A", size=10) + _t(B[0] + 10, B[1] - 6, "B", size=10)
+    body += _t(cx - 14, cy - 12, args[0] if args else "d", size=10, fill=ACC)
+    body += _t(cx + half / 2, y - 8, args[1] if len(args) > 1 else "AB", size=10)
+    return _svg(310, 300, body, None)
+
+
+def tri_bh(args):
+    """Triangle with base b and dashed altitude h."""
+    B, C, A = (50, 200), (300, 200), (215, 60)
+    foot = (215, 200)
+    body = _poly([A, B, C])
+    body += _line(*A, *foot, 1.0, "#8aa0b8", "4 3")
+    body += f'<rect x="215" y="188" width="12" height="12" fill="none" stroke="{ACC}" stroke-width="1"/>'
+    body += _dot(*A) + _dot(*B) + _dot(*C)
+    body += _t(A[0], A[1] - 10, "A") + _t(B[0] - 12, B[1] + 16, "B") + _t(C[0] + 12, C[1] + 16, "C")
+    body += _t((B[0] + C[0]) / 2, 220, args[0] if args else "b", size=11, fill=ACC)
+    body += _t(226, 136, args[1] if len(args) > 1 else "h", size=11, fill=ACC)
+    return _svg(350, 240, body, None)
+
+
+def median(args):
+    """Triangle ABC with median AD to the midpoint D of BC."""
+    A = (150, 45); B = (55, 185); C = (285, 185)
+    D = ((B[0] + C[0]) / 2, 185)
+    body = _poly([A, B, C])
+    body += _line(*A, *D, 1.3, ACC)
+    body += _dot(*A) + _dot(*B) + _dot(*C) + _dot(*D)
+    body += _t(A[0], A[1] - 10, "A") + _t(B[0] - 14, B[1] + 16, "B")
+    body += _t(C[0] + 14, C[1] + 16, "C") + _t(D[0], D[1] + 16, "D", size=10)
+    body += _t(105, 126, args[0] if args else "c", size=11) + _t(228, 120, args[1] if len(args) > 1 else "b", size=11)
+    body += _t(120, 206, args[2] if len(args) > 2 else "a/2", size=10, fill=ACC)
+    return _svg(340, 220, body, None)
+
+
+def elev2(args):
+    """Tower seen from two points on opposite sides: args = height, angle A, angle B."""
+    foot = (170, 205); top = (170, 55); left = (45, 205); right = (315, 205)
+    body = _line(20, 205, 340, 205, 1.4)
+    body += _line(*foot, *top, 1.8, ACC)
+    body += _line(*left, *top, 1.1, INK, "4 3")
+    body += _line(*right, *top, 1.1, INK, "4 3")
+    body += _arc(*left, 55, 0, 35, sweep=0)
+    body += _arc(*right, 55, 145, 180, sweep=0)
+    body += _dot(*left) + _dot(*right) + _dot(*foot)
+    body += _t(178, 50, "P", size=11) + _t(160, 221, "O", size=10)
+    body += _t(36, 221, "A", size=11) + _t(324, 221, "B", size=11)
+    body += _t(182, 132, args[0] if args else "h", size=11, fill=ACC)
+    body += _t(84, 190, args[1] if len(args) > 1 else "45°", size=11, fill=ACC)
+    body += _t(262, 190, args[2] if len(args) > 2 else "30°", size=11, fill=ACC)
+    return _svg(360, 245, body, None)
+
+
 FIGURES = {
     "numberline": numberline, "venn2": venn2, "venn3": venn3, "triangle": triangle,
     "rtriangle": rtriangle, "plot": plot, "sector": sector, "bar": bar, "hist": hist,
     "vectors": vectors, "circle_angle": circle_angle, "plot2": plot2, "construct": construct,
-    "twotri": twotri,
+    "twotri": twotri, "angles": angles, "parallel": parallel, "isosceles": isosceles,
+    "cyclic": cyclic, "tangent": tangent, "box": box, "cylinder": cylinder,
+    "cone": cone, "sphere": sphere, "tri3": tri3, "extangle": extangle,
+    "elevation": elevation, "pt2": pt2, "circle_r": circle_r, "chord": chord,
+    "tri_bh": tri_bh, "median": median, "elev2": elev2,
 }
 
 

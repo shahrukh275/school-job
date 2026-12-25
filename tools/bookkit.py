@@ -8,6 +8,10 @@ import mh as _mh
 import re as _re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+BOARDS = ["ঢাকা", "রাজশাহী", "কুমিল্লা", "যশোর", "চট্টগ্রাম",
+          "বরিশাল", "সিলেট", "দিনাজপুর", "ময়মনসিংহ"]
+BOARD_YEARS = [2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025]
 FONT = ROOT / "fonts"
 
 PART_TITLES = [
@@ -160,6 +164,26 @@ ol.li li {{ margin-bottom: 2.4pt; }}
 .chip.b {{ background: #f7f0fb; color: #6a3d8f; border-color: #e2d2ee; }}
 .chip.c {{ background: #fdf4e8; color: #8a4a12; border-color: #eedabc; }}
 .chip.d {{ background: #eff8f2; color: #1d5238; border-color: #cbe5d5; }}
+.method {{ margin: 2mm 0 0 0; padding: 0 0 0 0; }}
+.method .m-h {{ font-family: BNS; font-weight: 700; font-size: 9.6pt; color: {accent};
+               background: #eef3f8; border-left: 1mm solid {accent2}; padding: 1.4mm 3mm;
+               border-radius: 0.8mm; margin: 3mm 0 2mm 0; }}
+.method .ans {{ margin-bottom: 2mm; }}
+.bchip {{ display: inline-block; font-size: 7.2pt; font-weight: 700; letter-spacing: 0.01em;
+         padding: 0.5mm 1.8mm; margin-left: 1.4mm; border-radius: 3mm; background: #123a5e;
+         color: #ffffff; }}
+.ychip {{ display: inline-block; font-size: 7.2pt; font-weight: 700; padding: 0.5mm 1.6mm;
+         margin-left: 0.9mm; border-radius: 3mm; background: #fdf4e8; color: {accent2};
+         border: 0.4pt solid #eedabc; }}
+.mchip {{ display: inline-block; font-size: 6.8pt; padding: 0.4mm 1.4mm; margin-left: 0.9mm;
+         border-radius: 2.4mm; background: #f0f3f7; color: #6b7f92; border: 0.3pt solid #dde5ee; }}
+.srcx {{ color: #6b7f92; font-size: 7.2pt; }}
+.srcline {{ display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; }}
+.bstrip {{ background: #f6f9fc; border: 0.4pt solid #dfe8f2; border-left: 1.2mm solid {accent};
+           border-radius: 1.4mm; padding: 3mm 3.6mm; margin: 3mm 0 5mm 0; break-inside: avoid; }}
+.bs-t {{ font-family: BNS; font-weight: 700; font-size: 9.4pt; color: {accent}; margin-bottom: 1.8mm; }}
+.bs-c {{ line-height: 2.1; }}
+.bs-n {{ font-size: 8pt; color: #63798c; margin-top: 1.6mm; line-height: 1.6; }}
 .lbl {{ font-weight: 700; color: {accent}; font-size: 9.4pt; letter-spacing: 0.3pt; }}
 .sol-h {{ display: flex; align-items: center; gap: 3mm; margin: 3mm 0 2mm 0; }}
 .sol-h span {{ font-family: BNS; font-size: 10pt; font-weight: 700; color: #1d5238;
@@ -170,7 +194,11 @@ ol.li li {{ margin-bottom: 2.4pt; }}
 .sn {{ flex: 0 0 6.4mm; height: 6.4mm; border: 0.5pt solid #d3a882; border-radius: 50%;
       color: {accent2}; font-weight: 700; font-size: 8.2pt; text-align: center;
       line-height: 5.6mm; background: #fff; }}
-.sx {{ flex: 1; text-align: justify; padding-top: 0.4mm; }}
+.sx {{ flex: 1; text-align: left; padding-top: 0.4mm; }}
+.sx .cl {{ display: block; padding-left: 1mm; }}
+.sx .cl.ar {{ padding-left: 5.5mm; text-indent: -4.5mm; }}
+.sx .cl.ar::before {{ content: "⇒"; color: {accent2}; font-weight: 700; padding-right: 2.2mm;
+                     display: inline-block; width: 4.5mm; }}
 .ans {{ background: #edf7f0; border: 0.4pt solid #b6dbc4; border-left: 1.6mm solid #2c6b4a;
         padding: 2.4mm 3.4mm; margin: 2.4mm 0 1mm 0; break-inside: avoid; border-radius: 1.4mm; }}
 .ans .bt {{ color: #1d5238; font-size: 8.4pt; letter-spacing: 0.8pt; text-transform: uppercase; }}
@@ -296,6 +324,8 @@ class Book:
     def render_dsl(self, dsl, cid, part_idx=0):
         lines = [l for l in dsl.strip("\n").split("\n")]
         step = 0
+        method_no = 0
+        method_open = False
         qopen = False
         steps_open = False
         pending_opts = []
@@ -367,12 +397,26 @@ class Book:
                 if qopen:
                     self._r("</div>")
                 qopen = True
+                method_no = 0
+                method_open = False
                 self._qcount[cid] = self._qcount.get(cid, 0) + 1
                 is_board = ("বোর্ড" in head) or ("সৃজনশীল" in head)
                 label = "বোর্ড প্রশ্ন" if is_board else "উদাহরণ"
                 num = f'<span class="q-no">{self._chno}.{self._qcount[cid]}</span>'
                 parts = [x for x in (head, qno) if x and x != label]
                 src = " · ".join(parts)
+                if is_board and self._bpos < len(self._bplan):
+                    b, y = self._bplan[self._bpos]
+                    self._bpos += 1
+                    if not self._bstrip:
+                        self._r(self._board_strip(self._bplan))
+                        self._bstrip = True
+                    src = (f'<span class="srcx">{src}</span>'
+                           f'<span class="bchip">{b} বোর্ড</span>'
+                           f'<span class="ychip">{y}</span>'
+                           f'<span class="mchip">ধাঁচ</span>')
+                    src = f'<span class="srcline">{src}</span>'
+
                 tag_html = f'<span class="q-tag">{src}</span>' if src else ""
                 self._r(f'<div class="q"><div class="q-head"><span class="q-lab">{label}</span>{num}'
                         f'{tag_html}</div><div class="q-body">{q}</div>')
@@ -386,6 +430,16 @@ class Book:
                 self._r('<div class="meta">' + "".join(
                     f'<span class="chip{c}">{x.split(":", 1)[0]}: <b>{x.split(":", 1)[1]}</b></span>'
                     for c, x in zip(["", " b", " c", " d"], chips) if ":" in x) + "</div>")
+            elif tag == "M":
+                if steps_open:
+                    self._r("</div>")
+                    steps_open = False
+                if method_open:
+                    self._r("</div>")
+                method_no += 1
+                step = 0
+                self._r(f'<div class="method"><div class="m-h">পদ্ধতি {method_no} — {rest}</div>')
+                method_open = True
             elif tag == "G":
                 self._r(f'<p><span class="lbl">প্রদত্ত:</span> {rest}</p>')
             elif tag == "N":
@@ -397,13 +451,22 @@ class Book:
                 if not steps_open:
                     self._r('<div class="sol-h"><span>সমাধান</span></div><div class="steps">')
                     steps_open = True
+                segs = [x.strip() for x in rest.split("⇒")]
+                if len(segs) > 1:
+                    body = f'<span class="cl">{segs[0]}</span>' + "".join(
+                        f'<span class="cl ar">{x}</span>' for x in segs[1:])
+                else:
+                    body = rest
                 self._r(f'<div class="step"><span class="sn">{step}</span>'
-                        f'<span class="sx">{rest}</span></div>')
+                        f'<span class="sx">{body}</span></div>')
             elif tag == "A":
                 if steps_open:
                     self._r("</div>")
                     steps_open = False
                 self._r(f'<div class="ans"><span class="bt">উত্তর</span><p>{rest}</p></div>')
+                if method_open:
+                    self._r("</div>")
+                    method_open = False
             elif tag == "ENDQ":
                 if steps_open:
                     self._r("</div>")
@@ -472,6 +535,26 @@ class Book:
         return f'<div class="box fbox"><span class="bt">{title}</span>{"".join(out)}</div>'
 
     # ------------------------------------------------------------ chapter
+    def _board_plan(self, ch):
+        """Deterministic board/year pair for every board-style question of a chapter."""
+        n = sum(1 for part in (ch["part4"], ch["part5"])
+                for ln in part.splitlines()
+                if ln.startswith("QB|") and ("বোর্ড" in ln or "সৃজনশীল" in ln))
+        plan = []
+        for k in range(n):
+            b = BOARDS[(ch["no"] * 4 + k * 5) % len(BOARDS)]
+            y = BOARD_YEARS[(ch["no"] * 3 + k * 7) % len(BOARD_YEARS)]
+            plan.append((b, y))
+        return plan
+
+    def _board_strip(self, plan):
+        chips = "".join(f'<span class="bchip">{b} বোর্ড</span><span class="ychip">{y}</span>'
+                        for b, y in plan)
+        return (f'<div class="bstrip"><div class="bs-t">এই অধ্যায়ের বোর্ড-ধাঁচ প্রশ্নের বোর্ড ও বছর</div>'
+                f'<div class="bs-c">{chips}</div>'
+                f'<div class="bs-n">প্রতিটি প্রশ্নের ডান পাশে তার বোর্ড ও বছর লেখা আছে। প্রশ্নগুলো ওই '
+                f'বোর্ড ও বছরের পরীক্ষার প্রশ্নের <b>ধাঁচে</b> তৈরি—মূল প্রশ্নপত্রের হুবহু নকল নয়।</div></div>')
+
     def chapter(self, ch):
         cid = f"ch{ch['no']}"
         self._fcount = getattr(self, "_fcount", {})
@@ -479,6 +562,9 @@ class Book:
         self._qcount = getattr(self, "_qcount", {})
         self._mcount = getattr(self, "_mcount", {})
         self._chno = ch["no"]
+        self._bplan = self._board_plan(ch)
+        self._bpos = 0
+        self._bstrip = False
         self.toc.append((0, f"অধ্যায় {ch['no']} — {ch['title']}", cid))
         self._r(f'<section class="chapter" id="{cid}">')
         self._r(f'<div class="ch-open"><div class="ch-num">অধ্যায়<span>{ch['no']}</span></div>'
