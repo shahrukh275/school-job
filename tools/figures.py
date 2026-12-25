@@ -8,6 +8,7 @@ FILL = "#dbe6f3"
 GRID = "#c9d6e4"
 
 BN = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+LB = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 
 
 def bn(x):
@@ -30,7 +31,8 @@ def _clean(s):
 
 
 def _t(x, y, s, anchor="middle", size=12, fill=INK, weight="400", style=""):
-    s = _clean(s)
+    # WeasyPrint's SVG text does not shape Bengali clusters, so figures carry ASCII only
+    s = _clean(s).translate(LB)
     return (f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-size="{size}" '
             f'fill="{fill}" font-weight="{weight}" {style}>{s}</text>')
 
@@ -121,6 +123,21 @@ def triangle(args):
     body += _t(B[0] - 12, B[1] + 14, args[1] if len(args) > 1 else "B")
     body += _t(C[0] + 12, C[1] + 14, args[2] if len(args) > 2 else "C")
     return _svg(370, 200, body, args[3] if len(args) > 3 else None)
+
+
+def twotri(args):
+    """Two triangles sharing one base, apexes on a line parallel to it."""
+    B, C, y = (45, 200), (330, 200), 60
+    A, D = (125, y), (245, y)
+    body = _line(20, y, 355, y, 1.0, "#8aa0b8", "4 3")
+    body += _poly([A, B, C], 1.5, INK)
+    body += _poly([D, B, C], 1.5, ACC)
+    body += _dot(*A) + _dot(*D) + _dot(*B) + _dot(*C)
+    body += _t(A[0] - 6, A[1] - 8, args[0] if args else "A")
+    body += _t(D[0] + 6, D[1] - 8, args[1] if len(args) > 1 else "D")
+    body += _t(B[0] - 12, B[1] + 16, "B") + _t(C[0] + 12, C[1] + 16, "C")
+    body += _t((B[0] + C[0]) / 2, C[1] + 16, args[2] if len(args) > 2 else "BC", size=11)
+    return _svg(370, 230, body, None)
 
 
 def rtriangle(args):
@@ -343,6 +360,7 @@ FIGURES = {
     "numberline": numberline, "venn2": venn2, "venn3": venn3, "triangle": triangle,
     "rtriangle": rtriangle, "plot": plot, "sector": sector, "bar": bar, "hist": hist,
     "vectors": vectors, "circle_angle": circle_angle, "plot2": plot2, "construct": construct,
+    "twotri": twotri,
 }
 
 
