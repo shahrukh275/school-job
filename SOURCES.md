@@ -23,6 +23,14 @@
 | Test paper solution | https://students.bd | মূল প্রশ্নপত্রের সঙ্গে উত্তর মিলিয়ে অন্তর্ভুক্ত করা হবে |
 | Practice solution | https://boimate.com | স্বতন্ত্র সমাধান নকল নয়; তুলনামূলক যাচাইয়ে ব্যবহার করা হবে |
 
+## অল্টারনেটিভ GitHub নথি
+
+| নথি | লিঙ্ক | অবস্থান |
+|---|---|---|
+| NCTB Bangla textbook app/data | https://github.com/nosibbiswas22/nctb | বই, প্রশ্নপত্র তালিকা ও প্রকাশিত পাঠ্যপুস্তক সংক্রান্ত অল্টারনেটিভ সংগ্রহ |
+| Bangladesh eBook library | https://github.com/salman-anik/bangladesh-biggest-ebook-library | বিভিন্ন শিক্ষামূলক PDF/EPUB ও Google Drive তালিকা |
+| SSC 2027 knowledge hub | https://github.com/Zaman-Topu/SSC-2027-Knowledge-Hub | SSC 2027-এর নোট ও অধ্যায়ভিত্তিক অঙ্গিকার, আনুষ্ঠানিক প্রশ্নব্যাংক হিসেবে যাচাই করা হয়নি |
+
 ## সংযোজন নীতি
 
 1. প্রতিটি অনুশীলনীভিত্তিক প্রশ্নে মূল প্রশ্ন, প্রদত্ত তথ্য, নির্ণেয়, ধাপে ধাপে সমাধান এবং উত্তর থাকবে।
