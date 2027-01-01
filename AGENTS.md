@@ -242,3 +242,8 @@ Higher Math has exactly 14 chapters: 1 Sets and Functions 1-37, 2 Algebraic Expr
   (`২০২ব`); replacing it with `২০২৬` works. Satt `/written` CQ pages currently
   report 0 CQ for 2026, and `/pdf-generator/written/board-exam=<id>` redirects
   to login. The automated browser does not share the user's Satt session.
+- NCTB 2027 PDFs (scanned, verified Dec 2026): general math 362 pp from
+  `https://pdf.nctbbook.com/class9/Math-Class-9-10-BV-2027_nctbbook.com.pdf`;
+  higher math 342 pp from Google Drive id `1U_q1wBTUS1ngtfqRr21LB-nQGjxXrrsA`.
+  TOC matches `gmath.py` 17 chapters and `hmath.py` 14 chapters; chapter 3 of
+  higher math is titled simply `জ্যামিতি`. Titles/order now mirror the 2027 TOC.
