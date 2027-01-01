@@ -51,7 +51,7 @@ python3 tools/build.py hmath SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf
 - Revision lists are emitted as two-column cards; the TOC lists chapters only (parts are explained by a legend) so it fits on one page.
 - Formulas as stacked fractions use the `fr()` helper inside backticks; inline ASCII division still renders as `a/b` text.
 
-## NCTB textbook sources (verified 2025 edition)
+## NCTB textbook sources (2026 academic-year revised edition, Oct 2025)
 
 Official PDFs come from Nextcloud shares linked on
 `https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612`.
@@ -66,8 +66,10 @@ Fetch with `curl -skL "https://drive.egovcloud.gov.bd/index.php/s/<token>/downlo
 | উচ্চতর গণিত link-2 | OlfWblTouy8ntja | 354 |
 
 These are scanned images: `get_text()` returns nothing. Read them by rendering
-pages to PNG (`page.get_pixmap(dpi=105)`) and viewing the image. Printed page
-number = PDF index - 4 for the general math book (index 17 shows printed 13).
+pages to PNG (`page.get_pixmap(dpi=105)`) and viewing the image. The PDFs have
+6 front-matter pages, so printed page = PDF index - 5 (index 7 shows printed 2).
+The official portal lists the **2026 academic year** edition; no separate 2027
+edition was published as of 26 Dec 2026. Its TOC matches the 17/14 lists below.
 
 ### Official general math chapter list (2025, printed pages)
 
