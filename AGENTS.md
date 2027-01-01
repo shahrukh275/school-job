@@ -146,3 +146,11 @@ Higher Math has exactly 14 chapters: 1 Sets and Functions 1-37, 2 Algebraic Expr
 - General Math: chapters 1-4, 10 and 17 have complete textbook exercise sets. Chapter 10 has all 14 official questions in `g_height.py`; chapter 17 has all 4 MCQs plus questions 5-6 in `g14.py`. Chapters 5-9 and 11-16 currently contain selected textbook/board-style questions. Chapter 5 alone has two 26-question exercises (5.1 and 5.2).
 - `QNO|5` before a `QB|` line overrides the auto chapter.question number, so a question keeps its original textbook number even when MCQs precede it.
 - Higher Math: chapters 1-3 have complete exercise sets (1.1-1.2, Exercise 2, 3.1-3.2). Chapters 4-14 have official-style blocks but still need question-by-question verification against the 2027 pages.
+
+### Next exercise batches (counted from 2027 pages)
+
+- General Math 12.4 alone has Q1-3, Q8 and Q5-11; the chapter has earlier exercises 12.1-12.3 too, so the chapter is not a one-sitting replacement.
+- General Math Exercise 13.2 has Q1-17, with Q17(a)-(c); Exercise 13.1 must also be checked.
+- General Math Exercise 7 has Q1-13, most with multiple construction subparts.
+- Higher Math Exercise 7 has Q1-11, including Q10(a)-(c) and Q11(a)-(c).
+- Higher Math Exercise 4 has Q7-14 after the earlier construction questions, with Q13-Q14 each having three parts.
