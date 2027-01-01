@@ -42,7 +42,7 @@ python3 tools/build.py hmath SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf
 
 ## Book contents and design system (current)
 
-- Chapters follow the printed NCTB 2027 order exactly. General: 1 বাস্তব সংখ্যার মৌলিক ধারণা … 6 মৌলিক জ্যামিতি: সরলরেখা, কোণ ও ত্রিভুজ, 8 বৃত্ত ও এর বৈশিষ্ট্য, 9 ত্রিকোণমিতিক অনুপাত ও অভেদ, 10 উচ্চতা ও দূরত্ব … 16 পরিমিতি ও ঘনবস্তুর পরিমাপ, 17 পরিসংখ্যান; appendices 18–19 (ratio/unitary, percentage/finance). Higher: 1 সেট ও ফাংশন, 2 বীজগাণিতিক রাশি, 3 পিথাগোরাসের উপপাদ্যের বিস্তৃতি, 4 জ্যামিতিক অঙ্কন, 5 সমীকরণ, … 14 সম্ভাবনা.
+- Chapters: সাধারণ গণিত 17 (g01-g17), উচ্চতর গণিত 14 (h01-h14). `gmath.py` scans g01-g18, `hmath.py` scans h01-h18; adding `h15.py` etc. is enough to extend a book.
 - A module may be shared by no more than one chapter; split modules slice the old combined chapter by `H3` section. `ALIGNED = True` tells `*math.py` not to append `exam_blocks`/`board_mcq` again.
 - Every chapter has six parts rendered in fixed order: topics table, `part2` concepts, `part3` formulas, `part4` NCTB-style examples, `part5` board-style questions, revision cards.
 - Question blocks are auto-numbered per chapter (`উদাহরণ 16.3`, `অনুশীলনী 3.8`, `বোর্ড প্রশ্ন 16.5`); MCQs use their own `MCQ 16.2` series so the two never collide. The chip on the right shows source + question number. A `QB` head containing `অনুশীলনী` is labelled অনুশীলনী, a board/CQ head is labelled বোর্ড প্রশ্ন, everything else উদাহরণ.
