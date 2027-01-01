@@ -123,3 +123,25 @@ exponent. Never append another `²`/`³` after the closing backtick: write
 - `content/hmath.py` maps chapter 2 to `h_algebra`, not `h02`. `h_algebra.py` is a thin wrapper that reads concepts/formulas from `h02.CH` and `PART4`/`PART5` from `h02_full.py`. Editing `h02.py` alone will not change the PDF unless the wrapper consumes it.
 - NCTB 2027 higher-math chapter 2 is **বীজগাণিতিক রাশি** with one exercise, `অনুশীলনী ২`, containing 8 multi-part questions (pp. 60–61 of the 2027 book). There are no quadratic-equation sections in this chapter; equations live in chapter 5.
 - Exercise 2 covers polynomial/factor theorems, symmetric-cyclic identities, simplification, partial fractions, and polynomial analysis. Solutions live in `content/h02_full.py` as `PART4`; the board/MCQ section is `PART5`.
+
+## NCTB 2027 official PDFs and verified TOC
+
+Downloaded 2027 editions (same 362/342 pages as the older `src/nctb/2027_*.pdf` copies, different compression):
+
+```
+src/nctb/2027/general_nctbbook.pdf   362 pp
+src/nctb/2027/higher_nctbbook.pdf    342 pp
+https://pdf.nctbbook.com/class9/Math-Class-9-10-BV-2027_nctbbook.com.pdf
+https://pdf.nctbbook.com/class9/Higher-Math-Class-9-10-BV-2027_nctbbook.com.pdf
+```
+
+General Math has exactly 17 chapters (printed pages): 1 Real Numbers 1-20, 2 Sets and Functions 21-42, 3 Algebraic Expressions 43-74, 4 Exponents and Logarithms 75-92, 5 Equations in One Variable 93-110, 6 Basic Geometry 111-135, 7 Practical Geometry and Constructions 136-151, 8 Circle and Its Properties 152-173, 9 Trigonometric Ratios and Identities 174-196, 10 Heights and Distances 197-204, 11 Ratio and Proportion in Algebra 205-223, 12 Simultaneous Linear Equations 224-248, 13 Sequences and Finite Series 249-265, 14 Similarity, Ratio and Symmetry 266-284, 15 Area Related Theorems and Constructions 285-293, 16 Mensuration and Solids 294-325, 17 Statistics 326-344; answers 345-354.
+
+Higher Math has exactly 14 chapters: 1 Sets and Functions 1-37, 2 Algebraic Expressions 38-62, 3 Extension of Pythagoras 63-81, 4 Geometric Constructions 82-95, 5 Equations 96-122, 6 Inequalities 123-135, 7 Infinite Series 136-145, 8 Trigonometry 146-192, 9 Exponential and Logarithmic Functions 193-222, 10 Binomial Expansion 223-238, 11 Coordinate Geometry 239-270, 12 Vectors in a Plane 271-286, 13 Solid Geometry 287-305, 14 Probability 306-327; appendix 333-336.
+
+`content/gmath.py` now exposes only the 17 official chapters. `g07.py` and `g09.py` remain on disk as unused sources for the old "extra" arithmetic chapters; do not re-add them to `ORDER` if strict 2027 alignment is required.
+
+### Coverage reality check
+
+- General Math: chapters 1-4 have complete textbook exercise sets; chapters 5-17 currently contain selected textbook/board-style questions, not every textbook question. Chapter 5 alone has two 26-question exercises (5.1 and 5.2), so replacing it is a substantial task.
+- Higher Math: chapters 1-3 have complete exercise sets (1.1-1.2, Exercise 2, 3.1-3.2). Chapters 4-14 have official-style blocks but still need question-by-question verification against the 2027 pages.
