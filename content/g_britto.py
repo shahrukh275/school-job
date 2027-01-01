@@ -233,3 +233,6 @@ EXP|অর্ধজ্যা = `rt('5² − 4²')` = `rt('25 − 16')` = 3; স�
 META|অধ্যায়: বৃত্ত|টপিক: জ্যা|ধরন: বহুনির্বাচনি
 """
 CH["part5"] = CH["part5"] + "\n" + _mcq_extra
+
+from g_britto_official import PART4 as _OFFICIAL_8
+CH["part4"] = CH["part4"] + "\n" + _OFFICIAL_8
