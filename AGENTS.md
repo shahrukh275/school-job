@@ -231,3 +231,6 @@ Higher Math has exactly 14 chapters: 1 Sets and Functions 1-37, 2 Algebraic Expr
   (`content/board_2026.py`) with board labels and concise solutions.
   General guide 597 pages, higher 302 pages. The bulk 553-MCQ import remains
   rejected; only curated items are shipped.
+- 2026-12: added 5 general + 5 higher hand-verified 2025 board MCQs
+  (`content/board_2025.py`) for chapters that had no 2026 item. General guide
+  598 pages; higher 302 pages. Board/year labels only; no source names.
