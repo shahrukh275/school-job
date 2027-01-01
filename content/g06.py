@@ -182,4 +182,5 @@ CH["part5"] = _P5 + (("\nH3|অতিরিক্ত বোর্ড প্র�
 
 from g12_1_official import PART4 as _OFFICIAL_121
 from g12_2_official import PART4 as _OFFICIAL_122
-CH["part4"] = _OFFICIAL_121 + _OFFICIAL_122
+from g12_3_official import PART4 as _OFFICIAL_123
+CH["part4"] = _OFFICIAL_121 + _OFFICIAL_122 + _OFFICIAL_123
