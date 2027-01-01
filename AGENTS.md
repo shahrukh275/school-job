@@ -201,12 +201,13 @@ Higher Math has exactly 14 chapters: 1 Sets and Functions 1-37, 2 Algebraic Expr
   text layer is the watermark. The 2027 edition (284 pp, 198 MB) is the same.
 - Panjeree `Digital Question Bank` (133 pp) is a model-test book, not a
   2015-2026 board archive.
-- Satt board-exam archive currently exposes 40 general-math sets: 2022 (4 boards),
-  2023-2026 (9 boards each). Higher math exposes 20 sets: 2024 (2 boards),
-  2025-2026 (9 boards each). No 2015-2021 general sets and no 2015-2023 higher sets.
-- Each Satt set declares 25-30 questions but the public page renders only 10-12;
-  page 2 returns no questions. The archive is therefore partial even for the
-  years it lists, and it has no CQ sets.
+- Satt general-math archive exposes 64 sets: 2018 combined (1), 2019 (9),
+  2020 (9), 2022-2026 (9 each). No 2015-2017 or 2021.
+- Satt higher-math archive exposes 20 sets: 2024 (2), 2025-2026 (9 each).
+  No 2015-2023.
+- Each MCQ page declares 25-30 questions but renders only 10-12; page 2 is
+  empty. Each CQ page declares 44 questions but renders 6, and answer buttons
+  have an empty `data-uid`, so solutions are login-gated.
 - Do not claim complete 2015-2026 coverage from these files. A text/Word
   question bank is required before every question can be integrated.
 - Official 2027 general math PDF:
