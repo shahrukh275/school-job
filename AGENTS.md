@@ -227,3 +227,7 @@ Higher Math has exactly 14 chapters: 1 Sets and Functions 1-37, 2 Algebraic Expr
   `data-uid`; answers are login-gated.
 - Attempted bulk build (553 MCQs) produced 673/343-page PDFs but failed visual
   review: garbled math and generic explanations. Reverted; do not ship it.
+- 2026-12: added 16 general + 12 higher hand-verified 2026 board MCQs
+  (`content/board_2026.py`) with board labels and concise solutions.
+  General guide 597 pages, higher 302 pages. The bulk 553-MCQ import remains
+  rejected; only curated items are shipped.

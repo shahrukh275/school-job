@@ -3,6 +3,7 @@ import importlib
 from align import renumber_chapter
 from exam_blocks import BLOCKS as EXAM_BLOCKS
 from board_mcq import EXTRA as _BM
+from board_2026 import EXTRA as _B26
 from front import FRONT_COMMON
 
 # NCTB 2027 printed order. Every entry is (module, official chapter no, title).
@@ -38,6 +39,7 @@ for mod_name, no, title in ORDER:
         renumber_chapter(ch, old, no)
     ch["title"] = title
     ch["no"] = no
+    ch["part5"] = ch.get("part5", "") + _B26.get(("g", no), "")
     chapters.append(ch)
 
 META = dict(
