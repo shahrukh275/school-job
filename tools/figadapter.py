@@ -31,7 +31,7 @@ def figure(name, groups, cap=None):
     elif name == "construct":
         argv = list(groups[0])
     elif name == "venn2":
-        argv = [";;".join(groups[0])]
+        argv = list(groups[0])
     else:
         argv = [";;".join(groups[0])]
     out = _fig(name, argv)

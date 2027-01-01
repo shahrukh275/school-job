@@ -198,7 +198,7 @@ ol.li li {{ margin-bottom: 2.4pt; }}
 .bs-c {{ line-height: 2.1; }}
 .bs-n {{ font-size: 8pt; color: #63798c; margin-top: 1.6mm; line-height: 1.6; }}
 .lbl {{ font-weight: 700; color: {accent}; font-size: 9.4pt; letter-spacing: 0.3pt; }}
-.sol-h {{ display: flex; align-items: center; gap: 3mm; margin: 3mm 0 2mm 0; }}
+.sol-h {{ display: flex; align-items: center; gap: 3mm; margin: 3mm 0 2mm 0; break-after: avoid; page-break-after: avoid; }}
 .sol-h span {{ font-family: BNS; font-size: 10pt; font-weight: 700; color: #1d5238;
               letter-spacing: 0.6pt; }}
 .sol-h::after {{ content: ""; flex: 1; border-top: 0.4pt solid #cfe3d7; }}

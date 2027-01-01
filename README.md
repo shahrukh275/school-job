@@ -7,7 +7,7 @@
 | বই | ফাইল | পৃষ্ঠা | অধ্যায় |
 |---|---|---|---|
 | সাধারণ গণিত | [`SSC_General_Mathematics_Complete_Bangla_Guide.pdf`](SSC_General_Mathematics_Complete_Bangla_Guide.pdf) | 513 | ১৭ + ২ অতিরিক্ত |
-| উচ্চতর গণিত | [`SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf`](SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf) | 294 | ১৪ |
+| উচ্চতর গণিত | [`SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf`](SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf) | 307 | ১৪ |
 
 ## সাধারণ গণিত — ১৭ অধ্যায় (NCTB 2027 ক্রম)
 
@@ -50,7 +50,7 @@
 | 11 | স্থানাঙ্ক জ্যামিতি | 239–270 | অধ্যায় 11 |
 | 12 | সমতলীয় ভেক্টর | 271–286 | অধ্যায় 12 |
 | 13 | ঘন জ্যামিতি | 287–305 | অধ্যায় 13 |
-| 14 | সম্ভাবনা | 306–327 | অধ্যায় 14 |
+| 14 | সম্ভাবনা | 307–327 | অধ্যায় 14 |
 
 ## দুই বইয়ের অধ্যায় আলাদা
 
