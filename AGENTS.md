@@ -117,3 +117,9 @@ exponent. Never append another `²`/`³` after the closing backtick: write
 `pp('3x − 2','3')` for a cube, not `pp('3x − 2')`³, which renders `(…)²)³`.
 
 - Higher Math chapter 1 part4 is assembled from `content/h01_full.py` (`PART4`/`PART5`); the `part4` inside `content/h01.py` is overridden, so edit `h01_full.py` for exercise changes.
+
+## Higher Math chapter 2 wiring (2027)
+
+- `content/hmath.py` maps chapter 2 to `h_algebra`, not `h02`. `h_algebra.py` is a thin wrapper that reads concepts/formulas from `h02.CH` and `PART4`/`PART5` from `h02_full.py`. Editing `h02.py` alone will not change the PDF unless the wrapper consumes it.
+- NCTB 2027 higher-math chapter 2 is **বীজগাণিতিক রাশি** with one exercise, `অনুশীলনী ২`, containing 8 multi-part questions (pp. 60–61 of the 2027 book). There are no quadratic-equation sections in this chapter; equations live in chapter 5.
+- Exercise 2 covers polynomial/factor theorems, symmetric-cyclic identities, simplification, partial fractions, and polynomial analysis. Solutions live in `content/h02_full.py` as `PART4`; the board/MCQ section is `PART5`.
