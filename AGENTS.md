@@ -255,3 +255,21 @@ MCQs with full explanations. Four figure-dependent items (4, 6, 19, 23) are
 skipped because the source figures are not embedded. Shared stems for the
 statistics and mensuration pairs are inlined into each question. The rendered
 book keeps only the board and year; no source name or URL is printed.
+
+## Board-question sources (verified 2026)
+
+- Newton SSC supplements (2017-2023 questions, all nine boards):
+  `https://newtonpublications.com/ebook/ssc_supplement/common/Mathematics.pdf`
+  `https://newtonpublications.com/ebook/ssc_supplement/science/Higher_Mathematics.pdf`
+- Chancellor board solutions (2023, 2024, 2025; eight boards each):
+  `https://chancellorpb.com/wp-content/uploads/2025/07/03.-Math-Board-Question-Solution.pdf`
+  `https://chancellorpb.com/wp-content/uploads/2024/06/05.-Math-2024-Que-Ans-503-588-compressed.pdf`
+  `https://chancellorpb.com/wp-content/uploads/2024/06/05.01-Math-2023-Que-Ans.-589-672-compressed.pdf`
+  `https://chancellorpb.com/wp-content/uploads/2024/06/15.-Higher-Math-Board-2024-20231785-1900-1.pdf`
+- These PDFs use legacy SutonnyMJ Bengali fonts. Use `tools/legacy_pdf.py`; it
+  converts only the Bengali font spans and keeps Latin math variables intact.
+  Converting a whole page with `to_unicode()` corrupts `x`, `y`, `A`, etc.
+- Satt Academy's public panel shows only the first 10 MCQs of each 2026 paper
+  (30 for older papers); pagination needs a logged-in user panel.
+- 2015-2016 Bengali board papers are not in the Newton/Chancellor files above;
+  do not claim full 2015-2026 coverage until those papers are sourced.

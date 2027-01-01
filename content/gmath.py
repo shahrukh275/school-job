@@ -4,6 +4,7 @@ from align import renumber_chapter
 from exam_blocks import BLOCKS as EXAM_BLOCKS
 from board_mcq import EXTRA as _BM
 from board_2026 import EXTRA as _B26
+from board_2026_more import EXTRA as _B26M
 from board_2025 import EXTRA as _B25
 from board_2024 import EXTRA as _B24
 from board_2024_dhaka import EXTRA as _B24D
@@ -42,7 +43,7 @@ for mod_name, no, title in ORDER:
         renumber_chapter(ch, old, no)
     ch["title"] = title
     ch["no"] = no
-    ch["part5"] = ch.get("part5", "") + _B26.get(("g", no), "") + _B25.get(("g", no), "") + _B24.get(("g", no), "") + _B24D.get(("g", no), "")
+    ch["part5"] = ch.get("part5", "") + _B26.get(("g", no), "") + _B26M.get(("g", no), "") + _B25.get(("g", no), "") + _B24.get(("g", no), "") + _B24D.get(("g", no), "")
     chapters.append(ch)
 
 META = dict(
