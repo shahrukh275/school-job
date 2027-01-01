@@ -246,4 +246,12 @@ Higher Math has exactly 14 chapters: 1 Sets and Functions 1-37, 2 Algebraic Expr
   `https://pdf.nctbbook.com/class9/Math-Class-9-10-BV-2027_nctbbook.com.pdf`;
   higher math 342 pp from Google Drive id `1U_q1wBTUS1ngtfqRr21LB-nQGjxXrrsA`.
   TOC matches `gmath.py` 17 chapters and `hmath.py` 14 chapters; chapter 3 of
-  higher math is titled simply `জ্যামিতি`. Titles/order now mirror the 2027 TOC.
+  higher math is `পিথাগোরাসের উপপাদ্যের বিস্তৃতি`. Titles/order now mirror the 2027 TOC.
+
+## Board MCQ bank (Prottoy)
+
+`content/board_2024_dhaka.py` holds 26 verified 2024 Dhaka Board general-math
+MCQs with full explanations. Four figure-dependent items (4, 6, 19, 23) are
+skipped because the source figures are not embedded. Shared stems for the
+statistics and mensuration pairs are inlined into each question. The rendered
+book keeps only the board and year; no source name or URL is printed.
