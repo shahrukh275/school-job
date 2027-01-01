@@ -19,7 +19,7 @@ PART_TITLES = [
     ("অংশ 2", "টপিকভিত্তিক সম্পূর্ণ বেসিক কনসেপ্ট"),
     ("অংশ 3", "প্রয়োজনীয় সূত্র ও সূত্রের ব্যাখ্যা"),
     ("অংশ 4", "এনসিটিবি পাঠ্যবইয়ের উদাহরণ ও অনুশীলনীর সমাধান"),
-    ("অংশ 5", "সংশ্লিষ্ট এসএসসি বোর্ড প্রশ্নের বিস্তারিত সমাধান"),
+    ("অংশ 5", "অধ্যায়-শেষে সৃজনশীল (CQ) ও বহুনির্বাচনি (MCQ) প্রশ্নের সমাধান"),
     ("অংশ 6", "অধ্যায়ভিত্তিক সংক্ষিপ্ত রিভিশন"),
 ]
 
@@ -476,7 +476,7 @@ class Book:
                 self._qcount[cid] = self._qcount.get(cid, 0) + 1
                 is_board = ("বোর্ড" in head) or ("সৃজনশীল" in head)
                 if is_board:
-                    label = "বোর্ড প্রশ্ন"
+                    label = "সৃজনশীল"
                 elif "অনুশীলনী" in head:
                     label = "অনুশীলনী"
                 else:
@@ -485,22 +485,7 @@ class Book:
                 shown_no = pending if pending else self._qcount[cid]
                 self._pending_qno = None
                 num = f'<span class="q-no">{self._chno}.{shown_no}</span>'
-                parts = [x for x in (head, qno) if x and x != label]
-                src = " · ".join(parts)
-                if is_board and self._bpos < len(self._bmeta):
-                    b, y = self._bmeta[self._bpos]
-                    self._bpos += 1
-                    specific_b = bool(b) and "একাধিক" not in b and "বিভিন্ন" not in b
-                    specific_y = bool(y) and "একাধিক" not in y and "বিভিন্ন" not in y
-                    if specific_b or specific_y:
-                        if not self._bstrip:
-                            self._r(self._board_strip(self._bmeta))
-                            self._bstrip = True
-                        chips = (f'<span class="bchip">{b} বোর্ড</span>' if specific_b else "")
-                        chips += (f'<span class="ychip">{y}</span>' if specific_y else "")
-                        src = f'<span class="srcline"><span class="srcx">{src}</span>{chips}</span>'
-
-                tag_html = f'<span class="q-tag">{src}</span>' if src else ""
+                tag_html = ""
                 self._r(f'<div class="q"><div class="q-head"><span class="q-lab">{label}</span>{num}'
                         f'{tag_html}</div><div class="q-body">{q}</div>')
             elif tag == "SUB":
@@ -509,10 +494,7 @@ class Book:
             elif tag == "Q":
                 self._r(f'<p>{rest}</p>')
             elif tag == "META":
-                chips = rest.split("|")
-                self._r('<div class="meta">' + "".join(
-                    f'<span class="chip{c}">{x.split(":", 1)[0]}: <b>{x.split(":", 1)[1]}</b></span>'
-                    for c, x in zip(["", " b", " c", " d"], chips) if ":" in x) + "</div>")
+                pass
             elif tag == "M":
                 if steps_open:
                     self._r("</div>")
@@ -597,7 +579,7 @@ class Book:
                 groups = [[a.strip() for a in grp.split("~~")] for grp in argstr.split("‖") if grp.strip()]
                 self._r(figure(name.strip(), groups, cap.strip() or None))
             elif tag == "SRC":
-                self._r(f'<div class="src">{rest}</div>')
+                pass
             elif tag == "PB":
                 self._r('<div style="break-after: page"></div>')
             elif tag == "SEP":
@@ -645,21 +627,7 @@ class Book:
         return out
 
     def _board_strip(self, pairs):
-        seen = []
-        for b, y in pairs:
-            if b and "একাধিক" not in b and "বিভিন্ন" not in b:
-                pair = (b, y)
-                if pair not in seen:
-                    seen.append(pair)
-        if seen:
-            chips = "".join(f'<span class="bchip">{b} বোর্ড</span><span class="ychip">{y}</span>'
-                            for b, y in seen)
-        else:
-            chips = '<span class="bchip">একাধিক বোর্ড</span><span class="ychip">বিভিন্ন বছর</span>'
-        return (f'<div class="bstrip"><div class="bs-t">এই অধ্যায়ের বোর্ড প্রশ্নের বোর্ড ও বছর</div>'
-                f'<div class="bs-c">{chips}</div>'
-                f'<div class="bs-n">যেসব প্রশ্নের বোর্ড ও বছর যাচাই করা গেছে, কেবল সেগুলোর পাশে বোর্ড ও বছর লেখা আছে; '
-                f'বাকিগুলো সাধারণ বোর্ড-ধাঁচের প্রশ্ন হিসেবে চিহ্নিত।</div></div>')
+        return ""
 
     def chapter(self, ch):
         cid = f"ch{ch['no']}"
@@ -684,7 +652,7 @@ class Book:
             self._r("</section>")
             return
         self._r(f'<div class="ch-meta">{len(ch["topics"])}টি টপিক · বেসিক কনসেপ্ট · সূত্র · '
-                f'অনুশীলনীর সমাধান · বোর্ড প্রশ্ন · রিভিশন</div>')
+                f'অনুশীলনীর সমাধান · সৃজনশীল ও MCQ · রিভিশন</div>')
 
         # PART 1
         self.part(cid, 0, "")
@@ -770,7 +738,7 @@ class Book:
 "এনসিটিবি পাঠ্যবইয়ের সব টপিক, সাবটপিক ও সম্পূর্ণ বেসিক কনসেপ্ট",
 "প্রতিটি সূত্রের ব্যাখ্যা, উৎপত্তি এবং সমাধানসহ উদাহরণ",
 "এনসিটিবি উদাহরণ ও অনুশীলনীর ধাপে ধাপে বিস্তারিত সমাধান",
-"এসএসসি বোর্ড প্রশ্ন: বছর, বোর্ড ও প্রশ্ন নম্বরসহ পূর্ণ সমাধান",
+"সৃজনশীল (CQ) ও বহুনির্বাচনি (MCQ): উত্তর ও ব্যাখ্যাসহ পূর্ণ সমাধান",
 "জ্যামিতিক চিত্র, গ্রাফ, ভেনচিত্র, সারণি ও অধ্যায়ভিত্তিক রিভিশন"]))}
 </div>
 <div class="badge">{m.get("badge", "এসএসসি 2027 • শিক্ষক নিয়োগ প্রস্তুতি")}</div>
@@ -780,7 +748,7 @@ class Book:
         front = f'<section class="front"><h1>{m["front_title"]}</h1>{m["front"]}</section>'
         legend = m.get("legend", '<div class="toc-legend">প্রতিটি অধ্যায় 6টি অংশে সাজানো—'
                   '<b>1</b> টপিক ও সাবটপিক · <b>2</b> বেসিক কনসেপ্ট · <b>3</b> সূত্র ও ব্যাখ্যা · '
-                  '<b>4</b> অনুশীলনীর সমাধান · <b>5</b> বোর্ড প্রশ্ন · <b>6</b> রিভিশন</div>')
+                  '<b>4</b> অনুশীলনীর সমাধান · <b>5</b> সৃজনশীল ও MCQ · <b>6</b> রিভিশন</div>')
         toc = (f'<section class="toc"><h1>বিষয়সূচি</h1>{legend}{"".join(toc_rows)}</section>'
                if m.get("toc", True) else "")
         return f"""<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">

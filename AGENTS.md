@@ -131,19 +131,7 @@ exponent. Never append another `²`/`³` after the closing backtick: write
 (`x^(2)`, `sqrt(...)`, fractions as `(a)/(b)`) and keeps board, year, answer and
 topic for every row.
 
-`content/board_bank_lib.py` groups rows by topic, deduplicates by question text
-and emits one compact bank chapter per official chapter. `content/gbank.py` and
-`content/hbank.py` hold the topic→chapter maps, titles and formula summaries.
-The deduplicated banks contain 180 general and 182 higher MCQs.
-
-```
-PYTHONPATH=tools:content python3 tools/build.py gbank SSC_General_Mathematics_Board_Question_Bank.pdf
-PYTHONPATH=tools:content python3 tools/build.py hbank SSC_Higher_Mathematics_Board_Question_Bank.pdf
-```
-
-Bank chapters set `bank=True`, which makes `bookkit` skip the six-part headings
-and render the MCQ list directly. The bank gives the correct answer with its
-option text and board/year; step-by-step CQ solutions stay in the main guides.
+The final deliverable is exactly two PDFs; no separate question-bank PDF is built or kept.
 
 ## Satt Academy board sets (2025–2026)
 
