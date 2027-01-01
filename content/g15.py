@@ -184,11 +184,11 @@ TIP|অনুপাতের প্রশ্নে প্রথমে দুই 
     ),
 )
 
-from g15_full import PART4 as _P4, PART5 as _P5
+from g15_full import PART5 as _P5
+from g15_official import PART4 as _P4
 from merge_old import keep_old as _ko
 
-from g15_extra import PART4 as _PX
-CH["part4"] = _P4 + _PX
+CH["part4"] = _P4
 _o4 = ""
 _o5 = _ko(CH["part5"], _P5)
 

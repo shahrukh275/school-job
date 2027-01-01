@@ -3,8 +3,8 @@
 ## What this repo builds
 Two Bangla SSC math books as PDFs, generated from a Python DSL, rendered to HTML/CSS and printed by WeasyPrint.
 
-- `content/gmath.py` assembles General Mathematics (17 NCTB 2027 chapters + 2 appendices, 513 pages)
-- `content/hmath.py` assembles Higher Mathematics (14 NCTB 2027 chapters, 312 pages)
+- `content/gmath.py` assembles General Mathematics (17 NCTB 2027 chapters + 2 appendices, 591 pages)
+- `content/hmath.py` assembles Higher Mathematics (14 NCTB 2027 chapters, 309 pages)
 - Assembly order, official chapter numbers and titles live in the `ORDER` list in each `*math.py`; do not rely on filenames.
 - `content/align.py` renumbers section labels (`অনুশীলনী`, `H3|`, topics, `টপিক:`) when a module moves to another chapter number.
 - Split chapters: `g_britto.py` (8), `g_porimiti.py` (16), `g_trig_ratio.py` (9), `g_height.py` (10), `g_geometry.py` (6, drops circle board Qs), `h_algebra.py` (2, drops equation sections).
@@ -24,7 +24,7 @@ python3 tools/build.py hmath SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf
 
 ## Figure arg conventions (tools/figadapter.py)
 - `triangle`, `rtriangle`, `circle_angle`, `median`, `cyclic`, `tangent`: one `~~`-separated flat list of positional labels (e.g. `rtriangle|A~~B~~C~~b~~c~~a`). `‖` separates groups only for multi-series figures. Never put `fr()`/HTML in a figure label — SVG cannot shape Bengali or render HTML.
-- `plot`: `expr~~xmin~~xmax~~ymin~~ymax`; grid step is adaptive (≤12 lines per axis).
+- `plot`: `expr~~xmin~~xmax~~ymin~~ymax`; grid step is adaptive (≤12 lines per axis). `plot2` takes two exprs first; its eval env includes `sin`, `cos`, `tan`, `sqrt`, `abs`, `pi`.
 - `vectors`: `dx:dy:label` specs joined by `;;`; `bar`/`hist`: two `;;`-joined series.
 
 ## Gotchas
@@ -124,6 +124,57 @@ exponent. Never append another `²`/`³` after the closing backtick: write
 - NCTB 2027 higher-math chapter 2 is **বীজগাণিতিক রাশি** with one exercise, `অনুশীলনী ২`, containing 8 multi-part questions (pp. 60–61 of the 2027 book). There are no quadratic-equation sections in this chapter; equations live in chapter 5.
 - Exercise 2 covers polynomial/factor theorems, symmetric-cyclic identities, simplification, partial fractions, and polynomial analysis. Solutions live in `content/h02_full.py` as `PART4`; the board/MCQ section is `PART5`.
 
+## Board MCQ bank PDFs (2025–2026)
+
+`tools/scrape_satt.py` writes `data/board/satt_general.json` (192 questions) and
+`satt_higher.json` (189). The scraper flattens MathML to plain text
+(`x^(2)`, `sqrt(...)`, fractions as `(a)/(b)`) and keeps board, year, answer and
+topic for every row.
+
+`content/board_bank_lib.py` groups rows by topic, deduplicates by question text
+and emits one compact bank chapter per official chapter. `content/gbank.py` and
+`content/hbank.py` hold the topic→chapter maps, titles and formula summaries.
+The deduplicated banks contain 180 general and 182 higher MCQs.
+
+```
+PYTHONPATH=tools:content python3 tools/build.py gbank SSC_General_Mathematics_Board_Question_Bank.pdf
+PYTHONPATH=tools:content python3 tools/build.py hbank SSC_Higher_Mathematics_Board_Question_Bank.pdf
+```
+
+Bank chapters set `bank=True`, which makes `bookkit` skip the six-part headings
+and render the MCQ list directly. The bank gives the correct answer with its
+option text and board/year; step-by-step CQ solutions stay in the main guides.
+
+## Satt Academy board sets (2025–2026)
+
+The board-exam list endpoint returns JSON with an `html` key; per-set `/mcq`
+pages return normal HTML. Parse `.question-span`, the option `<label>`s, and the
+option whose sibling `<i>` has class `fa-check-circle` for the answer. Each page
+currently shows 10 questions (the set header says 30 MCQ / 44 CQ), so read the
+remaining pages before claiming full board coverage. Topic chips give the
+chapter mapping (e.g. `সেট ও ফাংশন`, `ত্রিকোণমিতিক অনুপাত`).
+
+The 2027 general-math mirror was verified byte-for-byte against the local copy:
+
+```
+md5 afc661b29e01bd341e9ed2b700b872ac  Math-Class-9-10-BV-2027_nctbbook.com.pdf
+```
+
+## Board question/solution PDFs (2025)
+
+Downloaded from Chancellor Publications' 2025 SSC board-question pages:
+
+```
+src/board/ssc_2025_math_solution.pdf         69 pp, all-board Math MCQ + CQ solutions
+src/board/ssc_2025_higher_math_solution.pdf  66 pp, all-board Higher Math solutions
+```
+
+The text layer is Bijoy-encoded (`MwYZ` = গণিত), so read pages as images
+(`page.get_pixmap(dpi=150)`) instead of `get_text()`. The first pages are Dhaka
+Board 2025; the printed MCQ answer key sits at the bottom of the first page.
+Use these PDFs to verify the exact wording and board/year of any question before
+adding it to `content/board_mcq.py` or a chapter's `part5`.
+
 ## NCTB 2027 official PDFs and verified TOC
 
 Downloaded 2027 editions (same 362/342 pages as the older `src/nctb/2027_*.pdf` copies, different compression):
@@ -135,7 +186,7 @@ https://pdf.nctbbook.com/class9/Math-Class-9-10-BV-2027_nctbbook.com.pdf
 https://pdf.nctbbook.com/class9/Higher-Math-Class-9-10-BV-2027_nctbbook.com.pdf
 ```
 
-General Math has exactly 17 chapters (printed pages): 1 Real Numbers 1-20, 2 Sets and Functions 21-42, 3 Algebraic Expressions 43-74, 4 Exponents and Logarithms 75-92, 5 Equations in One Variable 93-110, 6 Basic Geometry 111-135, 7 Practical Geometry and Constructions 136-151, 8 Circle and Its Properties 152-173, 9 Trigonometric Ratios and Identities 174-196, 10 Heights and Distances 197-204, 11 Ratio and Proportion in Algebra 205-223, 12 Simultaneous Linear Equations 224-248, 13 Sequences and Finite Series 249-265, 14 Similarity, Ratio and Symmetry 266-284, 15 Area Related Theorems and Constructions 285-293, 16 Mensuration and Solids 294-325, 17 Statistics 326-344; answers 345-354.
+General Math has exactly 17 chapters (verified TOC, printed pages): 1 Real Numbers 1-20, 2 Sets and Functions 21-42, 3 Algebraic Expressions 43-74, 4 Exponents and Logarithms 75-92, 5 Equations in One Variable 93-110, 6 Basic Geometry 111-135, 7 Practical Geometry and Constructions 136-151, 8 Circle and Its Properties 152-173, 9 Trigonometric Ratios and Identities 174-196, 10 Heights and Distances 197-204, 11 Ratio and Proportion in Algebra 205-223, 12 Simultaneous Linear Equations 224-248, 13 Sequences and Finite Series 249-265, 14 Similarity, Ratio and Symmetry 266-284, 15 Area Related Theorems and Constructions 285-293, 16 Mensuration and Solids 294-325, 17 Statistics 326-344; answers 345-354.
 
 Higher Math has exactly 14 chapters: 1 Sets and Functions 1-37, 2 Algebraic Expressions 38-62, 3 Extension of Pythagoras 63-81, 4 Geometric Constructions 82-95, 5 Equations 96-122, 6 Inequalities 123-135, 7 Infinite Series 136-145, 8 Trigonometry 146-192, 9 Exponential and Logarithmic Functions 193-222, 10 Binomial Expansion 223-238, 11 Coordinate Geometry 239-270, 12 Vectors in a Plane 271-286, 13 Solid Geometry 287-305, 14 Probability 306-327; appendix 333-336.
 
@@ -143,9 +194,9 @@ Higher Math has exactly 14 chapters: 1 Sets and Functions 1-37, 2 Algebraic Expr
 
 ### Coverage reality check
 
-- General Math: chapters 1-4, 10, 13 and 17 have complete textbook exercise sets. Chapter 13 has a single exercise (13.2) with 17 questions in `g13_official.py`. Chapter 12 is complete: Exercise 12.1 (10 questions), 12.2 (15) and 12.3 (16) live in `g12_1_official.py`, `g12_2_official.py` and `g12_3_official.py`. Chapter 5 is complete: Exercise 5.1 (24 questions) and 5.2 (26 questions) live in `g05_1_official.py` and `g05_2_official.py`. Chapter 6 is complete: 6.1 (8), 6.2 (4) and 6.3 (16) live in `g_geometry_official.py` and `g_geometry_ex63.py`. Chapter 7 is complete: Exercise 7.1 (14 questions) and 7.2 (13 questions with sub-parts) live in `g11_official.py`. Chapter 8 is complete: 8.1 (12 proofs), 8.2 (5 questions, 7 parts), 8.3 (4 proofs) and 8.4 (4 proofs) live in `g_britto_official.py`. Chapter 12 has only three exercises; the graphical method is taught inside 12.3. QNO can take an exercise-qualified string such as `2.3` to print `12.2.3`. `plot2` takes `expr1~~expr2~~xmin~~xmax~~ymin~~ymax`. Chapter 10 has all 14 official questions in `g_height.py`; chapter 17 has all 4 MCQs plus questions 5-6 in `g14.py`. Chapters 9 and 11, 14-16 currently contain selected textbook/board-style questions.
+- General Math: chapters 1-4, 10, 13 and 17 have complete textbook exercise sets. Chapter 13 has a single exercise (13.2) with 17 questions in `g13_official.py`. Chapter 12 is complete: Exercise 12.1 (10 questions), 12.2 (15) and 12.3 (16) live in `g12_1_official.py`, `g12_2_official.py` and `g12_3_official.py`. Chapter 5 is complete: Exercise 5.1 (24 questions) and 5.2 (26 questions) live in `g05_1_official.py` and `g05_2_official.py`. Chapter 6 is complete: 6.1 (8), 6.2 (4) and 6.3 (16) live in `g_geometry_official.py` and `g_geometry_ex63.py`. Chapter 7 is complete: Exercise 7.1 (14 questions) and 7.2 (13 questions with sub-parts) live in `g11_official.py`. Chapter 8 is complete: 8.1 (12 proofs), 8.2 (5 questions, 7 parts), 8.3 (4 proofs) and 8.4 (4 proofs) live in `g_britto_official.py`. Chapter 9 is complete: Exercise 9.1 (25 questions) and 9.2 (27 questions, including MCQ, proofs, equations and triangle applications) live in `g_trig_official.py`; `g_trig_ratio.py` adds complementary-angle/equation concepts, a formula table and four worked examples. Chapter 12 has only three exercises; the graphical method is taught inside 12.3. QNO can take an exercise-qualified string such as `2.3` to print `12.2.3`. `plot2` takes `expr1~~expr2~~xmin~~xmax~~ymin~~ymax`. Chapter 10 has all 14 official questions in `g_height.py`; chapter 17 has all 4 MCQs plus questions 5-6 in `g14.py`. Chapter 11 is complete: Exercise 11.1 (Q1-20, with Q7/Q8/Q9 multi-part proofs) and 11.2 (Q1-18, including MCQs and Q18 with three parts) live in `g15_official.py`; `g15.py` uses that file as `part4` and keeps `g15_full.PART5` for board questions. Chapter 15 is complete: the single official exercise has 14 questions (Q1-14), including the four Pythagoras applications (Q10-Q13) and the three-part construction Q14, in `g17_official.py`. Chapter 14 is complete: Exercise 14.2 (12 questions with sub-parts) and 14.3 (14 questions, including symmetry drawings) live in `g16_official.py`; `g16.py` uses it as `part4` and keeps `g16_full.PART5` for board questions. Chapter 16 is complete: Exercises 16.1 (5 questions), 16.2 (16 questions, Q16 with four sub-figures), 16.3 (9) and 16.4 (12) live in `g_porimiti_official.py`; `g_porimiti.py` uses it as `part4`. That is 42 question blocks, all with the original question text and an ALT solution.
 - `QNO|5` before a `QB|` line overrides the auto chapter.question number, so a question keeps its original textbook number even when MCQs precede it.
-- Higher Math: chapters 1-3 have complete exercise sets (1.1-1.2, Exercise 2, 3.1-3.2). Chapters 4-14 have official-style blocks but still need question-by-question verification against the 2027 pages.
+- Higher Math: chapters 1-3 have complete exercise sets (1.1-1.2, Exercise 2, 3.1-3.2). Chapter 7 (অসীম ধারা) is complete: Exercise 7 has 11 questions (Q1-11), including the four-frog spiral problem Q11, in `h09_official.py`; `h09.py` wires it as `part4` and keeps `h09_full.PART5`. Chapters 4-6 and 8-14 have official-style blocks but still need question-by-question verification against the 2027 pages.
 
 ### Next exercise batches (counted from 2027 pages)
 

@@ -160,11 +160,11 @@ TIP|সমান্তর ও গুণোত্তর ধারার সূত
     ),
 )
 
-from h09_full import PART4 as _P4, PART5 as _P5
+from h09_full import PART5 as _P5
+from h09_official import PART4 as _P4
 from merge_old import keep_old as _ko
 
-from h09_extra import PART4 as _PX
-CH["part4"] = _P4 + _PX
+CH["part4"] = _P4
 _o4 = ""
 _o5 = _ko(CH["part5"], _P5)
 

@@ -72,3 +72,7 @@ CH = dict(
 for _key, _m in (("part2", _m2), ("part4", _m4), ("part5", _m5)):
     CH[_key] = renumber_labels(CH[_key], _m)
 CH["part5"] = replace_heading(CH["part5"], 0, "পরিমিতি—সৃজনশীল ও বহুনির্বাচনি")
+
+from g_porimiti_official import PART4 as _OFFICIAL_PART4
+
+CH["part4"] = _OFFICIAL_PART4

@@ -678,6 +678,11 @@ class Book:
         self._r('<div class="ch-rule"></div>')
         if ch.get("intro"):
             self._r(f'<p class="lead">{ch["intro"]}</p>')
+        if ch.get("bank"):
+            self._r('<div class="ch-meta">বোর্ড বহুনির্বাচনি প্রশ্ন · সঠিক উত্তর · সূত্র</div>')
+            self.render_dsl(ch["part4"], cid, 0)
+            self._r("</section>")
+            return
         self._r(f'<div class="ch-meta">{len(ch["topics"])}টি টপিক · বেসিক কনসেপ্ট · সূত্র · '
                 f'অনুশীলনীর সমাধান · বোর্ড প্রশ্ন · রিভিশন</div>')
 
@@ -761,18 +766,19 @@ class Book:
 <div class="rule"></div>
 <div class="sub">{m['subtitle']}</div>
 <div class="features">
-<div class="feat-row">✓ এনসিটিবি পাঠ্যবইয়ের সব টপিক, সাবটপিক ও সম্পূর্ণ বেসিক কনসেপ্ট</div>
-<div class="feat-row">✓ প্রতিটি সূত্রের ব্যাখ্যা, উৎপত্তি এবং সমাধানসহ উদাহরণ</div>
-<div class="feat-row">✓ এনসিটিবি উদাহরণ ও অনুশীলনীর ধাপে ধাপে বিস্তারিত সমাধান</div>
-<div class="feat-row">✓ এসএসসি বোর্ড প্রশ্ন: বছর, বোর্ড ও প্রশ্ন নম্বরসহ পূর্ণ সমাধান</div>
-<div class="feat-row">✓ জ্যামিতিক চিত্র, গ্রাফ, ভেনচিত্র, সারণি ও অধ্যায়ভিত্তিক রিভিশন</div>
+{"".join(f'<div class="feat-row">✓ {x}</div>' for x in m.get("features", [
+"এনসিটিবি পাঠ্যবইয়ের সব টপিক, সাবটপিক ও সম্পূর্ণ বেসিক কনসেপ্ট",
+"প্রতিটি সূত্রের ব্যাখ্যা, উৎপত্তি এবং সমাধানসহ উদাহরণ",
+"এনসিটিবি উদাহরণ ও অনুশীলনীর ধাপে ধাপে বিস্তারিত সমাধান",
+"এসএসসি বোর্ড প্রশ্ন: বছর, বোর্ড ও প্রশ্ন নম্বরসহ পূর্ণ সমাধান",
+"জ্যামিতিক চিত্র, গ্রাফ, ভেনচিত্র, সারণি ও অধ্যায়ভিত্তিক রিভিশন"]))}
 </div>
-<div class="badge">এসএসসি 2027 • শিক্ষক নিয়োগ প্রস্তুতি</div>
+<div class="badge">{m.get("badge", "এসএসসি 2027 • শিক্ষক নিয়োগ প্রস্তুতি")}</div>
 </div>
 <div class="foot">{m['footer']}</div>
 </section>"""
         front = f'<section class="front"><h1>{m["front_title"]}</h1>{m["front"]}</section>'
-        legend = ('<div class="toc-legend">প্রতিটি অধ্যায় 6টি অংশে সাজানো—'
+        legend = m.get("legend", '<div class="toc-legend">প্রতিটি অধ্যায় 6টি অংশে সাজানো—'
                   '<b>1</b> টপিক ও সাবটপিক · <b>2</b> বেসিক কনসেপ্ট · <b>3</b> সূত্র ও ব্যাখ্যা · '
                   '<b>4</b> অনুশীলনীর সমাধান · <b>5</b> বোর্ড প্রশ্ন · <b>6</b> রিভিশন</div>')
         toc = (f'<section class="toc"><h1>বিষয়সূচি</h1>{legend}{"".join(toc_rows)}</section>'

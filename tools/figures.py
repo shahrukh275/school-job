@@ -324,7 +324,8 @@ def plot2(args):
     body += _line(L, sy(0), R, sy(0), 1.5) + _line(sx(0), T, sx(0), B, 1.5)
     body += _t(R + 6, sy(0) + 4, "X", size=11, weight="700")
     body += _t(sx(0) + 6, T + 10, "Y", size=11, weight="700", anchor="start")
-    env = {"x": 0, "sqrt": math.sqrt, "abs": abs, "pi": math.pi}
+    env = {"x": 0, "sqrt": math.sqrt, "abs": abs, "pi": math.pi,
+           "sin": math.sin, "cos": math.cos, "tan": math.tan}
     for expr, col in ((e1, ACC), (e2, "#1f6f5c")):
         pts = []
         for i in range(241):
