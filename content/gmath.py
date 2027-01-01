@@ -1,27 +1,51 @@
 import importlib
 
+from align import renumber_chapter
 from exam_blocks import BLOCKS as EXAM_BLOCKS
+from board_mcq import EXTRA as _BM
 from front import FRONT_COMMON
 
+# NCTB 2027 printed order. Every entry is (module, official chapter no, title).
+ORDER = [
+    ("g01", 1, "বাস্তব সংখ্যা"),
+    ("g02", 2, "সেট ও ফাংশন"),
+    ("g03", 3, "বীজগাণিতিক রাশি"),
+    ("g04", 4, "সূচক ও লগারিদম"),
+    ("g05", 5, "এক চলকবিশিষ্ট সমীকরণ"),
+    ("g_geometry", 6, "রেখা, কোণ ও ত্রিভুজ"),
+    ("g11", 7, "ব্যবহারিক জ্যামিতি"),
+    ("g_britto", 8, "বৃত্ত"),
+    ("g_trig_ratio", 9, "ত্রিকোণমিতিক অনুপাত"),
+    ("g_height", 10, "দূরত্ব ও উচ্চতা"),
+    ("g15", 11, "বীজগাণিতিক অনুপাত ও সমানুপাত"),
+    ("g06", 12, "দুই চলকবিশিষ্ট সরল সহসমীকরণ"),
+    ("g08", 13, "সসীম ধারা"),
+    ("g16", 14, "অনুপাত, সদৃশতা ও প্রতিসমতা"),
+    ("g17", 15, "ক্ষেত্রফল সম্পর্কিত উপপাদ্য ও সম্পাদ্য"),
+    ("g_porimiti", 16, "পরিমিতি"),
+    ("g14", 17, "পরিসংখ্যান"),
+    ("g07", 18, "অতিরিক্ত: অনুপাত ও ঐকিক নিয়ম"),
+    ("g09", 19, "অতিরিক্ত: শতকরা ও আর্থিক গণিত"),
+]
+
 chapters = []
-for i in range(1, 19):
-    try:
-        chapters.append(importlib.import_module(f"g{i:02d}").CH)
-    except ModuleNotFoundError:
-        pass
-
-for _ch in chapters:
-    _ch["part5"] = _ch["part5"] + EXAM_BLOCKS.get(("g", _ch["no"]), "")
-
-from board_mcq import EXTRA as _BM
-
-for _c in chapters:
-    _c["part5"] = _c["part5"] + _BM.get(("g", _c["no"]), "")
+for mod_name, no, title in ORDER:
+    mod = importlib.import_module(mod_name)
+    ch = mod.CH
+    old = ch["no"]
+    if not getattr(mod, "ALIGNED", False):
+        ch["part5"] = ch["part5"] + EXAM_BLOCKS.get(("g", old), "")
+        ch["part5"] = ch["part5"] + _BM.get(("g", old), "")
+    if old != no:
+        renumber_chapter(ch, old, no)
+    ch["title"] = title
+    ch["no"] = no
+    chapters.append(ch)
 
 META = dict(
     kicker="এসএসসি 2027 • গণিত সিরিজ",
     title="এসএসসি সাধারণ গণিত",
-    subtitle="সম্পূর্ণ এনসিটিবি পাঠ্যবই, অনুশীলনী ও বোর্ড প্রশ্নের বিস্তারিত সমাধান",
+    subtitle="সম্পূর্ণ এনসিটিবি ২০২৭ পাঠ্যবই, অনুশীলনী ও বোর্ড প্রশ্নের বিস্তারিত সমাধান",
     footer="সাধারণ গণিত • সম্পূর্ণ প্রস্তুতি গাইড • বাংলা সংস্করণ",
     author="গণিত সম্পাদনা পর্ষদ",
     front_title="ভূমিকা ও ব্যবহারবিধি",

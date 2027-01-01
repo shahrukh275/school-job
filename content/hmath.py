@@ -1,27 +1,46 @@
 import importlib
 
+from align import renumber_chapter
 from exam_blocks import BLOCKS as EXAM_BLOCKS
+from board_mcq import EXTRA as _BM
 from front import FRONT_COMMON
 
+# NCTB 2027 printed order for উচ্চতর গণিত (14 chapters).
+ORDER = [
+    ("h01", 1, "সেট ও ফাংশন"),
+    ("h_algebra", 2, "বীজগাণিতিক রাশি"),
+    ("h05", 3, "জ্যামিতি"),
+    ("h12", 4, "জ্যামিতিক অঙ্কন"),
+    ("h14", 5, "সমীকরণ"),
+    ("h03", 6, "অসমতা"),
+    ("h09", 7, "অসীম ধারা"),
+    ("h07", 8, "ত্রিকোণমিতি"),
+    ("h04", 9, "সূচকীয় ও লগারিদমীয় ফাংশন"),
+    ("h08", 10, "দ্বিপদী বিস্তৃতি"),
+    ("h06", 11, "স্থানাঙ্ক জ্যামিতি"),
+    ("h10", 12, "সমতলীয় ভেক্টর"),
+    ("h13", 13, "ঘন জ্যামিতি"),
+    ("h11", 14, "সম্ভাবনা"),
+]
+
 chapters = []
-for i in range(1, 19):
-    try:
-        chapters.append(importlib.import_module(f"h{i:02d}").CH)
-    except ModuleNotFoundError:
-        pass
-
-for _ch in chapters:
-    _ch["part5"] = _ch["part5"] + EXAM_BLOCKS.get(("h", _ch["no"]), "")
-
-from board_mcq import EXTRA as _BM
-
-for _c in chapters:
-    _c["part5"] = _c["part5"] + _BM.get(("h", _c["no"]), "")
+for mod_name, no, title in ORDER:
+    mod = importlib.import_module(mod_name)
+    ch = mod.CH
+    old = ch["no"]
+    if not getattr(mod, "ALIGNED", False):
+        ch["part5"] = ch["part5"] + EXAM_BLOCKS.get(("h", old), "")
+        ch["part5"] = ch["part5"] + _BM.get(("h", old), "")
+    if old != no:
+        renumber_chapter(ch, old, no)
+    ch["title"] = title
+    ch["no"] = no
+    chapters.append(ch)
 
 META = dict(
     kicker="এসএসসি 2027 • উচ্চতর গণিত সিরিজ",
     title="এসএসসি উচ্চতর গণিত",
-    subtitle="সম্পূর্ণ এনসিটিবি পাঠ্যবই, অনুশীলনী ও বোর্ড প্রশ্নের বিস্তারিত সমাধান",
+    subtitle="সম্পূর্ণ এনসিটিবি ২০২৭ পাঠ্যবই, অনুশীলনী ও বোর্ড প্রশ্নের বিস্তারিত সমাধান",
     footer="উচ্চতর গণিত • সম্পূর্ণ প্রস্তুতি গাইড • বাংলা সংস্করণ",
     author="গণিত সম্পাদনা পর্ষদ",
     front_title="ভূমিকা ও ব্যবহারবিধি",

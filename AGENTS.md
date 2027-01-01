@@ -3,8 +3,11 @@
 ## What this repo builds
 Two Bangla SSC math books as PDFs, generated from a Python DSL, rendered to HTML/CSS and printed by WeasyPrint.
 
-- `content/gmath.py` + `content/g01.py`–`g14.py` → General Mathematics (17 chapters, 196 pages)
-- `content/hmath.py` + `content/h01.py`–`h13.py` → Higher Mathematics (15 chapters, 155 pages)
+- `content/gmath.py` assembles General Mathematics (17 NCTB 2027 chapters + 2 appendices, 517 pages)
+- `content/hmath.py` assembles Higher Mathematics (14 NCTB 2027 chapters, 289 pages)
+- Assembly order, official chapter numbers and titles live in the `ORDER` list in each `*math.py`; do not rely on filenames.
+- `content/align.py` renumbers section labels (`অনুশীলনী`, `H3|`, topics, `টপিক:`) when a module moves to another chapter number.
+- Split chapters: `g_britto.py` (8), `g_porimiti.py` (16), `g_trig_ratio.py` (9), `g_height.py` (10), `g_geometry.py` (6, drops circle board Qs), `h_algebra.py` (2, drops equation sections).
 
 ## Build
 ```
@@ -39,7 +42,8 @@ python3 tools/build.py hmath SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf
 
 ## Book contents and design system (current)
 
-- Chapters: সাধারণ গণিত 17 (g01-g17), উচ্চতর গণিত 16 (h01-h16). `gmath.py` scans g01-g18, `hmath.py` scans h01-h18; adding `h17.py` etc. is enough to extend a book.
+- Chapters follow the printed NCTB 2027 order exactly. General: 1 বাস্তব সংখ্যা … 8 বৃত্ত, 9 ত্রিকোণমিতিক অনুপাত, 10 দূরত্ব ও উচ্চতা … 16 পরিমিতি, 17 পরিসংখ্যান; appendices 18–19 (ratio/unitary, percentage/finance). Higher: 1 সেট ও ফাংশন, 2 বীজগাণিতিক রাশি, 3 জ্যামিতি, 4 জ্যামিতিক অঙ্কন, 5 সমীকরণ, … 14 সম্ভাবনা.
+- A module may be shared by no more than one chapter; split modules slice the old combined chapter by `H3` section. `ALIGNED = True` tells `*math.py` not to append `exam_blocks`/`board_mcq` again.
 - Every chapter has six parts rendered in fixed order: topics table, `part2` concepts, `part3` formulas, `part4` NCTB-style examples, `part5` board-style questions, revision cards.
 - Question blocks are auto-numbered per chapter (`উদাহরণ 16.3`, `বোর্ড প্রশ্ন 16.5`); MCQs use their own `MCQ 16.2` series so the two never collide. The chip on the right shows source + question number.
 - Steps render as a single `.steps` list with circled numbers under a "সমাধান" label; `.ans` prints the answer block.
