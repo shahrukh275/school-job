@@ -236,3 +236,9 @@ Higher Math has exactly 14 chapters: 1 Sets and Functions 1-37, 2 Algebraic Expr
   598 pages; higher 302 pages. Board/year labels only; no source names.
 - 2026-12: added 8 general + 8 higher hand-verified 2024 board MCQs
   (`content/board_2024.py`). General guide 602 pages; higher 302 pages.
+- Satt `pdf-questions/<slug>` pages embed the original scanned paper as
+  `uploads/upload_question/<id>.0.jpg` / `.1.jpg` (all 30 MCQs with the correct
+  option ticked). Public, no login. The `<slug>` may contain a broken year glyph
+  (`২০২ব`); replacing it with `২০২৬` works. Satt `/written` CQ pages currently
+  report 0 CQ for 2026, and `/pdf-generator/written/board-exam=<id>` redirects
+  to login. The automated browser does not share the user's Satt session.
