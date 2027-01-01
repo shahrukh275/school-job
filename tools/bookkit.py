@@ -461,6 +461,8 @@ class Book:
                 self._r(f'<div class="box note tip"><span class="bt">শিক্ষণীয় বিষয়</span><p>{rest}</p></div>')
             elif tag == "F":
                 fbuf.append(rest)
+            elif tag == "QNO":
+                self._pending_qno = rest.strip()
             elif tag == "QB":
                 head, _, rest2 = rest.partition("|")
                 qno, sep2, q = rest2.partition("|")
@@ -479,7 +481,10 @@ class Book:
                     label = "অনুশীলনী"
                 else:
                     label = "উদাহরণ"
-                num = f'<span class="q-no">{self._chno}.{self._qcount[cid]}</span>'
+                pending = getattr(self, "_pending_qno", None)
+                shown_no = pending if pending else self._qcount[cid]
+                self._pending_qno = None
+                num = f'<span class="q-no">{self._chno}.{shown_no}</span>'
                 parts = [x for x in (head, qno) if x and x != label]
                 src = " · ".join(parts)
                 if is_board and self._bpos < len(self._bmeta):
