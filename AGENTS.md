@@ -193,3 +193,20 @@ Higher Math has exactly 14 chapters: 1 Sets and Functions 1-37, 2 Algebraic Expr
 - General Math Exercise 7 has Q1-13, most with multiple construction subparts.
 - Higher Math Exercise 7 has Q1-11, including Q10(a)-(c) and Q11(a)-(c).
 - Higher Math Exercise 4 has Q7-14 after the earlier construction questions, with Q13-Q14 each having three parts.
+
+## Board-question archive reality (2026-12 review)
+
+- `src/questionbank/udvash_ssc2026_general_math.pdf` (277 pp) and
+  `udvash_ssc2026_higher_math.pdf` (261 pp) are CamScanner image PDFs; the only
+  text layer is the watermark. The 2027 edition (284 pp, 198 MB) is the same.
+- Panjeree `Digital Question Bank` (133 pp) is a model-test book, not a
+  2015-2026 board archive.
+- Satt board-exam archive has only 35 general-math sets: 2018, 2019, 2020,
+  2022 and 2026. No 2015-2017, 2021, 2023-2025 and no full CQ sets.
+- Do not claim complete 2015-2026 coverage from these files. A text/Word
+  question bank is required before every question can be integrated.
+- Official 2027 general math PDF:
+  `https://pdf.nctbbook.com/class9/Math-Class-9-10-BV-2027_nctbbook.com.pdf`
+  MD5 `afc661b29e01bd341e9ed2b700b872ac`.
+- Repository policy: only the two final guide PDFs are tracked; `src/` is
+  gitignored and must never add question-bank PDFs to Git.
