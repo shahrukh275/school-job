@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 src/nctb_*.pdf
 src/nctb/
+
+src/questionbank/

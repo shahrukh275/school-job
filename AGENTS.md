@@ -73,6 +73,16 @@ These are image PDFs: `get_text()` returns nothing. Read them by rendering pages
 to PNG (`page.get_pixmap(dpi=105)`) and viewing the image. The 2027 PDFs have
 6 front-matter pages, so printed page = PDF index - 5 (index 68 shows printed 63).
 
+### Question banks
+Two scanned Udvash SSC 2026 chapter-wise banks are kept in `src/questionbank/` (gitignored):
+
+| Book | pages | md5 |
+|---|---:|---|
+| সাধারণ গণিত | 277 | 9178eedcc2663eba0735351e0c6efb29 |
+| উচ্চতর গণিত | 261 | 3086a3c3bcd948c6f799eab8fba5b077 |
+
+They are image PDFs (`get_text()` empty), so read them by rendering pages. General-bank chapters follow the 2027 order; the higher bank uses the older chapter order, so map board questions to the 2027 chapters by topic before adding them. Do not copy unsourced year/board labels from these banks without reading the printed tag on the page.
+
 ### Official general math chapter list (2027, printed pages)
 
 1 বাস্তব সংখ্যার মৌলিক ধারণা 1-20, 2 সেট ও ফাংশন 21-42, 3 বীজগাণিতিক রাশি 43-74,
