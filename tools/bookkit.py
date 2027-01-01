@@ -473,7 +473,12 @@ class Book:
                 method_open = False
                 self._qcount[cid] = self._qcount.get(cid, 0) + 1
                 is_board = ("বোর্ড" in head) or ("সৃজনশীল" in head)
-                label = "বোর্ড প্রশ্ন" if is_board else "উদাহরণ"
+                if is_board:
+                    label = "বোর্ড প্রশ্ন"
+                elif "অনুশীলনী" in head:
+                    label = "অনুশীলনী"
+                else:
+                    label = "উদাহরণ"
                 num = f'<span class="q-no">{self._chno}.{self._qcount[cid]}</span>'
                 parts = [x for x in (head, qno) if x and x != label]
                 src = " · ".join(parts)

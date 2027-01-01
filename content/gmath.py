@@ -7,7 +7,7 @@ from front import FRONT_COMMON
 
 # NCTB 2027 printed order. Every entry is (module, official chapter no, title).
 ORDER = [
-    ("g01", 1, "বাস্তব সংখ্যা (মৌলিক ধারণা)"),
+    ("g01", 1, "বাস্তব সংখ্যার মৌলিক ধারণা"),
     ("g02", 2, "সেট ও ফাংশন"),
     ("g03", 3, "বীজগাণিতিক রাশি"),
     ("g04", 4, "সূচক ও লগারিদমের ধারণা"),

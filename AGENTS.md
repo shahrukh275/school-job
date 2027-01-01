@@ -3,8 +3,8 @@
 ## What this repo builds
 Two Bangla SSC math books as PDFs, generated from a Python DSL, rendered to HTML/CSS and printed by WeasyPrint.
 
-- `content/gmath.py` assembles General Mathematics (17 NCTB 2027 chapters + 2 appendices, 517 pages)
-- `content/hmath.py` assembles Higher Mathematics (14 NCTB 2027 chapters, 290 pages)
+- `content/gmath.py` assembles General Mathematics (17 NCTB 2027 chapters + 2 appendices, 512 pages)
+- `content/hmath.py` assembles Higher Mathematics (14 NCTB 2027 chapters, 293 pages)
 - Assembly order, official chapter numbers and titles live in the `ORDER` list in each `*math.py`; do not rely on filenames.
 - `content/align.py` renumbers section labels (`অনুশীলনী`, `H3|`, topics, `টপিক:`) when a module moves to another chapter number.
 - Split chapters: `g_britto.py` (8), `g_porimiti.py` (16), `g_trig_ratio.py` (9), `g_height.py` (10), `g_geometry.py` (6, drops circle board Qs), `h_algebra.py` (2, drops equation sections).
@@ -42,10 +42,10 @@ python3 tools/build.py hmath SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf
 
 ## Book contents and design system (current)
 
-- Chapters follow the printed NCTB 2027 order exactly. General: 1 বাস্তব সংখ্যা (মৌলিক ধারণা) … 6 মৌলিক জ্যামিতি: সরলরেখা, কোণ ও ত্রিভুজ, 8 বৃত্ত ও এর বৈশিষ্ট্য, 9 ত্রিকোণমিতিক অনুপাত ও অভেদ, 10 উচ্চতা ও দূরত্ব … 16 পরিমিতি ও ঘনবস্তুর পরিমাপ, 17 পরিসংখ্যান; appendices 18–19 (ratio/unitary, percentage/finance). Higher: 1 সেট ও ফাংশন, 2 বীজগাণিতিক রাশি, 3 পিথাগোরাসের উপপাদ্যের বিস্তৃতি, 4 জ্যামিতিক অঙ্কন, 5 সমীকরণ, … 14 সম্ভাবনা.
+- Chapters follow the printed NCTB 2027 order exactly. General: 1 বাস্তব সংখ্যার মৌলিক ধারণা … 6 মৌলিক জ্যামিতি: সরলরেখা, কোণ ও ত্রিভুজ, 8 বৃত্ত ও এর বৈশিষ্ট্য, 9 ত্রিকোণমিতিক অনুপাত ও অভেদ, 10 উচ্চতা ও দূরত্ব … 16 পরিমিতি ও ঘনবস্তুর পরিমাপ, 17 পরিসংখ্যান; appendices 18–19 (ratio/unitary, percentage/finance). Higher: 1 সেট ও ফাংশন, 2 বীজগাণিতিক রাশি, 3 পিথাগোরাসের উপপাদ্যের বিস্তৃতি, 4 জ্যামিতিক অঙ্কন, 5 সমীকরণ, … 14 সম্ভাবনা.
 - A module may be shared by no more than one chapter; split modules slice the old combined chapter by `H3` section. `ALIGNED = True` tells `*math.py` not to append `exam_blocks`/`board_mcq` again.
 - Every chapter has six parts rendered in fixed order: topics table, `part2` concepts, `part3` formulas, `part4` NCTB-style examples, `part5` board-style questions, revision cards.
-- Question blocks are auto-numbered per chapter (`উদাহরণ 16.3`, `বোর্ড প্রশ্ন 16.5`); MCQs use their own `MCQ 16.2` series so the two never collide. The chip on the right shows source + question number.
+- Question blocks are auto-numbered per chapter (`উদাহরণ 16.3`, `অনুশীলনী 3.8`, `বোর্ড প্রশ্ন 16.5`); MCQs use their own `MCQ 16.2` series so the two never collide. The chip on the right shows source + question number. A `QB` head containing `অনুশীলনী` is labelled অনুশীলনী, a board/CQ head is labelled বোর্ড প্রশ্ন, everything else উদাহরণ.
 - Board/year chips come only from the question's following `META|` line. Never assign boards or years deterministically; a question whose board/year is not verified stays generic ("বোর্ড প্রশ্ন") with `বছর: একাধিক | বোর্ড: একাধিক বোর্ড`.
 - Steps render as a single `.steps` list with circled numbers under a "সমাধান" label; `.ans` prints the answer block.
 - `q` block labels come from the `QB` head text: anything containing বোর্ড/সৃজনশীল becomes "বোর্ড প্রশ্ন", everything else "উদাহরণ".
@@ -54,13 +54,17 @@ python3 tools/build.py hmath SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf
 
 ## NCTB textbook sources (2027 academic-year edition, July 2026)
 
-The official portal `https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612`
-still serves the 2026 edition. The genuine 2027 edition PDFs are mirrored at:
+The 2027 page is separate from the 2026 page
+(`https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612`):
 
-| Book | URL | pages |
-|---|---|---|
-| গণিত (নবম-দশম) | https://pdf.nctbbook.com/class9/Math-Class-9-10-EV-2027_nctbbook.com.pdf | 362 |
-| উচ্চতর গণিত | https://pdf.nctbbook.com/class9/Higher-Math-Class-9-10-EV-2027_nctbbook.com.pdf | 342 |
+`https://nctb.gov.bd/pages/static-pages/২০২৭-শিক্ষাবর্ষের-মাধ্যমিক-স্তরের-নবম-দশম-শ্রেণির-পাঠ্যপুস্তক-ylvwt8-6b30da2ea3811bf3614ea8a6`
+
+Its Bangla-version links point to official Nextcloud downloads:
+
+| Book | official download | mirror | pages |
+|---|---|---|---|
+| গণিত (নবম-দশম) | https://drive.egovcloud.gov.bd/index.php/s/XYZQRXd4jkafPhf/download | https://pdf.nctbbook.com/class9/Math-Class-9-10-BV-2027_nctbbook.com.pdf | 362 |
+| উচ্চতর গণিত | https://drive.egovcloud.gov.bd/index.php/s/dtcGu9Xw1ilNAtT/download | https://pdf.nctbbook.com/class9/Higher-Math-Class-9-10-BV-2027_nctbbook.com.pdf | 342 |
 
 Older 2026 scans remain in `src/nctb/` (`HwrCrAtDhb9K484.pdf`,
 `iSz6xhjfGbQnu4G.pdf`) and are fetched from Nextcloud with
@@ -71,7 +75,7 @@ to PNG (`page.get_pixmap(dpi=105)`) and viewing the image. The 2027 PDFs have
 
 ### Official general math chapter list (2027, printed pages)
 
-1 বাস্তব সংখ্যা (মৌলিক ধারণা) 1-20, 2 সেট ও ফাংশন 21-42, 3 বীজগাণিতিক রাশি 43-74,
+1 বাস্তব সংখ্যার মৌলিক ধারণা 1-20, 2 সেট ও ফাংশন 21-42, 3 বীজগাণিতিক রাশি 43-74,
 4 সূচক ও লগারিদমের ধারণা 75-92, 5 এক চলকবিশিষ্ট সমীকরণ 93-110,
 6 মৌলিক জ্যামিতি: সরলরেখা, কোণ ও ত্রিভুজ 111-135,
 7 ব্যবহারিক জ্যামিতি ও অঙ্কন 136-151, 8 বৃত্ত ও এর বৈশিষ্ট্য 152-173,
