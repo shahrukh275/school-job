@@ -299,7 +299,7 @@ def circle_angle(args):
     body += _dot(*A) + _dot(*B) + _dot(*C) + _dot(cx, cy)
     body += _t(A[0] - 12, A[1] - 6, "A") + _t(B[0] + 12, B[1] - 6, "B")
     body += _t(C[0] - 6, C[1] + 16, "C") + _t(cx + 8, cy + 16, "O", size=11)
-    body += _t(cx + r + 10, cy - 30, args[0] if args else "", size=11, fill=ACC)
+    body += _t(cx, 24, args[0] if args else "", size=11, fill=ACC)
     return _svg(300, 300, body, args[1] if len(args) > 1 else None)
 
 

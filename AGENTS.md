@@ -23,7 +23,7 @@ python3 tools/build.py hmath SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf
 `TBL`/`CAP`, `FIG`, `PB` page break. Inline: `fr(a,b)` fraction, `pw(x,n)` power, `rt(x)` sqrt, `vec(v)` arrow.
 
 ## Figure arg conventions (tools/figadapter.py)
-- `triangle`, `rtriangle`, `circle_angle`: one label per `~~` group, passed positionally.
+- `triangle`, `rtriangle`, `circle_angle`, `median`, `cyclic`, `tangent`: one `~~`-separated flat list of positional labels (e.g. `rtriangle|A~~B~~C~~b~~c~~a`). `‖` separates groups only for multi-series figures. Never put `fr()`/HTML in a figure label — SVG cannot shape Bengali or render HTML.
 - `plot`: `expr~~xmin~~xmax~~ymin~~ymax`; grid step is adaptive (≤12 lines per axis).
 - `vectors`: `dx:dy:label` specs joined by `;;`; `bar`/`hist`: two `;;`-joined series.
 
@@ -42,45 +42,56 @@ python3 tools/build.py hmath SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf
 
 ## Book contents and design system (current)
 
-- Chapters follow the printed NCTB 2027 order exactly. General: 1 বাস্তব সংখ্যা … 8 বৃত্ত, 9 ত্রিকোণমিতিক অনুপাত, 10 দূরত্ব ও উচ্চতা … 16 পরিমিতি, 17 পরিসংখ্যান; appendices 18–19 (ratio/unitary, percentage/finance). Higher: 1 সেট ও ফাংশন, 2 বীজগাণিতিক রাশি, 3 জ্যামিতি, 4 জ্যামিতিক অঙ্কন, 5 সমীকরণ, … 14 সম্ভাবনা.
+- Chapters follow the printed NCTB 2027 order exactly. General: 1 বাস্তব সংখ্যা (মৌলিক ধারণা) … 6 মৌলিক জ্যামিতি: সরলরেখা, কোণ ও ত্রিভুজ, 8 বৃত্ত ও এর বৈশিষ্ট্য, 9 ত্রিকোণমিতিক অনুপাত ও অভেদ, 10 উচ্চতা ও দূরত্ব … 16 পরিমিতি ও ঘনবস্তুর পরিমাপ, 17 পরিসংখ্যান; appendices 18–19 (ratio/unitary, percentage/finance). Higher: 1 সেট ও ফাংশন, 2 বীজগাণিতিক রাশি, 3 পিথাগোরাসের উপপাদ্যের বিস্তৃতি, 4 জ্যামিতিক অঙ্কন, 5 সমীকরণ, … 14 সম্ভাবনা.
 - A module may be shared by no more than one chapter; split modules slice the old combined chapter by `H3` section. `ALIGNED = True` tells `*math.py` not to append `exam_blocks`/`board_mcq` again.
 - Every chapter has six parts rendered in fixed order: topics table, `part2` concepts, `part3` formulas, `part4` NCTB-style examples, `part5` board-style questions, revision cards.
 - Question blocks are auto-numbered per chapter (`উদাহরণ 16.3`, `বোর্ড প্রশ্ন 16.5`); MCQs use their own `MCQ 16.2` series so the two never collide. The chip on the right shows source + question number.
+- Board/year chips come only from the question's following `META|` line. Never assign boards or years deterministically; a question whose board/year is not verified stays generic ("বোর্ড প্রশ্ন") with `বছর: একাধিক | বোর্ড: একাধিক বোর্ড`.
 - Steps render as a single `.steps` list with circled numbers under a "সমাধান" label; `.ans` prints the answer block.
 - `q` block labels come from the `QB` head text: anything containing বোর্ড/সৃজনশীল becomes "বোর্ড প্রশ্ন", everything else "উদাহরণ".
 - Revision lists are emitted as two-column cards; the TOC lists chapters only (parts are explained by a legend) so it fits on one page.
 - Formulas as stacked fractions use the `fr()` helper inside backticks; inline ASCII division still renders as `a/b` text.
 
-## NCTB textbook sources (2026 academic-year revised edition, Oct 2025)
+## NCTB textbook sources (2027 academic-year edition, July 2026)
 
-Official PDFs come from Nextcloud shares linked on
-`https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612`.
-Fetch with `curl -skL "https://drive.egovcloud.gov.bd/index.php/s/<token>/download" -o src/nctb_<token>.pdf`
-(`-k` is required; the site's certificate chain fails verification).
+The official portal `https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612`
+still serves the 2026 edition. The genuine 2027 edition PDFs are mirrored at:
 
-| Book | token | pages |
+| Book | URL | pages |
 |---|---|---|
-| গণিত (নবম-দশম) | HwrCrAtDhb9K484 | 362 |
-| গণিত link-2 | xRY6S1rHN20EoMR | 390 |
-| উচ্চতর গণিত | iSz6xhjfGbQnu4G | 342 |
-| উচ্চতর গণিত link-2 | OlfWblTouy8ntja | 354 |
+| গণিত (নবম-দশম) | https://pdf.nctbbook.com/class9/Math-Class-9-10-EV-2027_nctbbook.com.pdf | 362 |
+| উচ্চতর গণিত | https://pdf.nctbbook.com/class9/Higher-Math-Class-9-10-EV-2027_nctbbook.com.pdf | 342 |
 
-These are scanned images: `get_text()` returns nothing. Read them by rendering
-pages to PNG (`page.get_pixmap(dpi=105)`) and viewing the image. The PDFs have
-6 front-matter pages, so printed page = PDF index - 5 (index 7 shows printed 2).
-The official portal lists the **2026 academic year** edition; no separate 2027
-edition was published as of 26 Dec 2026. Its TOC matches the 17/14 lists below.
+Older 2026 scans remain in `src/nctb/` (`HwrCrAtDhb9K484.pdf`,
+`iSz6xhjfGbQnu4G.pdf`) and are fetched from Nextcloud with
+`curl -skL "https://drive.egovcloud.gov.bd/index.php/s/<token>/download"`.
+These are image PDFs: `get_text()` returns nothing. Read them by rendering pages
+to PNG (`page.get_pixmap(dpi=105)`) and viewing the image. The 2027 PDFs have
+6 front-matter pages, so printed page = PDF index - 5 (index 68 shows printed 63).
 
-### Official general math chapter list (2025, printed pages)
+### Official general math chapter list (2027, printed pages)
 
-1 বাস্তব সংখ্যা 1-20, 2 সেট ও ফাংশন 21-42, 3 বীজগাণিতিক রাশি 43-74,
-4 সূচক ও লগারিদম 75-92, 5 এক চলকবিশিষ্ট সমীকরণ 93-110,
-6 রেখা, কোণ ও ত্রিভুজ 111-135, 7 ব্যবহারিক জ্যামিতি 136-151, 8 বৃত্ত 152-173,
-9 ত্রিকোণমিতিক অনুপাত 174-196, 10 দূরত্ব ও উচ্চতা 197-204,
+1 বাস্তব সংখ্যা (মৌলিক ধারণা) 1-20, 2 সেট ও ফাংশন 21-42, 3 বীজগাণিতিক রাশি 43-74,
+4 সূচক ও লগারিদমের ধারণা 75-92, 5 এক চলকবিশিষ্ট সমীকরণ 93-110,
+6 মৌলিক জ্যামিতি: সরলরেখা, কোণ ও ত্রিভুজ 111-135,
+7 ব্যবহারিক জ্যামিতি ও অঙ্কন 136-151, 8 বৃত্ত ও এর বৈশিষ্ট্য 152-173,
+9 ত্রিকোণমিতিক অনুপাত ও অভেদ 174-196, 10 উচ্চতা ও দূরত্ব 197-204,
 11 বীজগাণিতিক অনুপাত ও সমানুপাত 205-223, 12 দুই চলকবিশিষ্ট সরল সহসমীকরণ 224-248,
-13 সসীম ধারা 249-265, 14 অনুপাত, সদৃশতা ও প্রতিসমতা 266-284,
-15 ক্ষেত্রফল সম্পর্কিত উপপাদ্য ও সম্পাদ্য 285-293, 16 পরিমিতি 294-325,
-17 পরিসংখ্যান 326-344; answers 345-354.
+13 অনক্রম ও সসীম ধারা 249-265, 14 সাদৃশ্য, অনুপাত ও প্রতিসমতা 266-284,
+15 ক্ষেত্রফল সংক্রান্ত উপপাদ্য ও জ্যামিতিক অঙ্কন 285-293,
+16 পরিমিতি ও ঘনবস্তুর পরিমাপ 294-325, 17 পরিসংখ্যান 326-344.
+
+### Official higher math chapter list (2027, printed pages)
+
+1 সেট ও ফাংশন, 2 বীজগাণিতিক রাশি, 3 পিথাগোরাসের উপপাদ্যের বিস্তৃতি,
+4 জ্যামিতিক অঙ্কন, 5 সমীকরণ, 6 অসমতা, 7 অসীম ধারা, 8 ত্রিকোণমিতি,
+9 সূচকীয় ও লগারিদমীয় ফাংশন, 10 দ্বিপদী বিস্তৃতি, 11 স্থানাঙ্ক জ্যামিতি,
+12 সমতলীয় ভেক্টর, 13 ঘন জ্যামিতি, 14 সম্ভাবনা.
+
+Chapter 3 (printed 63-81) is **Extension of Pythagoras' theorem**: orthogonal
+projection, Pythagoras and its converse, similar triangles, triangle centroid /
+orthocentre / nine-point circle, Brahmagupta's theorem and Ptolemy's theorem.
+The old circle-angle and tangent material is kept only as section 3.7 (extra).
 
 Note: there is no অর্থনীতি/আর্থিক গণিত chapter in this edition, and geometry is
 split across chapters 6, 7, 8 and 15 - our chapter list must be aligned to this.

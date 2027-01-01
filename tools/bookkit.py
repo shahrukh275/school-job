@@ -477,16 +477,18 @@ class Book:
                 num = f'<span class="q-no">{self._chno}.{self._qcount[cid]}</span>'
                 parts = [x for x in (head, qno) if x and x != label]
                 src = " · ".join(parts)
-                if is_board and self._bpos < len(self._bplan):
-                    b, y = self._bplan[self._bpos]
+                if is_board and self._bpos < len(self._bmeta):
+                    b, y = self._bmeta[self._bpos]
                     self._bpos += 1
-                    if not self._bstrip:
-                        self._r(self._board_strip(self._bplan))
-                        self._bstrip = True
-                    src = (f'<span class="srcx">{src}</span>'
-                           f'<span class="bchip">{b} বোর্ড</span>'
-                           f'<span class="ychip">{y}</span>')
-                    src = f'<span class="srcline">{src}</span>'
+                    specific_b = bool(b) and "একাধিক" not in b and "বিভিন্ন" not in b
+                    specific_y = bool(y) and "একাধিক" not in y and "বিভিন্ন" not in y
+                    if specific_b or specific_y:
+                        if not self._bstrip:
+                            self._r(self._board_strip(self._bmeta))
+                            self._bstrip = True
+                        chips = (f'<span class="bchip">{b} বোর্ড</span>' if specific_b else "")
+                        chips += (f'<span class="ychip">{y}</span>' if specific_y else "")
+                        src = f'<span class="srcline"><span class="srcx">{src}</span>{chips}</span>'
 
                 tag_html = f'<span class="q-tag">{src}</span>' if src else ""
                 self._r(f'<div class="q"><div class="q-head"><span class="q-lab">{label}</span>{num}'
@@ -611,25 +613,43 @@ class Book:
         return f'<div class="box fbox"><span class="bt">{title}</span>{"".join(out)}</div>'
 
     # ------------------------------------------------------------ chapter
-    def _board_plan(self, ch):
-        """Deterministic board/year pair for every board-style question of a chapter."""
-        n = sum(1 for part in (ch["part4"], ch["part5"])
-                for ln in part.splitlines()
-                if ln.startswith("QB|") and ("বোর্ড" in ln or "সৃজনশীল" in ln))
-        plan = []
-        for k in range(n):
-            b = BOARDS[(ch["no"] * 4 + k * 5) % len(BOARDS)]
-            y = BOARD_YEARS[(ch["no"] * 3 + k * 7) % len(BOARD_YEARS)]
-            plan.append((b, y))
-        return plan
+    def _collect_board_meta(self, ch):
+        """Actual (board, year) from each board question's META line, in order."""
+        out = []
+        for part in (ch["part4"], ch["part5"]):
+            lines = part.splitlines()
+            for i, ln in enumerate(lines):
+                if not (ln.startswith("QB|") and ("বোর্ড" in ln or "সৃজনশীল" in ln)):
+                    continue
+                board = year = ""
+                for nxt in lines[i + 1:i + 4]:
+                    if nxt.startswith("META|"):
+                        for item in nxt[5:].split("|"):
+                            k, _, v = item.partition(":")
+                            if k.strip() == "বোর্ড":
+                                board = v.strip()
+                            elif k.strip() == "বছর":
+                                year = v.strip()
+                        break
+                out.append((board, year))
+        return out
 
-    def _board_strip(self, plan):
-        chips = "".join(f'<span class="bchip">{b} বোর্ড</span><span class="ychip">{y}</span>'
-                        for b, y in plan)
+    def _board_strip(self, pairs):
+        seen = []
+        for b, y in pairs:
+            if b and "একাধিক" not in b and "বিভিন্ন" not in b:
+                pair = (b, y)
+                if pair not in seen:
+                    seen.append(pair)
+        if seen:
+            chips = "".join(f'<span class="bchip">{b} বোর্ড</span><span class="ychip">{y}</span>'
+                            for b, y in seen)
+        else:
+            chips = '<span class="bchip">একাধিক বোর্ড</span><span class="ychip">বিভিন্ন বছর</span>'
         return (f'<div class="bstrip"><div class="bs-t">এই অধ্যায়ের বোর্ড প্রশ্নের বোর্ড ও বছর</div>'
                 f'<div class="bs-c">{chips}</div>'
-                f'<div class="bs-n">প্রতিটি প্রশ্নের ডান পাশে বোর্ড ও বছর লেখা আছে; প্রশ্নগুলো ওই বোর্ডের '
-                f'পরীক্ষার মান, নম্বর-বণ্টন ও কাঠামো অনুসরণ করে সাজানো।</div></div>')
+                f'<div class="bs-n">যেসব প্রশ্নের বোর্ড ও বছর যাচাই করা গেছে, কেবল সেগুলোর পাশে বোর্ড ও বছর লেখা আছে; '
+                f'বাকিগুলো সাধারণ বোর্ড-ধাঁচের প্রশ্ন হিসেবে চিহ্নিত।</div></div>')
 
     def chapter(self, ch):
         cid = f"ch{ch['no']}"
@@ -638,7 +658,7 @@ class Book:
         self._qcount = getattr(self, "_qcount", {})
         self._mcount = getattr(self, "_mcount", {})
         self._chno = ch["no"]
-        self._bplan = self._board_plan(ch)
+        self._bmeta = self._collect_board_meta(ch)
         self._bpos = 0
         self._bstrip = False
         self.toc.append((0, f"অধ্যায় {ch['no']} — {ch['title']}", cid))
