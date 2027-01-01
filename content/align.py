@@ -8,7 +8,7 @@ source files keep a single, stable identity.
 
 import re
 
-BN = "০১২৩৪৫৬৭৮৯"
+BN = "0123456789"
 _BN2EN = {b: str(i) for i, b in enumerate(BN)}
 
 
@@ -34,10 +34,10 @@ def build_map(pairs):
     return out
 
 
-_RE_H3 = re.compile(r"(?m)^(H3|H4)\|(\d+\.\d+|\d+|[০-৯]+(?:\.[০-৯]+)?)(\.?[ \u2014-]?)")
-_RE_EX = re.compile(r"(অনুশীলনী(?:[ -]|\u2011)?)(\d+\.\d+|\d+|[০-৯]+(?:\.[০-৯]+)?)")
-_RE_TOPIC = re.compile(r"(টপিক:\s*)(\d+\.\d+|\d+|[০-৯]+(?:\.[০-৯]+)?)")
-_RE_PART = re.compile(r"(অংশ[- ])(\d+|[০-৯]+)")
+_RE_H3 = re.compile(r"(?m)^(H3|H4)\|(\d+\.\d+|\d+|[0-9]+(?:\.[0-9]+)?)(\.?[ \u2014-]?)")
+_RE_EX = re.compile(r"(অনুশীলনী(?:[ -]|\u2011)?)(\d+\.\d+|\d+|[0-9]+(?:\.[0-9]+)?)")
+_RE_TOPIC = re.compile(r"(টপিক:\s*)(\d+\.\d+|\d+|[0-9]+(?:\.[0-9]+)?)")
+_RE_PART = re.compile(r"(অংশ[- ])(\d+|[0-9]+)")
 
 
 def _map_tok(tok, mapping):

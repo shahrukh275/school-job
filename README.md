@@ -7,7 +7,7 @@
 | বই | ফাইল | পৃষ্ঠা | অধ্যায় |
 |---|---|---|---|
 | সাধারণ গণিত | [`SSC_General_Mathematics_Complete_Bangla_Guide.pdf`](SSC_General_Mathematics_Complete_Bangla_Guide.pdf) | 517 | ১৭ + ২ অতিরিক্ত |
-| উচ্চতর গণিত | [`SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf`](SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf) | 289 | ১৪ |
+| উচ্চতর গণিত | [`SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf`](SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf) | 290 | ১৪ |
 
 ## সাধারণ গণিত — ১৭ অধ্যায় (NCTB 2027 ক্রম)
 
