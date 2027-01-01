@@ -215,3 +215,15 @@ Higher Math has exactly 14 chapters: 1 Sets and Functions 1-37, 2 Algebraic Expr
   MD5 `afc661b29e01bd341e9ed2b700b872ac`.
 - Repository policy: only the two final guide PDFs are tracked; `src/` is
   gitignored and must never add question-bank PDFs to Git.
+
+## Why Satt bulk import was rejected (2026-12)
+
+- Scraped 428 general + 209 higher Satt MCQs (2018-2020, 2022-2026).
+- Their MathML flattening corrupts notation: `θ` sometimes becomes `0`,
+  `√`/fractions become `sqrt(x)` / `(a)/(b)`, and superscripts become `sin^(2)`.
+- Many cards reference a missing figure or stimulus ("চিত্রে", "উদ্দীপক",
+  "নিচের তথ্যের আলোকে"), so the question is unusable alone.
+- CQ cards expose only 6 of 44 questions and the `Ans` button has an empty
+  `data-uid`; answers are login-gated.
+- Attempted bulk build (553 MCQs) produced 673/343-page PDFs but failed visual
+  review: garbled math and generic explanations. Reverted; do not ship it.
