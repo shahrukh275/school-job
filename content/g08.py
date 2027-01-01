@@ -177,3 +177,6 @@ _o4 = ""
 _o5 = _ko(CH["part5"], _P5)
 
 CH["part5"] = _P5 + BOARD23.get("g08", "") + BOARD23R.get("g08", "") + (("\nH3|অতিরিক্ত বোর্ড প্রশ্ন—সংক্ষিপ্ত সমাধান\n" + _o5) if _o5.strip() else "")
+
+from g13_official import PART4 as _OFFICIAL_132
+CH["part4"] = _OFFICIAL_132
