@@ -10,3 +10,7 @@ import g10
 
 CH = dict(g10.CH)
 CH["part5"] = pick_sections(CH["part5"], lambda i, h: "বৃত্ত" not in h)
+
+from g_geometry_official import PART4 as _OFFICIAL_61_62
+from g_geometry_ex63 import PART4 as _OFFICIAL_63
+CH["part4"] = _OFFICIAL_61_62 + _OFFICIAL_63
