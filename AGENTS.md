@@ -3,8 +3,8 @@
 ## What this repo builds
 Two Bangla SSC math books as PDFs, generated from a Python DSL, rendered to HTML/CSS and printed by WeasyPrint.
 
-- `content/gmath.py` assembles General Mathematics (17 NCTB 2027 chapters + 2 appendices, 591 pages)
-- `content/hmath.py` assembles Higher Mathematics (14 NCTB 2027 chapters, 309 pages)
+- `content/gmath.py` assembles General Mathematics (17 NCTB 2027 chapters + 2 appendices, 627 pages)
+- `content/hmath.py` assembles Higher Mathematics (14 NCTB 2027 chapters, 303 pages)
 - Assembly order, official chapter numbers and titles live in the `ORDER` list in each `*math.py`; do not rely on filenames.
 - `content/align.py` renumbers section labels (`অনুশীলনী`, `H3|`, topics, `টপিক:`) when a module moves to another chapter number.
 - Split chapters: `g_britto.py` (8), `g_porimiti.py` (16), `g_trig_ratio.py` (9), `g_height.py` (10), `g_geometry.py` (6, drops circle board Qs), `h_algebra.py` (2, drops equation sections).
@@ -126,6 +126,8 @@ exponent. Never append another `²`/`³` after the closing backtick: write
 - Exercise 2 covers polynomial/factor theorems, symmetric-cyclic identities, simplification, partial fractions, and polynomial analysis. Solutions live in `content/h02_full.py` as `PART4`; the board/MCQ section is `PART5`.
 
 ## Board MCQ bank PDFs (2025–2026)
+
+`content/board_2018_2020.py` adds verified 2018 combined and Dhaka 2019-2020 MCQs with explanations; figure-only items are omitted.
 
 `tools/scrape_satt.py` writes `data/board/satt_general.json` (192 questions) and
 `satt_higher.json` (189). The scraper flattens MathML to plain text

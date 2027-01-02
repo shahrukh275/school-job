@@ -8,6 +8,7 @@ from board_2026_more import EXTRA as _B26M
 from board_2025 import EXTRA as _B25
 from board_2024 import EXTRA as _B24
 from board_2024_dhaka import EXTRA as _B24D
+from board_2018_2020 import EXTRA as _B1820
 from front import FRONT_COMMON
 
 # NCTB 2027 printed order. Every entry is (module, official chapter no, title).
@@ -43,7 +44,7 @@ for mod_name, no, title in ORDER:
         renumber_chapter(ch, old, no)
     ch["title"] = title
     ch["no"] = no
-    ch["part5"] = ch.get("part5", "") + _B26.get(("g", no), "") + _B26M.get(("g", no), "") + _B25.get(("g", no), "") + _B24.get(("g", no), "") + _B24D.get(("g", no), "")
+    ch["part5"] = ch.get("part5", "") + _B26.get(("g", no), "") + _B26M.get(("g", no), "") + _B25.get(("g", no), "") + _B24.get(("g", no), "") + _B24D.get(("g", no), "") + _B1820.get(("g", no), "")
     chapters.append(ch)
 
 META = dict(
