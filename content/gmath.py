@@ -21,6 +21,7 @@ from alt_guide import build as _build_alt, GENERAL as _ALT_RAW
 _ALT = _build_alt(_ALT_RAW)
 from board_satt_mcq import EXTRA as _SATT
 from board_satt_cq import EXTRA as _SCQ
+from board_satt_topic import EXTRA as _STCQ
 
 # NCTB 2027 printed order. Every entry is (module, official chapter no, title).
 ORDER = [
@@ -55,7 +56,7 @@ for mod_name, no, title in ORDER:
         renumber_chapter(ch, old, no)
     ch["title"] = title
     ch["no"] = no
-    ch["part5"] = _ALT.get(no, "") + ch.get("part5", "") + _B18M.get(("g", no), "") + _B15M.get(("g", no), "") + _B15CQ.get(("g", no), "") + _B18CQ.get(("g", no), "") + _B16CQ.get(("g", no), "") + _B17CQ.get(("g", no), "") + _B26.get(("g", no), "") + _B26M.get(("g", no), "") + _B25.get(("g", no), "") + _B25CQ.get(("g", no), "") + _B25DM.get(("g", no), "") + _B24.get(("g", no), "") + _B24D.get(("g", no), "") + _B1820.get(("g", no), "") + _B16D.get(("g", no), "") + _B17D.get(("g", no), "") + (("\nH3|বোর্ড সৃজনশীল প্রশ্ন (CQ)—সমাধানসহ\n" + _SCQ.get(("g", no), "")) if _SCQ.get(("g", no), "") else "") + _SATT.get(("g", no), "")
+    ch["part5"] = _ALT.get(no, "") + ch.get("part5", "") + _B18M.get(("g", no), "") + _B15M.get(("g", no), "") + _B15CQ.get(("g", no), "") + _B18CQ.get(("g", no), "") + _B16CQ.get(("g", no), "") + _B17CQ.get(("g", no), "") + _B26.get(("g", no), "") + _B26M.get(("g", no), "") + _B25.get(("g", no), "") + _B25CQ.get(("g", no), "") + _B25DM.get(("g", no), "") + _B24.get(("g", no), "") + _B24D.get(("g", no), "") + _B1820.get(("g", no), "") + _B16D.get(("g", no), "") + _B17D.get(("g", no), "") + (("\nH3|বোর্ড সৃজনশীল প্রশ্ন (CQ)—সমাধানসহ\n" + _SCQ.get(("g", no), "")) if _SCQ.get(("g", no), "") else "") + (("\n" + _STCQ.get(("g", no), "")) if _STCQ.get(("g", no), "") else "") + _SATT.get(("g", no), "")
     chapters.append(ch)
 
 META = dict(

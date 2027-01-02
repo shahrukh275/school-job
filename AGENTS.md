@@ -3,8 +3,8 @@
 ## What this repo builds
 Two Bangla SSC math books as PDFs, generated from a Python DSL, rendered to HTML/CSS and printed by WeasyPrint.
 
-- `content/gmath.py` assembles General Mathematics (17 NCTB 2027 chapters + 2 appendices, 961 pages)
-- `content/hmath.py` assembles Higher Mathematics (14 NCTB 2027 chapters, 364 pages)
+- `content/gmath.py` assembles General Mathematics (17 NCTB 2027 chapters + 2 appendices, 981 pages)
+- `content/hmath.py` assembles Higher Mathematics (14 NCTB 2027 chapters, 373 pages)
 - Assembly order, official chapter numbers and titles live in the `ORDER` list in each `*math.py`; do not rely on filenames.
 - `content/align.py` renumbers section labels (`অনুশীলনী`, `H3|`, topics, `টপিক:`) when a module moves to another chapter number.
 - Split chapters: `g_britto.py` (8), `g_porimiti.py` (16), `g_trig_ratio.py` (9), `g_height.py` (10), `g_geometry.py` (6, drops circle board Qs), `h_algebra.py` (2, drops equation sections).
@@ -368,3 +368,17 @@ book keeps only the board and year; no source name or URL is printed.
   2026 counts changed (কুমিল্লা M12, যশোর M8, দিনাজপুর M9), total 124.
 - Final lint 0; builds general 897 pages (11 MB), higher 348 pages (6.3 MB).
   `weasyprint` was installed with pip (it was absent from the runtime).
+
+## Satt topic CQ collection
+
+`tools/satt_topic_cq.py [pages] [per_topic]` reads Satt's chapter-topic CQ
+pages, keeps only sets whose every sub-part has a worked answer, and writes
+`src/board/satt_topic_cq.json`. `tools/satt_topic_build.py` converts that to
+`content/board_satt_topic.py`; `gmath.py`/`hmath.py` append it after the
+board-paper CQs. Topic pages expose far more years than the board-paper pages,
+but many answers are login-gated, so incomplete sets are skipped.
+
+Legacy Chancellor PDFs use `Sunetra`/`Saroda`/`SutonnyMJ` fonts; `tools/legacy_pdf.py`
+converts those spans with `bijoy_unicode` but leaves spans that already contain
+Unicode Bengali untouched. Chancellor text is still unreliable for math
+variables, so Satt remains the preferred source for question text.

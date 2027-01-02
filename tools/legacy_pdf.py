@@ -26,7 +26,17 @@ BENGALI_FONTS = {
     "CIDFont+F11",
     "CIDFont+F12",
     "CIDFont+F13",
+    "Sunetra",
+    "SutonnyMJ",
+    "SutonnyMJ,Bold",
+    "alfatahprosnaHK",
+    "Saroda",
+    "Saroda,Bold",
 }
+
+
+def _has_bengali(text: str) -> bool:
+    return any("\u0980" <= ch <= "\u09ff" for ch in text)
 
 
 def page_text(page: pymupdf.Page) -> str:
@@ -36,7 +46,7 @@ def page_text(page: pymupdf.Page) -> str:
             parts: list[str] = []
             for span in line["spans"]:
                 text = span["text"]
-                if span["font"] in BENGALI_FONTS:
+                if span["font"] in BENGALI_FONTS and not _has_bengali(text):
                     text = to_unicode(text)
                 parts.append(text)
             lines.append("".join(parts))
