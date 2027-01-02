@@ -262,7 +262,7 @@ def hist(args):
         body += f'<rect x="{L+i*bw:.1f}" y="{B-hh:.1f}" width="{bw:.1f}" height="{hh:.1f}" fill="{FILL}" stroke="{INK}" stroke-width="1"/>'
         body += _t(L + i * bw + bw / 2, B + 14, lb, size=9)
     body += _t(L - 8, T + 6, bn(int(mx)) if mx else "", size=9)
-    body += _t(L - 24, (T + B) / 2, "গণসংখ্যা", size=10)
+    body += _t(L - 24, (T + B) / 2, "f", size=10)
     return _svg(W, H, body, args[2] if len(args) > 2 else None)
 
 
@@ -693,6 +693,48 @@ def cevian(args):
     return _svg(370, 225, body, None)
 
 
+def circle_chord(args):
+    """Circle centre C, diameter RS, vertical chord PQ through O on RS."""
+    cx, cy, r = 150, 148, 100
+    O = (190, cy)
+    R = (cx - r, cy); S = (cx + r, cy)
+    P = (190, cy - 100); Q = (190, cy + 100)
+    body = _circle(cx, cy, r)
+    body += _line(*R, *S, 1.2) + _line(*P, *Q, 1.2)
+    body += _line(cx, cy, *P, 1.0, "#8aa0b8", "4 3")
+    body += _line(cx, cy, *Q, 1.0, "#8aa0b8", "4 3")
+    body += _line(cx, cy, *R, 1.0, "#8aa0b8", "4 3")
+    body += _line(cx, cy, *S, 1.0, "#8aa0b8", "4 3")
+    body += f'<rect x="{O[0]-13}" y="{O[1]-13}" width="13" height="13" fill="none" stroke="{ACC}" stroke-width="1.1"/>'
+    body += _dot(cx, cy) + _dot(*O) + _dot(*P) + _dot(*Q) + _dot(*R) + _dot(*S)
+    body += _t(cx - 14, cy - 6, "C", size=11) + _t(O[0] + 4, O[1] + 16, "O", size=10)
+    body += _t(P[0] - 4, P[1] - 10, "P") + _t(Q[0] - 4, Q[1] + 18, "Q")
+    body += _t(R[0] - 16, R[1] + 18, "R") + _t(S[0] + 10, S[1] + 18, "S")
+    return _svg(300, 300, body, None)
+
+
+def freqpoly(args):
+    """Frequency polygon: labels;;freqs."""
+    labs = args[0].split(";;")
+    vals = [float(v) for v in args[1].split(";;")]
+    W, H = 430, 250
+    L, R, T, B = 46, W - 16, 18, H - 38
+    mx = max(vals) * 1.15
+    step = (R - L) / (len(vals) + 1)
+    pts = [(L + step * (i + 1), B - v / mx * (B - T - 8)) for i, v in enumerate(vals)]
+    body = _line(L, T, L, B, 1.3) + _line(L, B, R, B, 1.3)
+    body += _line(L, B, *pts[0], 1.1, ACC)
+    body += _line(*pts[0], *pts[1], 1.1, ACC)
+    for a, b in zip(pts[1:], pts[2:]):
+        body += _line(*a, *b, 1.1, ACC)
+    body += _line(*pts[-1], R, B, 1.1, ACC)
+    for i, (p, lb) in enumerate(zip(pts, labs)):
+        body += _dot(*p, 2.2, ACC)
+        body += _t(p[0], B + 14, lb, size=9)
+    body += _t(L - 24, (T + B) / 2, "f", size=10)
+    return _svg(W, H, body, args[2] if len(args) > 2 else None)
+
+
 FIGURES = {
     "numberline": numberline, "venn2": venn2, "venn3": venn3, "triangle": triangle,
     "rtriangle": rtriangle, "plot": plot, "sector": sector, "bar": bar, "hist": hist,
@@ -702,7 +744,7 @@ FIGURES = {
     "cone": cone, "sphere": sphere, "tri3": tri3, "extangle": extangle,
     "elevation": elevation, "pt2": pt2, "circle_r": circle_r, "chord": chord,
     "tri_bh": tri_bh, "median": median, "elev2": elev2, "pyramid": pyramid,
-    "broken_tree": broken_tree, "incenter": incenter, "cevian": cevian,
+    "broken_tree": broken_tree, "incenter": incenter, "cevian": cevian, "circle_chord": circle_chord, "freqpoly": freqpoly,
 }
 
 

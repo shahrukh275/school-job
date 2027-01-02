@@ -290,3 +290,4 @@ book keeps only the board and year; no source name or URL is printed.
   `https://teachingbd247.wordpress.com/wp-content/uploads/2019/11/ssc-all-board-mathematics-board-question-2018.pdf`.
   2015 Dhaka general math is already under `src/board/2015/dhaka.pdf` (9 CQ + 40 MCQ, answer key on page 5).
 - Dhaka 2015 MCQ source has 40 items; 25 text-only items were added. The remaining 15 are figure-based (circle/chord, right-triangle ratios) or have unreadable/ambiguous options (Q11, Q12, Q20, Q24-Q30, Q34, Q38) and must be read from the scan before adding.
+- All-board 2018 general math CQ: 10 of 11 questions added from `https://teachingbd247.wordpress.com/wp-content/uploads/2019/11/ssc-all-board-mathematics-board-question-2018.pdf` (Q1, Q3-Q11). Q2 (log simplification) is skipped because the printed values do not satisfy the stated identity. Q6 uses the new `circle_chord` figure; Q10 uses the new `freqpoly` figure.

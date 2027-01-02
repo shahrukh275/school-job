@@ -31,7 +31,7 @@ FRONT_COMMON = """
 <tr><td><b>2021</b></td><td colspan="10">করোনাকালে এসএসসি পরীক্ষা হয়নি</td></tr>
 <tr><td><b>2020</b></td><td>M9</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td><b>2019</b></td><td>M7</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td><b>2018</b></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>M9</td></tr>
+<tr><td><b>2018</b></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>M9·C10</td></tr>
 <tr><td><b>2017</b></td><td>M30·C11</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td><b>2016</b></td><td>M40·C9</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td><b>2015</b></td><td>M25·C9</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
