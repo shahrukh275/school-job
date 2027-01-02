@@ -664,6 +664,35 @@ def broken_tree(args):
     body += _arc(tip[0], ground, 56, 0, 30, sweep=0)
     return _svg(360, 245, body, None)
 
+
+def incenter(args):
+    """Triangle with incenter O and the three angle bisectors."""
+    D = (180, 30); E = (40, 190); F = (330, 190); O = (181, 126)
+    body = _poly([D, E, F])
+    for X in (D, E, F):
+        body += _line(*X, *O, 1.0, "#8aa0b8", "4 3")
+    body += _dot(*O) + _dot(*D) + _dot(*E) + _dot(*F)
+    body += _t(D[0] - 4, D[1] - 10, args[0] if args else "D")
+    body += _t(E[0] - 14, E[1] + 16, args[1] if len(args) > 1 else "E")
+    body += _t(F[0] + 12, F[1] + 16, args[2] if len(args) > 2 else "F")
+    body += _t(O[0] + 7, O[1] - 6, "O", size=11, fill=ACC)
+    return _svg(370, 225, body, None)
+
+
+def cevian(args):
+    """Triangle ABC with cevian AD and point O on it."""
+    A = (180, 30); B = (40, 190); C = (330, 190); D = (214, 190); O = (203, 132)
+    body = _poly([A, B, C])
+    body += _line(*A, *D, 1.3)
+    body += _dot(*O) + _dot(*D)
+    body += _t(A[0] - 4, A[1] - 10, args[0] if args else "A")
+    body += _t(B[0] - 14, B[1] + 16, args[1] if len(args) > 1 else "B")
+    body += _t(C[0] + 12, C[1] + 16, args[2] if len(args) > 2 else "C")
+    body += _t(D[0] - 4, D[1] + 18, args[3] if len(args) > 3 else "D")
+    body += _t(O[0] + 8, O[1] - 4, args[4] if len(args) > 4 else "O", size=11, fill=ACC)
+    return _svg(370, 225, body, None)
+
+
 FIGURES = {
     "numberline": numberline, "venn2": venn2, "venn3": venn3, "triangle": triangle,
     "rtriangle": rtriangle, "plot": plot, "sector": sector, "bar": bar, "hist": hist,
@@ -673,7 +702,7 @@ FIGURES = {
     "cone": cone, "sphere": sphere, "tri3": tri3, "extangle": extangle,
     "elevation": elevation, "pt2": pt2, "circle_r": circle_r, "chord": chord,
     "tri_bh": tri_bh, "median": median, "elev2": elev2, "pyramid": pyramid,
-    "broken_tree": broken_tree,
+    "broken_tree": broken_tree, "incenter": incenter, "cevian": cevian,
 }
 
 
