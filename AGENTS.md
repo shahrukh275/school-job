@@ -415,3 +415,9 @@ variables, so Satt remains the preferred source for question text.
 - `content/board_mym_extra.py` now carries Mymensingh MCQs: general 2020/2022/2023/2026, higher 2023–2026, all with `COR`, `EXP`, and `META` (board/year).
 - Satt Academy's older board pages are sometimes only reachable through the filter endpoint (`/board-exams/নবম-দশম-শ্রেণি-মাধ্যমিক?year=…&board=ময়মনসিংহ-বোর্ড&subject=…&ques_type=mcq`), not the guessed `/math-ssc-mymensingh-board-<year>/mcq` URL. 2023+ higher pages use Bengali slugs.
 - Public Satt data has no 2019 Mymensingh math set (filter returns "No data found"), so that cell in the coverage table stays 0.
+
+## NCTB 2027 verification and last board additions
+
+- Downloaded the 2027 general (`Math-Class-9-10-BV-2027.pdf`, 362 pp) and higher (`Higher-Math-Class-9-10-BV-2027.pdf`, 342 pp) books into `src/nctb2027/` (ignored). Rendered TOCs confirm the current 17/14 chapter lists and order; higher ch.3 is **পিথাগোরাসের উপপাদ্যের বিস্তৃতি** and probability starts at printed page 306.
+- `content/board_satt_missing.py` adds 28 previously missing Satt board MCQs (2023–2026, Dhaka/Rajshahi/Cumilla/Jashore/Chattogram/Sylhet/Barishal/Dinajpur/Mymensingh) with worked explanations. Wired as `EXTRA_G2` / `EXTRA_H2` after the Mymensingh append.
+- In MCQ/OPT text, write comparisons as `&lt;` when the next character is a letter (e.g. `ac&lt;bc`, `a(x+b)&lt;c`); a raw `<` is parsed as an HTML tag and drops the rest of the option.

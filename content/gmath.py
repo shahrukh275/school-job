@@ -24,6 +24,7 @@ from alt_guide import build as _build_alt, GENERAL as _ALT_RAW
 _ALT = _build_alt(_ALT_RAW)
 from board_satt_mcq import EXTRA as _SATT
 from board_mym_extra import EXTRA_G as _MYMG
+from board_satt_missing import EXTRA_G2 as _SATT2
 from board_satt_cq import EXTRA as _SCQ
 from board_satt_topic import EXTRA as _STCQ
 
@@ -60,7 +61,7 @@ for mod_name, no, title in ORDER:
         renumber_chapter(ch, old, no)
     ch["title"] = title
     ch["no"] = no
-    ch["part5"] = _ALT.get(no, "") + ch.get("part5", "") + _B18M.get(("g", no), "") + _B15M.get(("g", no), "") + _B15CQ.get(("g", no), "") + _B18CQ.get(("g", no), "") + _B16CQ.get(("g", no), "") + _B17CQ.get(("g", no), "") + _B26.get(("g", no), "") + _B26M.get(("g", no), "") + _B26CQ.get(("g", no), "") + _B25.get(("g", no), "") + _B25CQ.get(("g", no), "") + _B25DM.get(("g", no), "") + _B24.get(("g", no), "") + _B24D.get(("g", no), "") + _B1820.get(("g", no), "") + _B16D.get(("g", no), "") + _B17D.get(("g", no), "") + (("\nH3|বোর্ড সৃজনশীল প্রশ্ন (CQ)—সমাধানসহ\n" + _SCQ.get(("g", no), "")) if _SCQ.get(("g", no), "") else "") + (("\n" + _STCQ.get(("g", no), "")) if _STCQ.get(("g", no), "") else "") + _SATT.get(("g", no), "") + _MYMG.get(no, "")
+    ch["part5"] = _ALT.get(no, "") + ch.get("part5", "") + _B18M.get(("g", no), "") + _B15M.get(("g", no), "") + _B15CQ.get(("g", no), "") + _B18CQ.get(("g", no), "") + _B16CQ.get(("g", no), "") + _B17CQ.get(("g", no), "") + _B26.get(("g", no), "") + _B26M.get(("g", no), "") + _B26CQ.get(("g", no), "") + _B25.get(("g", no), "") + _B25CQ.get(("g", no), "") + _B25DM.get(("g", no), "") + _B24.get(("g", no), "") + _B24D.get(("g", no), "") + _B1820.get(("g", no), "") + _B16D.get(("g", no), "") + _B17D.get(("g", no), "") + (("\nH3|বোর্ড সৃজনশীল প্রশ্ন (CQ)—সমাধানসহ\n" + _SCQ.get(("g", no), "")) if _SCQ.get(("g", no), "") else "") + (("\n" + _STCQ.get(("g", no), "")) if _STCQ.get(("g", no), "") else "") + _SATT.get(("g", no), "") + _MYMG.get(no, "") + _SATT2.get(no, "")
     ch["part5"] = _board_note(ch.get("part5", "")) + ch.get("part5", "")
     chapters.append(ch)
 
