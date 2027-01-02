@@ -391,3 +391,27 @@ variables, so Satt remains the preferred source for question text.
 - 2021 had no SSC examination (COVID-19), so the matrix deliberately has no 2021 row.
 - Higher Math board coverage starts at 2023 because that is when the current
   curriculum's board papers begin.
+
+## 2027 exercise audit notes
+
+- General Math PDF is now 993 pages after adding the missing 2027 items:
+  Exercise 1 Q5 (irrationality proofs for √5, √7, √10) and Q16 (ঙ–জ);
+  Exercise 2.2 Q12–Q16 (domain/range/function tests, plotting, collinearity,
+  `y = 3x + 5` and `x + y = 2` graphs). Higher Math remains 374 pages.
+- 2027 chapter order is already enforced by wrapper modules: `g_geometry`,
+  `g_britto`, `g_trig_ratio`, `g_height`, `g_porimiti`; the legacy `g06`, `g08`,
+  `g11`, `g15`, `g16`, `g17` modules are renumbered when assembled. Do not assume
+  a module name equals its printed chapter number.
+- Satt board-paper pages expose only page 1 without login; page 2+ redirects to
+  `/login`. The page-1 sets for 2019–2022 are already deduplicated into the
+  existing board modules, so re-scraping them adds almost nothing.
+- Do not start an `S` step with `⇒`: the renderer treats it as a step marker and
+  leaves a large gap before the expression. Write “x = 0 হলে y = 5” or split the
+  line. Avoid stacked `fr()` inside dense inline sentences and split long
+  formula lines; otherwise the line overflows the right margin.
+
+## Board bank expansion (Mymensingh)
+
+- `content/board_mym_extra.py` now carries Mymensingh MCQs: general 2020/2022/2023/2026, higher 2023–2026, all with `COR`, `EXP`, and `META` (board/year).
+- Satt Academy's older board pages are sometimes only reachable through the filter endpoint (`/board-exams/নবম-দশম-শ্রেণি-মাধ্যমিক?year=…&board=ময়মনসিংহ-বোর্ড&subject=…&ques_type=mcq`), not the guessed `/math-ssc-mymensingh-board-<year>/mcq` URL. 2023+ higher pages use Bengali slugs.
+- Public Satt data has no 2019 Mymensingh math set (filter returns "No data found"), so that cell in the coverage table stays 0.
