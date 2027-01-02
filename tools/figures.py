@@ -422,6 +422,68 @@ def cyclic(args):
     return _svg(320, 300, body, None)
 
 
+
+def midtriangle(args):
+    """Triangle MNF with midpoints P on MN, Q on MF, R on NF."""
+    M = (180, 35); N = (40, 190); F = (335, 190)
+    P = ((M[0] + N[0]) / 2, (M[1] + N[1]) / 2)
+    Q = ((M[0] + F[0]) / 2, (M[1] + F[1]) / 2)
+    R = ((N[0] + F[0]) / 2, (N[1] + F[1]) / 2)
+    body = _poly([M, N, F])
+    body += _line(*P, *Q, 1.1, ACC)
+    body += _line(*M, *R, 1.0, "#8aa0b8", "4 3")
+    for X, lb, dx, dy in [(M, args[0] if args else "M", -4, -10),
+                          (N, args[1] if len(args) > 1 else "N", -14, 16),
+                          (F, args[2] if len(args) > 2 else "F", 12, 16),
+                          (P, args[3] if len(args) > 3 else "P", -14, -2),
+                          (Q, args[4] if len(args) > 4 else "Q", 8, -2),
+                          (R, args[5] if len(args) > 5 else "R", -2, 18)]:
+        body += _dot(*X) + _t(X[0] + dx, X[1] + dy, lb)
+    return _svg(380, 230, body, None)
+
+
+def circlequad(args):
+    """Cyclic quadrilateral MNPQ with diagonals crossing at R."""
+    import math as _m
+    cx, cy, r = 155, 145, 96
+    ang = [125, 35, -55, 215]
+    pts = [(cx + r * _m.cos(_m.radians(a)), cy - r * _m.sin(_m.radians(a))) for a in ang]
+    M, N, P, Q = pts
+    def inter(A, B, C, D):
+        x1, y1 = A; x2, y2 = B; x3, y3 = C; x4, y4 = D
+        den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4)
+        t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / den
+        return (x1 + t * (x2 - x1), y1 + t * (y2 - y1))
+    R = inter(M, P, N, Q)
+    body = _circle(cx, cy, r)
+    body += _poly([M, N, P, Q], 1.3)
+    body += _line(*M, *P, 1.0, "#8aa0b8", "4 3")
+    body += _line(*N, *Q, 1.0, "#8aa0b8", "4 3")
+    body += f'<rect x="{R[0]-9}" y="{R[1]-9}" width="9" height="9" fill="none" stroke="{ACC}" stroke-width="1.0"/>'
+    labels = [args[i] if len(args) > i else ch for i, ch in enumerate("MNPQ")]
+    offsets = [(-6, -10), (12, -4), (8, 16), (-14, 10)]
+    for X, lb, (dx, dy) in zip(pts, labels, offsets):
+        body += _dot(*X) + _t(X[0] + dx, X[1] + dy, lb)
+    body += _dot(*R) + _t(R[0] + 5, R[1] + 15, args[4] if len(args) > 4 else "R", size=10)
+    body += _dot(cx, cy) + _t(cx + 10, cy - 6, args[5] if len(args) > 5 else "C", size=10)
+    return _svg(320, 300, body, None)
+
+
+
+def rectcircle(args):
+    """Rectangle inscribed in a circle; labels width and height."""
+    cx, cy = 170, 145
+    w, h = 220, 150
+    r = (w * w + h * h) ** 0.5 / 2
+    body = _circle(cx, cy, r)
+    body += f'<rect x="{cx-w/2}" y="{cy-h/2}" width="{w}" height="{h}" fill="none" stroke="{INK}" stroke-width="1.4"/>'
+    body += _line(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, 1.0, "#8aa0b8", "4 3")
+    body += _dot(cx, cy)
+    body += _t(cx, cy + h / 2 + 17, args[0] if args else "8 m", size=10, fill=ACC)
+    body += _t(cx + w / 2 + 14, cy, args[1] if len(args) > 1 else "6 m", size=10, fill=ACC)
+    return _svg(340, 300, body, None)
+
+
 def tangent(args):
     """Circle with external point P, tangent PT and radius OT; args = r label, OP label."""
     cx, cy, r = 130, 150, 62
@@ -743,7 +805,7 @@ FIGURES = {
     "cyclic": cyclic, "tangent": tangent, "box": box, "cylinder": cylinder,
     "cone": cone, "sphere": sphere, "tri3": tri3, "extangle": extangle,
     "elevation": elevation, "pt2": pt2, "circle_r": circle_r, "chord": chord,
-    "tri_bh": tri_bh, "median": median, "elev2": elev2, "pyramid": pyramid,
+    "tri_bh": tri_bh, "median": median, "midtriangle": midtriangle, "circlequad": circlequad, "rectcircle": rectcircle, "elev2": elev2, "pyramid": pyramid,
     "broken_tree": broken_tree, "incenter": incenter, "cevian": cevian, "circle_chord": circle_chord, "freqpoly": freqpoly,
 }
 

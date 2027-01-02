@@ -5,8 +5,12 @@ from exam_blocks import BLOCKS as EXAM_BLOCKS
 from board_mcq import EXTRA as _BM
 from board_2026 import EXTRA as _B26
 from board_2025 import EXTRA as _B25
+from board_2025_higher_cq import BLOCKS as _B25HCQ
+from board_2025_higher_more import BLOCKS as _B25HM
+from board_2025_higher_mcq import EXTRA as _B25HMCQ
 from board_2024 import EXTRA as _B24
 from front import FRONT_COMMON
+from board_satt_mcq import EXTRA as _SATT
 
 # NCTB 2027 printed order for উচ্চতর গণিত (14 chapters).
 ORDER = [
@@ -38,7 +42,7 @@ for mod_name, no, title in ORDER:
         renumber_chapter(ch, old, no)
     ch["title"] = title
     ch["no"] = no
-    ch["part5"] = ch.get("part5", "") + _B26.get(("h", no), "") + _B25.get(("h", no), "") + _B24.get(("h", no), "")
+    ch["part5"] = ch.get("part5", "") + _B25HCQ.get(("h", no), "") + _B25HM.get(("h", no), "") + _B25HMCQ.get(("h", no), "") + _B26.get(("h", no), "") + _B25.get(("h", no), "") + _B24.get(("h", no), "") + _SATT.get(("h", no), "")
     chapters.append(ch)
 
 META = dict(

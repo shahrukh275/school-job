@@ -251,6 +251,23 @@ Higher Math has exactly 14 chapters: 1 Sets and Functions 1-37, 2 Algebraic Expr
   TOC matches `gmath.py` 17 chapters and `hmath.py` 14 chapters; chapter 3 of
   higher math is `পিথাগোরাসের উপপাদ্যের বিস্তৃতি`. Titles/order now mirror the 2027 TOC.
 
+## 2026-12-26 bulk Satt import (supersedes the rejection above)
+
+- `tools/satt_parse.py` caches the 87 general + 42 higher Satt MCQ papers and
+  writes `src/board/satt/mcq.json`; `tools/satt_map.py` maps topic tags (with a
+  keyword fallback for older papers that have no tags); `tools/satt_build.py`
+  emits `content/board_satt_mcq.py`.
+- Filters remove cards with a figure, truncated stems, unbalanced parentheses,
+  and obvious MathML corruption. The remaining 713 general + 121 higher items
+  are integrated in each chapter's part 5. Board/year labels only; no source
+  URL or question-bank name is printed.
+- Explanations are deliberately short and topic-level ("সঠিক উত্তর …; সূত্র
+  প্রয়োগে …"). They are not a substitute for the hand-written solutions in the
+  curated `board_2025*`, `board_2026*` modules. Review a chapter visually before
+  calling its imported block final.
+- 2015-2017 all-board papers are not in Satt's public MCQ archive; only the
+  curated Dhaka sets cover those years.
+
 ## Board MCQ bank (Prottoy)
 
 `content/board_2024_dhaka.py` holds 26 verified 2024 Dhaka Board general-math
@@ -291,3 +308,37 @@ book keeps only the board and year; no source name or URL is printed.
   2015 Dhaka general math is already under `src/board/2015/dhaka.pdf` (9 CQ + 40 MCQ, answer key on page 5).
 - Dhaka 2015 MCQ source has 40 items; 25 text-only items were added. The remaining 15 are figure-based (circle/chord, right-triangle ratios) or have unreadable/ambiguous options (Q11, Q12, Q20, Q24-Q30, Q34, Q38) and must be read from the scan before adding.
 - All-board 2018 general math CQ: 10 of 11 questions added from `https://teachingbd247.wordpress.com/wp-content/uploads/2019/11/ssc-all-board-mathematics-board-question-2018.pdf` (Q1, Q3-Q11). Q2 (log simplification) is skipped because the printed values do not satisfy the stated identity. Q6 uses the new `circle_chord` figure; Q10 uses the new `freqpoly` figure.
+
+## 2026-12-26 completion pass
+
+- Verified the 2027 chapter order against the printed NCTB TOC: general 17
+  chapters, higher 14 chapters (higher ch.3 = পিথাগোরাসের উপপাদ্যের বিস্তৃতি).
+- Added 28 hand-checked all-board 2018 general MCQs (`content/board_2018_mcq.py`);
+  Q7 and Q18 remain skipped because the scan is ambiguous/figure-dependent.
+- Added higher 2025 Dhaka CQ 1 (`content/board_2025_higher_cq.py`) with all three
+  parts and alternative methods; higher CQ coverage is no longer zero.
+- Added general 2025 Dhaka CQ 1 (`content/board_2025_cq.py`) with three parts and
+  an involution short-cut.
+- Removed every printed `SRC|…` source note. The books now show only board + year;
+  no website, publisher, or PDF name appears in the reader.
+- `tools/coverage.py` prints the two front-matter coverage tables from the
+  assembled `part5` blocks; `content/front.py` embeds the output.
+- `tools/bookkit.py` now runs `supify()` on every tag path, so legacy caret
+  exponents (`x^2`, `2^{n+1}`) render as `<sup>` instead of leaking a literal ^.
+- Final builds: general 709 pages, higher 305 pages.
+
+## 2026-12-26 later pass (boards + TOC)
+
+- General TOC titles rewritten to the exact printed NCTB 2027 wording
+  (`বাস্তব সংখ্যা`, `বৃত্ত`, `দূরত্ব ও উচ্চতা`, `সসীম ধারা`, `পরিমিতি`, …).
+- Added Dhaka 2025 general CQ 1–11 (`content/board_2025_dhaka_cq.py`) and 8 MCQs
+  (`content/board_2025_dhaka_mcq.py`); corrected সংখ্যা/মধ্যমা/বৃত্ত proofs and
+  the median (44.0) calculation during review.
+- Added higher Dhaka 2025 CQ 2–8 (`content/board_2025_higher_more.py`) and 9 MCQs
+  (`content/board_2025_higher_mcq.py`). Higher block keys use the **new** 2027
+  chapter number (`("h", 7)` = অসীম ধারা, `("h", 8)` = ত্রিকোণমিতি,
+  `("h", 11)` = স্থানাঙ্ক জ্যামিতি, `("h", 14)` = সম্ভাবনা), not the old module id.
+- New figure `rectcircle` (rectangle inscribed in its circumcircle) registered in
+  `figures.py`/`figadapter.py`; used by general Q9.
+- Front coverage rows updated: general Dhaka 2025 M15·C11; higher Dhaka 2025 M10·C8.
+- Final builds: general 731 pages, higher 321 pages, lint errors 0.

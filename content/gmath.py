@@ -6,6 +6,8 @@ from board_mcq import EXTRA as _BM
 from board_2026 import EXTRA as _B26
 from board_2026_more import EXTRA as _B26M
 from board_2025 import EXTRA as _B25
+from board_2025_dhaka_cq import BLOCKS as _B25CQ
+from board_2025_dhaka_mcq import EXTRA as _B25DM
 from board_2024 import EXTRA as _B24
 from board_2024_dhaka import EXTRA as _B24D
 from board_2018_2020 import EXTRA as _B1820
@@ -13,7 +15,9 @@ from board_2017_dhaka import EXTRA as _B17D, BLOCKS as _B17CQ
 from board_2016_dhaka import EXTRA as _B16D, BLOCKS as _B16CQ
 from board_2015_dhaka import BLOCKS as _B15CQ, EXTRA as _B15M
 from board_2018_all import BLOCKS as _B18CQ
+from board_2018_mcq import EXTRA as _B18M
 from front import FRONT_COMMON
+from board_satt_mcq import EXTRA as _SATT
 
 # NCTB 2027 printed order. Every entry is (module, official chapter no, title).
 ORDER = [
@@ -48,7 +52,7 @@ for mod_name, no, title in ORDER:
         renumber_chapter(ch, old, no)
     ch["title"] = title
     ch["no"] = no
-    ch["part5"] = ch.get("part5", "") + _B15M.get(("g", no), "") + _B15CQ.get(("g", no), "") + _B18CQ.get(("g", no), "") + _B16CQ.get(("g", no), "") + _B17CQ.get(("g", no), "") + _B26.get(("g", no), "") + _B26M.get(("g", no), "") + _B25.get(("g", no), "") + _B24.get(("g", no), "") + _B24D.get(("g", no), "") + _B1820.get(("g", no), "") + _B16D.get(("g", no), "") + _B17D.get(("g", no), "")
+    ch["part5"] = ch.get("part5", "") + _B18M.get(("g", no), "") + _B15M.get(("g", no), "") + _B15CQ.get(("g", no), "") + _B18CQ.get(("g", no), "") + _B16CQ.get(("g", no), "") + _B17CQ.get(("g", no), "") + _B26.get(("g", no), "") + _B26M.get(("g", no), "") + _B25.get(("g", no), "") + _B25CQ.get(("g", no), "") + _B25DM.get(("g", no), "") + _B24.get(("g", no), "") + _B24D.get(("g", no), "") + _B1820.get(("g", no), "") + _B16D.get(("g", no), "") + _B17D.get(("g", no), "") + _SATT.get(("g", no), "")
     chapters.append(ch)
 
 META = dict(

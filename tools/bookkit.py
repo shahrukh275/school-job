@@ -366,6 +366,15 @@ def interp(s, ns):
             return s
 
 
+def supify(text):
+    """Turn legacy caret exponents (x^2, 2^{n+1}, a^(m-n)) into <sup> markup."""
+    text = _re.sub(r"\^\{([^{}]*)\}", r"<sup>\1</sup>", text)
+    text = _re.sub(r"\^\(([^()]*)\)", r"<sup>\1</sup>", text)
+    text = _re.sub(r"\^([A-Za-z0-9\u2070-\u209f\u00b2\u00b3\u00b9]+)", r"<sup>\1</sup>", text)
+    text = _re.sub(r"\blog_([A-Za-z0-9]+)", r"log<sub>\1</sub>", text)
+    return text
+
+
 class Book:
     def __init__(self, meta, ns=None):
         self.meta = meta
@@ -403,7 +412,7 @@ class Book:
             tag, _, rest = raw.partition("|")
             tag = tag.strip()
             raw_rest = rest.strip()
-            rest = interp(raw_rest, self.ns)
+            rest = supify(interp(raw_rest, self.ns))
 
             if tag != "F" and fbuf:
                 self._r(self._fbox(fbuf, cid))
@@ -420,7 +429,7 @@ class Book:
                 while True:
                     items.append(rest)
                     if i < len(lines) and lines[i].startswith("LI|"):
-                        rest = interp(lines[i].partition("|")[2].strip(), self.ns)
+                        rest = supify(interp(lines[i].partition("|")[2].strip(), self.ns))
                         i += 1
                     else:
                         break
@@ -430,7 +439,7 @@ class Book:
                 while True:
                     items.append(rest)
                     if i < len(lines) and lines[i].startswith("OL|"):
-                        rest = interp(lines[i].partition("|")[2].strip(), self.ns)
+                        rest = supify(interp(lines[i].partition("|")[2].strip(), self.ns))
                         i += 1
                     else:
                         break
@@ -450,10 +459,10 @@ class Book:
                     for sent in _re.split(r"(?<=।)|(?<=\?)|(?=\u09b8\u09c1\u09a4\u09b0\u09be\u0982)|(?=\u2234)", b.strip()):
                         if sent.strip():
                             ex_lines += chain(sent.strip())
-                    body = "".join(f'<div class="ex-l">{interp(x, self.ns)}</div>' for x in ex_lines)
+                    body = "".join(f'<div class="ex-l">{supify(interp(x, self.ns))}</div>' for x in ex_lines)
                     self._r(f'<div class="box {cls}">{bt}{body}</div>')
                 else:
-                    self._r(f'<div class="box {cls}">{bt}<p>{interp(b.strip(), self.ns)}</p></div>')
+                    self._r(f'<div class="box {cls}">{bt}<p>{supify(interp(b.strip(), self.ns))}</p></div>')
             elif tag == "TIP":
                 self._r(f'<div class="box tip"><span class="bt">পরীক্ষার টিপস</span><p>{rest}</p></div>')
             elif tag == "WARN":
@@ -519,7 +528,7 @@ class Book:
                 if not steps_open:
                     self._r('<div class="sol-h"><span>সমাধান</span></div><div class="steps">')
                     steps_open = True
-                chunks = [interp(c, self.ns) for c in chain(raw_rest)]
+                chunks = [supify(interp(c, self.ns)) for c in chain(raw_rest)]
                 for k, chunk in enumerate(chunks):
                     segs = [x.strip() for x in chunk.split("⇒")]
                     if len(segs) > 1:
@@ -569,7 +578,7 @@ class Book:
                 heads = rest.split(";;")
                 rows = []
                 while i < len(lines) and lines[i].startswith("R|"):
-                    rows.append([interp(c.strip(), self.ns) for c in lines[i].partition("|")[2].split(";;")])
+                    rows.append([supify(interp(c.strip(), self.ns)) for c in lines[i].partition("|")[2].split(";;")])
                     i += 1
                 h = "".join(f"<th>{x}</th>" for x in heads)
                 b = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
@@ -699,7 +708,7 @@ class Book:
             items = rev.get(key) or []
             if items:
                 cards.append(f'<div class="rev-card"><h4>{title}</h4><ul>'
-                             + "".join(f"<li>{interp(x, self.ns)}</li>" for x in items) + "</ul></div>")
+                             + "".join(f"<li>{supify(interp(x, self.ns))}</li>" for x in items) + "</ul></div>")
         if cards:
             self._r('<div class="rev">' + "".join(cards) + "</div>")
         self._r("</section>")

@@ -8,7 +8,7 @@ BN_CHARS = re.compile(r"[\u0980-\u09E5]")
 
 def figure(name, groups, cap=None):
     legend = []
-    if name in ("bar", "hist"):
+    if name in ("bar", "hist", "freqpoly"):
         labels = groups[0]
         if any(BN_CHARS.search(x) for x in labels):
             legend = list(labels)
@@ -24,7 +24,7 @@ def figure(name, groups, cap=None):
     elif name in ("triangle", "rtriangle", "circle_angle", "twotri", "tri3", "extangle",
                   "elevation", "pt2", "angles", "parallel", "isosceles", "cyclic", "tangent",
                   "box", "cylinder", "cone", "sphere", "circle_r", "chord",
-                  "tri_bh", "median", "elev2", "pyramid", "broken_tree", "incenter", "cevian", "circle_chord", "freqpoly"):
+                  "tri_bh", "median", "midtriangle", "circlequad", "rectcircle", "elev2", "pyramid", "broken_tree", "incenter", "cevian", "circle_chord", "freqpoly"):
         # One ~~-separated group is the flat positional arg list; multiple
         # ‖-separated groups each contribute their first label.
         argv = groups[0] if len(groups) == 1 else [g[0] for g in groups if g]
