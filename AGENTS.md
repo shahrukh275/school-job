@@ -3,7 +3,7 @@
 ## What this repo builds
 Two Bangla SSC math books as PDFs, generated from a Python DSL, rendered to HTML/CSS and printed by WeasyPrint.
 
-- `content/gmath.py` assembles General Mathematics (17 NCTB 2027 chapters + 2 appendices, 981 pages)
+- `content/gmath.py` assembles General Mathematics (17 NCTB 2027 chapters + 2 appendices, 979 pages)
 - `content/hmath.py` assembles Higher Mathematics (14 NCTB 2027 chapters, 373 pages)
 - Assembly order, official chapter numbers and titles live in the `ORDER` list in each `*math.py`; do not rely on filenames.
 - `content/align.py` renumbers section labels (`অনুশীলনী`, `H3|`, topics, `টপিক:`) when a module moves to another chapter number.

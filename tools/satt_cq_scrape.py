@@ -113,9 +113,7 @@ def parse_answers(html, n):
 
 
 def main():
-    links = []
-    for f in ("satt_paper_links.json", "satt_higher_links.json"):
-        links += [x for x in json.load(open(ROOT / "src/board" / f)) if x.endswith("/written")]
+    links = json.load(open(ROOT / "src/board/satt_written_links.json"))
     # Board-years already hand-written in the books.
     skip = {("g", "ঢাকা", 2023), ("g", "রাজশাহী", 2023), ("g", "ঢাকা", 2025),
             ("h", "ঢাকা", 2025)}
