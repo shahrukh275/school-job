@@ -34,7 +34,7 @@ FRONT_COMMON = """
 <tr><td><b>2018</b></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>M9</td></tr>
 <tr><td><b>2017</b></td><td>M30·C11</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td><b>2016</b></td><td>M40·C9</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td><b>2015</b></td><td>C9</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td><b>2015</b></td><td>M25·C9</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 </tbody></table>
 <div class="cap">সারণি: বোর্ড ও বছরভিত্তিক প্রশ্নের বর্তমান কভারেজ (M = MCQ সংখ্যা, C = CQ সংখ্যা; — = এখনো যুক্ত হয়নি)</div>
 <p>লক্ষ্য হলো ২০১৫–২০২৬ সালের সব বোর্ডের প্রশ্ন যোগ করা। যেসব ঘরে — আছে, সেগুলোর প্রশ্ন সোর্স থেকে নামানো ও যাচাই করে পরবর্তী সংস্করণে যোগ করা হবে; ভুল বা অনুমাননির্ভর প্রশ্ন ঢোকানো হবে না।</p>
