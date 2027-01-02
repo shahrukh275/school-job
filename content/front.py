@@ -18,32 +18,32 @@ FRONT_COMMON = """
 </ol>
 
 <h2>বোর্ড প্রশ্ন কোথায় ও কীভাবে আছে</h2>
-<p>প্রতিটি অধ্যায়ের <b>অংশ ৫</b>-এ ওই অধ্যায়ের সঙ্গে সম্পর্কিত বোর্ড পরীক্ষার বহুনির্বাচনি (MCQ) ও সৃজনশীল (CQ) প্রশ্ন রাখা হয়েছে। প্রতিটি প্রশ্নের পাশে শুধু <b>বোর্ডের নাম ও বছর</b> লেখা আছে—কোনো ওয়েবসাইট, বই বা প্রশ্নব্যাংকের নাম নেই। প্রশ্নের নিচে সঠিক উত্তর, ধাপে ধাপে সমাধান এবং প্রয়োজনীয় সূত্র দেওয়া আছে। আলাদা কোনো প্রশ্নব্যাংক ফাইল বা PDF এই বইয়ের সঙ্গে দেওয়া হয় না; সব প্রশ্ন মূল বইয়ের সংশ্লিষ্ট অধ্যায়েই বিন্যস্ত।</p>
+<p>প্রতিটি অধ্যায়ের <b>অংশ ৫</b>-এ ওই অধ্যায়ের সঙ্গে সম্পর্কিত বোর্ড পরীক্ষার বহুনির্বাচনি (MCQ) ও সৃজনশীল (CQ) প্রশ্ন রাখা হয়েছে। প্রতিটি প্রশ্নের পাশে শুধু <b>বোর্ডের নাম ও বছর</b> লেখা আছে; কোনো বাহ্যিক উৎস বা লিংকের উল্লেখ নেই। প্রশ্নের নিচে সঠিক উত্তর, ধাপে ধাপে সমাধান এবং প্রয়োজনীয় সূত্র দেওয়া আছে। প্রতিটি প্রশ্ন সংশ্লিষ্ট অধ্যায়েই বিন্যস্ত, যাতে একই টপিকের সব প্রশ্ন একসঙ্গে পাওয়া যায়।</p>
 
 <h2>বোর্ড ও বছরের কভারেজ</h2>
 <p>নিচের দুইটি সারণিতে <b>সাধারণ গণিত</b> ও <b>উচ্চতর গণিত</b> বইয়ের অধ্যায়গুলোতে কোন বোর্ডের কোন বছরের কতটি প্রশ্ন যুক্ত আছে তা দেখানো হয়েছে। <b>M</b> = বহুনির্বাচনি (MCQ) সংখ্যা, <b>C</b> = সৃজনশীল (CQ) সংখ্যা; — মানে এখনো যুক্ত হয়নি।</p>
 <h3>সাধারণ গণিত</h3>
-<table class="tb cov"><thead><tr><th>বছর</th><th>ঢাকা</th><th>রাজশাহী</th><th>কুমিল্লা</th><th>যশোর</th><th>চট্টগ্রাম</th><th>সিলেট</th><th>বরিশাল</th><th>দিনাজপুর</th><th>ময়মনসিংহ</th><th>সমন্বিত</th></tr></thead><tbody>
+<table class="tb cov"><thead><tr><th>বছর</th><th>ঢাকা</th><th>রাজশাহী</th><th>কুমিল্লা</th><th>যশোর</th><th>চট্টগ্রাম</th><th>সিলেট</th><th>বরিশাল</th><th>দিনাজপুর</th><th>ময়মনসিংহ</th><th>সকল</th></tr></thead><tbody>
 <tr><td><b>2026</b></td><td>M15</td><td>M13</td><td>M8</td><td>M8</td><td>M3</td><td>M24</td><td>M14</td><td>M11</td><td>M1</td><td>—</td></tr>
-<tr><td><b>2025</b></td><td>M28·C11</td><td>M16</td><td>M17</td><td>M12</td><td>M17</td><td>M11</td><td>M15</td><td>M18</td><td>M2</td><td>—</td></tr>
-<tr><td><b>2024</b></td><td>M43</td><td>M16</td><td>M18</td><td>M19</td><td>M19</td><td>M19</td><td>M17</td><td>M19</td><td>M4</td><td>—</td></tr>
-<tr><td><b>2023</b></td><td>M27·C11</td><td>M17·C11</td><td>M19</td><td>M15</td><td>M17</td><td>M16</td><td>M19</td><td>M17</td><td>—</td><td>—</td></tr>
-<tr><td><b>2022</b></td><td>M8</td><td>M6</td><td>M5</td><td>M7</td><td>M9</td><td>M5</td><td>M4</td><td>M4</td><td>—</td><td>—</td></tr>
+<tr><td><b>2025</b></td><td>M21·C11</td><td>M16·C2</td><td>M17·C1</td><td>M12·C1</td><td>M17·C1</td><td>M11·C2</td><td>M15·C3</td><td>M18</td><td>M2</td><td>—</td></tr>
+<tr><td><b>2024</b></td><td>M17·C1</td><td>M16·C1</td><td>M18</td><td>M19·C2</td><td>M19·C2</td><td>M19·C1</td><td>M17·C1</td><td>M19·C3</td><td>M4</td><td>—</td></tr>
+<tr><td><b>2023</b></td><td>M15·C11</td><td>M17·C11</td><td>M19·C2</td><td>M15</td><td>M17</td><td>M16</td><td>M19·C1</td><td>M17</td><td>—</td><td>—</td></tr>
+<tr><td><b>2022</b></td><td>M5</td><td>M6</td><td>M5</td><td>M7</td><td>M9</td><td>M5</td><td>M4</td><td>M4</td><td>—</td><td>—</td></tr>
 <tr><td><b>2021</b></td><td colspan="10">করোনাকালে এসএসসি পরীক্ষা হয়নি</td></tr>
 <tr><td><b>2020</b></td><td>M12</td><td>M3</td><td>M4</td><td>M5</td><td>M4</td><td>M6</td><td>M6</td><td>M5</td><td>—</td><td>—</td></tr>
 <tr><td><b>2019</b></td><td>M12</td><td>M4</td><td>M6</td><td>M3</td><td>M7</td><td>M3</td><td>M4</td><td>M8</td><td>—</td><td>—</td></tr>
-<tr><td><b>2018</b></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>M44·C10</td></tr>
-<tr><td><b>2017</b></td><td>M30·C11</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td><b>2016</b></td><td>M40·C9</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td><b>2018</b></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>C10</td></tr>
+<tr><td><b>2017</b></td><td>C11</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td><b>2016</b></td><td>C9</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td><b>2015</b></td><td>M25·C9</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 </tbody></table>
 <div class="cap">সারণি: সাধারণ গণিতের বোর্ড ও বছরভিত্তিক প্রশ্নের কভারেজ</div>
 <h3>উচ্চতর গণিত</h3>
-<table class="tb cov"><thead><tr><th>বছর</th><th>ঢাকা</th><th>রাজশাহী</th><th>কুমিল্লা</th><th>যশোর</th><th>চট্টগ্রাম</th><th>সিলেট</th><th>বরিশাল</th><th>দিনাজপুর</th><th>ময়মনসিংহ</th><th>সমন্বিত</th></tr></thead><tbody>
-<tr><td><b>2026</b></td><td>M10</td><td>M11</td><td>M11</td><td>M7</td><td>M12</td><td>M7</td><td>M12</td><td>M8</td><td>M3</td><td>—</td></tr>
-<tr><td><b>2025</b></td><td>M10·C8</td><td>—</td><td>M1</td><td>—</td><td>—</td><td>—</td><td>M1</td><td>M1</td><td>M2</td><td>—</td></tr>
+<table class="tb cov"><thead><tr><th>বছর</th><th>ঢাকা</th><th>রাজশাহী</th><th>কুমিল্লা</th><th>যশোর</th><th>চট্টগ্রাম</th><th>সিলেট</th><th>বরিশাল</th><th>দিনাজপুর</th><th>ময়মনসিংহ</th><th>সকল</th></tr></thead><tbody>
+<tr><td><b>2026</b></td><td>M10</td><td>M11</td><td>M12</td><td>M8</td><td>M12</td><td>M7</td><td>M12</td><td>M9</td><td>M3</td><td>—</td></tr>
+<tr><td><b>2025</b></td><td>M9·C8</td><td>C1</td><td>M1·C1</td><td>—</td><td>C3</td><td>—</td><td>M1</td><td>M1·C2</td><td>M2</td><td>—</td></tr>
 <tr><td><b>2024</b></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>M3</td><td>—</td><td>M5</td><td>—</td></tr>
-<tr><td><b>2023</b></td><td>M3</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td><b>2021</b></td><td colspan="10">করোনাকালে এসএসসি পরীক্ষা হয়নি</td></tr>
 </tbody></table>
 <div class="cap">সারণি: উচ্চতর গণিতের বোর্ড ও বছরভিত্তিক প্রশ্নের কভারেজ</div>
 <p>২০১৫–২০২৬ সালের বোর্ড প্রশ্ন ধারাবাহিকভাবে যাচাই করে যোগ করা হচ্ছে। টেবিলে যে বোর্ড ও বছরের ঘর পূরণ হয়েছে, সেই প্রশ্নগুলো সংশ্লিষ্ট অধ্যায়ের অংশ ৫-এ আছে; প্রশ্নের পাশে বোর্ড ও বছর লেখা থাকে।</p>

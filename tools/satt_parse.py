@@ -114,17 +114,23 @@ def main():
     allrows = []
     for u in urls:
         slug = u.split("/board-exams/")[-1].replace("/", "__")
-        fp = CACHE / (hashlib.md5(u.encode()).hexdigest() + ".html")
-        if not fp.exists():
-            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
-            try:
-                fp.write_bytes(urllib.request.urlopen(req, timeout=45).read())
-            except Exception as e:
-                print("ERR", slug, e, file=sys.stderr)
-                continue
-        rows = parse_paper(fp.read_text(errors="ignore"), slug)
-        allrows += rows
-        print(slug, len(rows))
+        if not slug.endswith("mcq"):
+            continue
+        for page in range(1, 5):
+            page_url = u if page == 1 else f"{u}?page={page}"
+            fp = CACHE / (hashlib.md5(page_url.encode()).hexdigest() + ".html")
+            if not fp.exists():
+                req = urllib.request.Request(page_url, headers={"User-Agent": "Mozilla/5.0"})
+                try:
+                    fp.write_bytes(urllib.request.urlopen(req, timeout=45).read())
+                except Exception as e:
+                    print("ERR", slug, page, e, file=sys.stderr)
+                    break
+            rows = parse_paper(fp.read_text(errors="ignore"), slug)
+            if not rows:
+                break
+            allrows += rows
+        print(slug, page, len(rows))
     json.dump(allrows, open(ROOT / "src/board/satt/mcq.json", "w"), ensure_ascii=False, indent=1)
     print("TOTAL", len(allrows))
 

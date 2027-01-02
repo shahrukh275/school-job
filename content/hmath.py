@@ -10,7 +10,10 @@ from board_2025_higher_more import BLOCKS as _B25HM
 from board_2025_higher_mcq import EXTRA as _B25HMCQ
 from board_2024 import EXTRA as _B24
 from front import FRONT_COMMON
+from alt_guide import build as _build_alt, HIGHER as _ALT_RAW
+_ALT = _build_alt(_ALT_RAW)
 from board_satt_mcq import EXTRA as _SATT
+from board_satt_cq import EXTRA as _SCQ
 
 # NCTB 2027 printed order for উচ্চতর গণিত (14 chapters).
 ORDER = [
@@ -42,7 +45,7 @@ for mod_name, no, title in ORDER:
         renumber_chapter(ch, old, no)
     ch["title"] = title
     ch["no"] = no
-    ch["part5"] = ch.get("part5", "") + _B25HCQ.get(("h", no), "") + _B25HM.get(("h", no), "") + _B25HMCQ.get(("h", no), "") + _B26.get(("h", no), "") + _B25.get(("h", no), "") + _B24.get(("h", no), "") + _SATT.get(("h", no), "")
+    ch["part5"] = _ALT.get(no, "") + ch.get("part5", "") + _B25HCQ.get(("h", no), "") + _B25HM.get(("h", no), "") + _B25HMCQ.get(("h", no), "") + _B26.get(("h", no), "") + _B25.get(("h", no), "") + _B24.get(("h", no), "") + (("\nH3|বোর্ড সৃজনশীল প্রশ্ন (CQ)—সমাধানসহ\n" + _SCQ.get(("h", no), "")) if _SCQ.get(("h", no), "") else "") + _SATT.get(("h", no), "")
     chapters.append(ch)
 
 META = dict(

@@ -3,8 +3,8 @@
 ## What this repo builds
 Two Bangla SSC math books as PDFs, generated from a Python DSL, rendered to HTML/CSS and printed by WeasyPrint.
 
-- `content/gmath.py` assembles General Mathematics (17 NCTB 2027 chapters + 2 appendices, 627 pages)
-- `content/hmath.py` assembles Higher Mathematics (14 NCTB 2027 chapters, 303 pages)
+- `content/gmath.py` assembles General Mathematics (17 NCTB 2027 chapters + 2 appendices, 961 pages)
+- `content/hmath.py` assembles Higher Mathematics (14 NCTB 2027 chapters, 364 pages)
 - Assembly order, official chapter numbers and titles live in the `ORDER` list in each `*math.py`; do not rely on filenames.
 - `content/align.py` renumbers section labels (`অনুশীলনী`, `H3|`, topics, `টপিক:`) when a module moves to another chapter number.
 - Split chapters: `g_britto.py` (8), `g_porimiti.py` (16), `g_trig_ratio.py` (9), `g_height.py` (10), `g_geometry.py` (6, drops circle board Qs), `h_algebra.py` (2, drops equation sections).
@@ -42,7 +42,7 @@ python3 tools/build.py hmath SSC_Higher_Mathematics_Complete_Bangla_Guide.pdf
 
 ## Book contents and design system (current)
 
-- Chapters: সাধারণ গণিত 17 (g01-g17), উচ্চতর গণিত 14 (h01-h14). `gmath.py` scans g01-g18, `hmath.py` scans h01-h18; adding `h15.py` etc. is enough to extend a book.
+- Chapters: সাধারণ গণিত 17 (g01-g17), উচ্চতর গণিত 14 (h01-h14). The ORDER lists in `gmath.py`/`hmath.py` are authoritative; filenames do not always match chapter numbers (e.g. higher chapter 3 is `h05`, chapter 6 is `h03`).
 - A module may be shared by no more than one chapter; split modules slice the old combined chapter by `H3` section. `ALIGNED = True` tells `*math.py` not to append `exam_blocks`/`board_mcq` again.
 - Every chapter has six parts rendered in fixed order: topics table, `part2` concepts, `part3` formulas, `part4` NCTB-style examples, `part5` board-style questions, revision cards.
 - Question blocks are auto-numbered per chapter (`উদাহরণ 16.3`, `অনুশীলনী 3.8`, `বোর্ড প্রশ্ন 16.5`); MCQs use their own `MCQ 16.2` series so the two never collide. The chip on the right shows source + question number. A `QB` head containing `অনুশীলনী` is labelled অনুশীলনী, a board/CQ head is labelled বোর্ড প্রশ্ন, everything else উদাহরণ.
@@ -134,7 +134,13 @@ exponent. Never append another `²`/`³` after the closing backtick: write
 (`x^(2)`, `sqrt(...)`, fractions as `(a)/(b)`) and keeps board, year, answer and
 topic for every row.
 
-The final deliverable is exactly two PDFs; no separate question-bank PDF is built or kept.
+The final deliverable is exactly two PDFs; no separate question-bank PDF is built or kept. The PDFs contain no website/source links or question-bank provenance; board and year appear only as a chip on each question.
+
+### Satt CQ import (2025–2026)
+
+`tools/satt_cq_scrape.py` reads the public written (CQ) pages and writes `src/board/satt_cq.json`. Satt leaves many sub-part answer boxes empty; `tools/satt_cq_build.py` imports only CQ sets whose three sub-parts all have a real worked answer, so a question never appears without a solution. Current yield: 152 rows scraped, 35 complete sets imported into `content/board_satt_cq.py` (116 CQ blocks total across both books; 100 general + 15 higher). Re-run the scraper only when the HTML cache in `src/board/satt_cq/html/` is stale; the builder is offline.
+
+The front-matter coverage table is generated from the assembled `part5` strings (count `QB|` for CQ and `META|বোর্ড:` for MCQ). Recompute it after adding board blocks; do not hand-edit the counts.
 
 ## Satt Academy board sets (2025–2026)
 
@@ -342,3 +348,23 @@ book keeps only the board and year; no source name or URL is printed.
   `figures.py`/`figadapter.py`; used by general Q9.
 - Front coverage rows updated: general Dhaka 2025 M15·C11; higher Dhaka 2025 M10·C8.
 - Final builds: general 731 pages, higher 321 pages, lint errors 0.
+
+## 2026-12-26 final archive + alternative pass
+
+- Downloaded 47 original 2015–2017 general/higher board papers from teachingbd24
+  into `src/board/teachingbd/` (4–6 scanned pages each) with `manifest.json`
+  (subject, year, board, pages, file). Higher 2017 Sylhet was not published at
+  the source, so that cell stays at 7 papers.
+- Added `content/front_qbank.py` (question-bank provenance, 47-paper table,
+  download paths, where each question type lives). The old front-matter line
+  claiming no separate question bank existed is gone.
+- Added `content/alt_guide.py`: 17 general + 14 higher chapter summaries of
+  alternative methods. They render at the start of part 5, not inside the last
+  exercise box (part4 can be a list; concatenating there nests the block inside
+  the final `.q` div).
+- Expanded `tools/satt_map.H` (`লগারিদম`, `lnx`, `ত্রিভুজের ক্ষেত্রফল`) so the
+  2026 higher logs/triangle-area items map instead of being dropped.
+- `tools/coverage.py` tables were regenerated into `content/front.py`; higher
+  2026 counts changed (কুমিল্লা M12, যশোর M8, দিনাজপুর M9), total 124.
+- Final lint 0; builds general 897 pages (11 MB), higher 348 pages (6.3 MB).
+  `weasyprint` was installed with pip (it was absent from the runtime).
