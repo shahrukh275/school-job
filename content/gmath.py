@@ -5,6 +5,7 @@ from exam_blocks import BLOCKS as EXAM_BLOCKS
 from board_mcq import EXTRA as _BM
 from board_2026 import EXTRA as _B26
 from board_2026_more import EXTRA as _B26M
+from board_2026_cq import EXTRA as _B26CQ
 from board_2025 import EXTRA as _B25
 from board_2025_dhaka_cq import BLOCKS as _B25CQ
 from board_2025_dhaka_mcq import EXTRA as _B25DM
@@ -17,6 +18,8 @@ from board_2015_dhaka import BLOCKS as _B15CQ, EXTRA as _B15M
 from board_2018_all import BLOCKS as _B18CQ
 from board_2018_mcq import EXTRA as _B18M
 from front import FRONT_COMMON
+from coverage_table import html as _coverage_html
+from board_summary import note as _board_note
 from alt_guide import build as _build_alt, GENERAL as _ALT_RAW
 _ALT = _build_alt(_ALT_RAW)
 from board_satt_mcq import EXTRA as _SATT
@@ -56,7 +59,8 @@ for mod_name, no, title in ORDER:
         renumber_chapter(ch, old, no)
     ch["title"] = title
     ch["no"] = no
-    ch["part5"] = _ALT.get(no, "") + ch.get("part5", "") + _B18M.get(("g", no), "") + _B15M.get(("g", no), "") + _B15CQ.get(("g", no), "") + _B18CQ.get(("g", no), "") + _B16CQ.get(("g", no), "") + _B17CQ.get(("g", no), "") + _B26.get(("g", no), "") + _B26M.get(("g", no), "") + _B25.get(("g", no), "") + _B25CQ.get(("g", no), "") + _B25DM.get(("g", no), "") + _B24.get(("g", no), "") + _B24D.get(("g", no), "") + _B1820.get(("g", no), "") + _B16D.get(("g", no), "") + _B17D.get(("g", no), "") + (("\nH3|বোর্ড সৃজনশীল প্রশ্ন (CQ)—সমাধানসহ\n" + _SCQ.get(("g", no), "")) if _SCQ.get(("g", no), "") else "") + (("\n" + _STCQ.get(("g", no), "")) if _STCQ.get(("g", no), "") else "") + _SATT.get(("g", no), "")
+    ch["part5"] = _ALT.get(no, "") + ch.get("part5", "") + _B18M.get(("g", no), "") + _B15M.get(("g", no), "") + _B15CQ.get(("g", no), "") + _B18CQ.get(("g", no), "") + _B16CQ.get(("g", no), "") + _B17CQ.get(("g", no), "") + _B26.get(("g", no), "") + _B26M.get(("g", no), "") + _B26CQ.get(("g", no), "") + _B25.get(("g", no), "") + _B25CQ.get(("g", no), "") + _B25DM.get(("g", no), "") + _B24.get(("g", no), "") + _B24D.get(("g", no), "") + _B1820.get(("g", no), "") + _B16D.get(("g", no), "") + _B17D.get(("g", no), "") + (("\nH3|বোর্ড সৃজনশীল প্রশ্ন (CQ)—সমাধানসহ\n" + _SCQ.get(("g", no), "")) if _SCQ.get(("g", no), "") else "") + (("\n" + _STCQ.get(("g", no), "")) if _STCQ.get(("g", no), "") else "") + _SATT.get(("g", no), "")
+    ch["part5"] = _board_note(ch.get("part5", "")) + ch.get("part5", "")
     chapters.append(ch)
 
 META = dict(
@@ -66,7 +70,7 @@ META = dict(
     footer="সাধারণ গণিত • সম্পূর্ণ প্রস্তুতি গাইড • বাংলা সংস্করণ",
     author="গণিত সম্পাদনা পর্ষদ",
     front_title="ভূমিকা ও ব্যবহারবিধি",
-    front=FRONT_COMMON,
+    front=FRONT_COMMON + _coverage_html(chapters),
     accent="#1f3a5f",
     accent2="#b3541e",
     chapters=chapters,

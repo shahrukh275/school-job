@@ -382,3 +382,12 @@ Legacy Chancellor PDFs use `Sunetra`/`Saroda`/`SutonnyMJ` fonts; `tools/legacy_p
 converts those spans with `bijoy_unicode` but leaves spans that already contain
 Unicode Bengali untouched. Chancellor text is still unreliable for math
 variables, so Satt remains the preferred source for question text.
+
+## Board coverage reporting
+
+- `content/coverage_table.py` renders the front-matter board/year matrix from the
+  assembled `part5` blocks; `content/board_summary.py` prepends a per-chapter
+  year/count note. Both count `MCQ|…META|বোর্ড: … বছর: …` and `QB|<board> <year>|`.
+- 2021 had no SSC examination (COVID-19), so the matrix deliberately has no 2021 row.
+- Higher Math board coverage starts at 2023 because that is when the current
+  curriculum's board papers begin.

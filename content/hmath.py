@@ -10,6 +10,8 @@ from board_2025_higher_more import BLOCKS as _B25HM
 from board_2025_higher_mcq import EXTRA as _B25HMCQ
 from board_2024 import EXTRA as _B24
 from front import FRONT_COMMON
+from coverage_table import html as _coverage_html
+from board_summary import note as _board_note
 from alt_guide import build as _build_alt, HIGHER as _ALT_RAW
 _ALT = _build_alt(_ALT_RAW)
 from board_satt_mcq import EXTRA as _SATT
@@ -47,6 +49,7 @@ for mod_name, no, title in ORDER:
     ch["title"] = title
     ch["no"] = no
     ch["part5"] = _ALT.get(no, "") + ch.get("part5", "") + _B25HCQ.get(("h", no), "") + _B25HM.get(("h", no), "") + _B25HMCQ.get(("h", no), "") + _B26.get(("h", no), "") + _B25.get(("h", no), "") + _B24.get(("h", no), "") + (("\nH3|বোর্ড সৃজনশীল প্রশ্ন (CQ)—সমাধানসহ\n" + _SCQ.get(("h", no), "")) if _SCQ.get(("h", no), "") else "") + (("\n" + _STCQ.get(("h", no), "")) if _STCQ.get(("h", no), "") else "") + _SATT.get(("h", no), "")
+    ch["part5"] = _board_note(ch.get("part5", "")) + ch.get("part5", "")
     chapters.append(ch)
 
 META = dict(
@@ -56,7 +59,7 @@ META = dict(
     footer="উচ্চতর গণিত • সম্পূর্ণ প্রস্তুতি গাইড • বাংলা সংস্করণ",
     author="গণিত সম্পাদনা পর্ষদ",
     front_title="ভূমিকা ও ব্যবহারবিধি",
-    front=FRONT_COMMON,
+    front=FRONT_COMMON + _coverage_html(chapters, higher=True),
     accent="#123b4f",
     accent2="#8a3b12",
     chapters=chapters,
