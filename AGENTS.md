@@ -276,3 +276,10 @@ book keeps only the board and year; no source name or URL is printed.
   (30 for older papers); pagination needs a logged-in user panel.
 - 2015-2016 Bengali board papers are not in the Newton/Chancellor files above;
   do not claim full 2015-2026 coverage until those papers are sourced.
+
+## NCTB 2027 official PDFs (verified 2026-12-26)
+
+- General math: `https://pdf.nctbbook.com/class9/Math-Class-9-10-BV-2027_nctbbook.com.pdf` (362 pages)
+- Higher math: `https://pdf.nctbbook.com/class9/Higher-Math-Class-9-10-BV-2027_nctbbook.com.pdf` (342 pages)
+- Both are scanned; the printed TOC matches the 17/14-chapter `ORDER` lists in `content/gmath.py` and `content/hmath.py`.
+- Fully solved board sets currently in the books: Dhaka 2016 and Dhaka 2017 (CQ + MCQ). Coverage table lives in `content/front.py`.

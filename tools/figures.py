@@ -647,6 +647,23 @@ def pyramid(args):
     return _svg(360, 225, body, None)
 
 
+def broken_tree(args):
+    """Broken tree: standing part h, broken part l, ground distance d, angle at tip."""
+    ground = 215
+    foot = (250, ground)
+    top = (250, 70)
+    tip = (70, ground)
+    body = _line(20, ground, 340, ground, 1.4)
+    body += _line(*foot, *top, 1.6, ACC)
+    body += _line(*top, *tip, 1.4, INK)
+    body += _dot(*top) + _dot(*foot) + _dot(*tip)
+    body += _t(top[0] + 12, 135, args[0] if args else "h", size=11, fill=ACC)
+    body += _t(150, 118, args[1] if len(args) > 1 else "l", size=11)
+    body += _t(160, 231, args[2] if len(args) > 2 else "d", size=11)
+    body += _t(96, 196, args[3] if len(args) > 3 else "30°", size=11, fill=ACC)
+    body += _arc(tip[0], ground, 56, 0, 30, sweep=0)
+    return _svg(360, 245, body, None)
+
 FIGURES = {
     "numberline": numberline, "venn2": venn2, "venn3": venn3, "triangle": triangle,
     "rtriangle": rtriangle, "plot": plot, "sector": sector, "bar": bar, "hist": hist,
@@ -656,7 +673,10 @@ FIGURES = {
     "cone": cone, "sphere": sphere, "tri3": tri3, "extangle": extangle,
     "elevation": elevation, "pt2": pt2, "circle_r": circle_r, "chord": chord,
     "tri_bh": tri_bh, "median": median, "elev2": elev2, "pyramid": pyramid,
+    "broken_tree": broken_tree,
 }
+
+
 
 
 def figure(name, args):
