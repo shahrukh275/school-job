@@ -283,3 +283,9 @@ book keeps only the board and year; no source name or URL is printed.
 - Higher math: `https://pdf.nctbbook.com/class9/Higher-Math-Class-9-10-BV-2027_nctbbook.com.pdf` (342 pages)
 - Both are scanned; the printed TOC matches the 17/14-chapter `ORDER` lists in `content/gmath.py` and `content/hmath.py`.
 - Fully solved board sets currently in the books: Dhaka 2016 and Dhaka 2017 (CQ + MCQ). Coverage table lives in `content/front.py`.
+- The front-matter coverage table is now count-based (`M40·C9` = MCQ/CQ counts per board-year), generated from `META`/`QB` lines. It deliberately shows `—` for gaps instead of a bare tick.
+- All-board paper PDFs are downloadable from teachingbd24 with a browser UA and referer:
+  `curl -sL -A 'Mozilla/5.0' -e 'https://teachingbd24.com/' <page> | grep -oE 'https?://[^" ]+\.pdf'`.
+  Verified example: 2018 general math all-board (5 scanned pages, CQ 1–11 + MCQ 1–30 with answers) at
+  `https://teachingbd247.wordpress.com/wp-content/uploads/2019/11/ssc-all-board-mathematics-board-question-2018.pdf`.
+  2015 Dhaka general math is already under `src/board/2015/dhaka.pdf` (9 CQ + 40 MCQ, answer key on page 5).

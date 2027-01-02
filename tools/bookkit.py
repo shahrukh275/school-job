@@ -241,6 +241,9 @@ table.tb th {{ background: {accent}; color: #fff; font-weight: 700; padding: 1.8
                text-align: center; font-size: 8.6pt; letter-spacing: 0.4pt; }}
 table.tb td {{ border-bottom: 0.3pt solid #d5e0ea; padding: 1.5mm 2mm; vertical-align: top; }}
 table.tb td:first-child {{ font-family: "DejaVu Serif", "DejaVu Sans", BN, serif; }}
+table.tb.cov {{ font-size: 6.4pt; }}
+table.tb.cov th, table.tb.cov td {{ padding: 0.9mm 0.4mm; text-align: center; }}
+table.tb.cov td:first-child {{ font-family: "DejaVu Sans", BN, sans-serif; }}
 table.tb tbody tr:nth-child(even) td {{ background: #f5f8fc; }}
 .cap {{ font-size: 8.6pt; color: #5d6d80; text-align: center; margin: 1mm 0 4.5mm 0; }}
 
